@@ -55,7 +55,7 @@
       "class": "PROJECT_STATE",
       "value": "Numeric mapping pin 1 = A1, pin 2 = K2, pin 3 = K1/A2 is not printed in DS30232 Rev. 12-2 nor in the Diodes SOT23 Package Information Rev. 2017-01-30; it follows only from the generic SOT23 lead numbering, which neither Diodes document states.",
       "unit": "NONE",
-      "conditions": "Project symbol/footprint use pin 1 VEE, 2 VCC, 3 clamp node; correct only if the generic SOT23 numbering applies.",
+      "conditions": "The tzdm symbol and footprint use pin 1 VEE, 2 VCC, 3 clamp node; correct only if the generic SOT23 numbering applies.",
       "locator": "SOT23 Package Information pages 1-2 (indices 0-1): Package View, Package Outline Dimensions, Suggested Pad Layout and Device Tape Orientation figures, no pin numbers; DS30232 page 1 Internal Schematic, no pin numbers",
       "provenance": "UNVERIFIED",
       "verdict": "UNSOURCED",
