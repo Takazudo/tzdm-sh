@@ -6,7 +6,7 @@ sidebar_position: 1
 
 | Decision | Reason |
 | --- | --- |
-| Switch, capacitor and op amp instead of an LF398 | The LF398 needs an offset trimmer and leaks more. TMUX6112 and OPA4197 have limits in the millivolt range without trimming |
+| Switch, capacitor and op amp instead of an LF398 | The draft left the offset of the LF398 untrimmed. TMUX6112 and OPA4197 together stay below 0.5 mV by data sheet limits without a trimmer |
 | 20 nF hold capacitor, C0G | Large enough for a droop of 0.5 mV per second, small enough to charge in one short pulse |
 | Hold capacitor on the drain of the switch | The charge that the switch injects there stays near 1 pC at every voltage. On the source it changes from −3.6 to +4.4 pC |
 | 750 Ω in front of the switch | A 20 V step then stays inside the 25 mA that the switch may carry |
@@ -17,9 +17,24 @@ sidebar_position: 1
 | Comparator output pulled up to +5 V, not to VCC | The one-shot runs from +5 V and may not see more |
 | Slew after the hold, with a 500 kΩ audio taper pot and 500 nF | From 1 ms to half a second with one knob and no extra amplifier |
 | Output resistor inside the feedback loop, size 1206 | The voltage is exact at the jack, and a shorted jack puts 0.14 W into the resistor |
-| No lamps | The original draft has none, and the space goes to the header |
+| No lamps | The width goes to the knob and the header with a shroud |
 | Eurorack 3U only | A knob and a button need the height |
 | Header with a shroud | A shifted or reversed cable cannot be plugged in |
 | +5 V sheet taken unchanged from tzdm-noise | It is drawn and checked there |
 | Jack pad drills carried over unchanged | They wait for one jack measurement that applies to all tzdm modules |
 | Mechanical panel without artwork | The panel design is planned separately, across several modules |
+
+## What changed from the original draft
+
+The first version was one of two channels of the [unbuilt combined instrument](https://github.com/Takazudo/zudo-osc-hole-field/blob/f0d2a76/doc/src/content/docs/architecture/osc-sample-hold-slew.mdx).
+
+| Part | Original draft | This module |
+| --- | --- | --- |
+| Hold circuit | LF398 with 10 nF | TMUX6112 switch, 20 nF and an OPA4197 amplifier |
+| Sample time | About 0.07 ms | About 0.26 ms, because the larger capacitor charges through 750 Ω |
+| Pulse output of the one-shot | Pin 4, which is inverted: it would sample all the time | Pins 13 and 5, the true outputs |
+| Trigger and button | Joined before one half of the one-shot | One half each, so a high TRIG does not block the button |
+| SLEW | 2.2 kΩ and a 500 kΩ linear pot | 1 kΩ and a 500 kΩ audio pot: faster at the left end, finer in the middle |
+| Inputs | Extra protection switches for cables that are live while the module is off | 4.7 kΩ and clamp diodes at IN, 100 kΩ and clamp diodes at TRIG |
+| Lamps | Three | None |
+| Channels | Two | One |
