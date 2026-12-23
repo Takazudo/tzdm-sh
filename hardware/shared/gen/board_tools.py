@@ -135,10 +135,12 @@ def _shape(board, kind, layer, width):
     return s
 
 
-def line(board, layer, a, b, width=0.15):
+def line(board, layer, a, b, width=0.15, net=None):
     s = _shape(board, pcbnew.SHAPE_T_SEGMENT, layer, width)
     s.SetStart(at(*a))
     s.SetEnd(at(*b))
+    if net:
+        s.SetNet(board.FindNet(net))
 
 
 def circle(board, layer, centre, diameter, width=0.15):
@@ -174,21 +176,28 @@ def via(board, net: str, x: float, y: float, diameter: float = 0.6, drill: float
     board.Add(v)
 
 
-def gnd_pour(board, x0, y0, x1, y1, clearance=0.25, thermal_gap=0.3, spoke=0.5):
-    """GND on both layers inside the given rectangle, with thermal reliefs for hand soldering."""
-    for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+def pour(board, net, x0, y0, x1, y1, layers, clearance=0.25, thermal_gap=0.3, spoke=0.5, priority=0):
+    """A net on the given layers inside a rectangle, with thermal reliefs for hand soldering. Returns the last zone."""
+    for layer in layers:
         z = pcbnew.ZONE(board)
         z.SetLayer(layer)
-        z.SetNet(board.FindNet(spec.GND))
-        z.SetZoneName(f'GND {board.GetLayerName(layer)}')
+        z.SetNet(board.FindNet(net))
+        z.SetZoneName(f'{net.split("/")[-1]} {board.GetLayerName(layer)}')
         z.SetLocalClearance(mm(clearance))
         z.SetMinThickness(mm(0.25))
         z.SetThermalReliefGap(mm(thermal_gap))
         z.SetThermalReliefSpokeWidth(mm(spoke))
         z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
         z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
+        z.SetAssignedPriority(priority)
         z.AddPolygon(pcbnew.VECTOR_VECTOR2I([at(x0, y0), at(x1, y0), at(x1, y1), at(x0, y1)]))
         board.Add(z)
+    return z
+
+
+def gnd_pour(board, x0, y0, x1, y1):
+    """GND on both layers."""
+    pour(board, spec.GND, x0, y0, x1, y1, (pcbnew.F_Cu, pcbnew.B_Cu))
 
 
 def text(board, value, x, y, layer=pcbnew.B_SilkS, size=1.0, thickness=0.15, angle=0):

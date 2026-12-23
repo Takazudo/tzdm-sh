@@ -2,7 +2,7 @@
 
 Sample and hold with slew for Takazudo Modular (tzdm), Eurorack 3U. A trigger or a button press samples the input for about a quarter of a millisecond, and the output holds that voltage until the next one. SLEW makes the output glide to each new value.
 
-The circuit is drawn, simulated and checked. The board is not drawn yet. Nothing is ordered, built or measured.
+Circuit, board and panel are drawn and checked, and the circuit is simulated. Nothing is ordered, built or measured.
 
 - [Documentation source](doc/src/content/docs/project/index.mdx). The site is not published yet ([deployment](circuit/WORKFLOW.md#deployment)).
 - [Hardware](hardware/tzdm-sh/README.md), [shared hardware and tools](hardware/shared/README.md)

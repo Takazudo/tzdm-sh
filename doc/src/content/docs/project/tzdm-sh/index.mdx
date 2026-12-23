@@ -1,0 +1,113 @@
+---
+title: "Board and panel"
+description: "The 3U, 3HP sample and hold board: size, layout, nets, guard ring, power cable, assembly, checks and holds."
+sidebar_position: 4
+---
+
+One board behind a 3HP panel carries the whole module: a trigger input, a button, a signal input, a slew knob and an output. **Physical hold:** nothing is ordered, built or measured.
+
+## It fits 3HP on a two-layer board
+
+| Item | Value |
+| --- | --- |
+| Panel | 14.90 × 128.50 mm (3HP), drawn 1.6 mm thick |
+| Board | 14.5 × 109.8 mm, 2 layers, 1.6 mm |
+| Parts | 58: 3 jacks, the button and the pot on the front, everything else on the rear |
+| Depth behind the panel | 28.7 mm to the top of the plugged cable socket, about 39 mm with a cable bend |
+| Button | 2.4 mm out of a 1.6 mm panel, 2.0 mm out of a 2.0 mm panel |
+| Pot shaft | 9.4 mm out of a 1.6 mm panel. It takes a push-on knob for a flatted 6 mm shaft, up to 12 mm wide |
+| Fixing | One M3 hole at the top and one at the bottom, Ø3.2 mm, 7.5 mm from the left edge |
+
+![Front and rear views of the board with three jacks, the button, the pot and the power header](/img/tzdm-sh/layout.svg)
+
+From the top: TRIG, SAMPLE, IN, SLEW, OUT. The bare panel does not name them; the later artwork must do that. The rear side of the board names every front part and its test points: +5 V, VCC, VEE, GND and the sample pulse.
+
+[Parts list](/docs/project/tzdm-sh/bom/)
+
+## 3D view
+
+<iframe src="/viewer/tzdm-sh/" title="tzdm-sh interactive 3D viewer" loading="lazy" width="100%" height="760" style={{ border: "0", display: "block" }} />
+
+## The guard ring keeps leakage away from the hold node
+
+The hold node is `/signal/HOLD` on the rear. It has only four connections: the switch, two hold capacitors and the amplifier input. A bare copper ring at the same voltage surrounds it, so leakage across a dirty board flows from the ring and not from the capacitors.
+
+- The ring closes up to the pads of U2 pin 4 and U3 pins 1 and 3. Those neighbours sit in the pin rows of the chips, where no track fits between the pads.
+- On the front, a copper plane at the same voltage lies behind the node.
+- The solder mask is open over the ring and the node, so this area must be clean. [Clean it before the button is fitted](#solder-the-button-after-cleaning).
+
+## The pulse stays away from the hold capacitors
+
+| Net | Pins | Note |
+| --- | --- | --- |
+| `/signal/HOLD` | U3.2, C9.1, C10.1, U2.5 | Rear only, inside the guard ring |
+| `/signal/HELD` | U2.6, U2.7, R5.1 | Held voltage, drives the guard ring |
+| `/signal/SLEW` | RV1.2, RV1.3, C11.1 to C15.1, U2.10 | After the slew |
+| `/SAMPLE` | D5.3, R18.1, U3.1 | The pulse, with ground or a supply rail beside most of its way |
+| `/control/TRIG_TIP`, `/signal/IN_TIP`, `/signal/OUT` | J1.T, J2.T, J3.T | The jack tips |
+| `+5V` | U1.1, C4.1, U5.16 and the control parts | Stays on the board |
+| `/power/NEG_RAW` | P1.1, P1.2, D2 | −12 V from the cable |
+| `/power/POS_RAW` | P1.9, P1.10, D1 | +12 V from the cable |
+| `GND` | All sleeves, P1.3 to P1.8 | Ground copper on both sides |
+| none | TN of J3 | |
+
+The trigger and button circuit is above the power header, and the hold circuit is below it. The ground current of the one-shot therefore flows down to the header and not past the hold capacitors. The [architecture](/docs/architecture/) page explains the circuit.
+
+## The red stripe goes to the bottom
+
+Pin 1 and the red stripe are at the **bottom** of the installed module, marked `-12 V RED STRIPE`. The other end is marked `+12 V`.
+
+The header drawing shows the key slot in the middle of one long side but does not mark pin 1. The project assumes the slot is on the odd-pin side, so the key should face the left board edge, seen from the front. **Check the slot against pin 1 on the real part, and against your cable, before soldering the header.** The diodes block a reversed cable.
+
+## 2HP is too narrow for the pot
+
+| Width | Board | Left beside the pot tabs | Left beside the header |
+| --- | --- | --- | --- |
+| 2HP | 9.0 mm | −4.60 mm | −1.91 mm |
+| **3HP, chosen** | 14.5 mm | +0.90 mm | +3.59 mm |
+| 4HP | 19.6 mm | +6.00 mm | +8.69 mm |
+
+All parts fit and route on two layers at 3HP, so 4HP is not needed. The numbers come from the [width study](https://github.com/Takazudo/tzdm-sh/blob/main/hardware/tzdm-sh/cad/width-study.md). [Doepfer's construction details](https://doepfer.de/a100_man/a100m_e.htm) have no 3HP row, so the 14.90 mm panel is a project choice on the 15.24 mm slot.
+
+## Digital checks pass
+
+| Check | Result |
+| --- | --- |
+| Design rules with schematic parity | 0 violations, 0 unconnected |
+| Copper traced without net names | Each net is one separate piece, and every open pin is alone |
+| Guard ring | Closed, and free of solder mask |
+| Rebuild | Board, panel, drawings, review files, parts list, placement file and 3D model are identical |
+| Front parts to each other | 4.3 mm or more |
+| Rear part to a pad that is soldered by hand | 0.505 mm; the trial limit is 0.5 mm |
+| Shroud of the header to the board side | 0.33 mm, 0.155 mm left after tolerances |
+| Board edge in the 15.24 mm slot | 0.37 mm, 0.07 mm left after tolerances |
+| Bodies, terminals and cable | No collision, also with the same module next door |
+| 100 nF capacitors | Within 3 mm of the supply pins, pad to pad |
+| Pressed button | 1.7 mm above a 2.0 mm panel, with a trial travel of 0.3 mm |
+| Pot front behind the panel | 1.0 mm |
+| Thread in front of the nut | 1.8 mm with a 1.6 mm panel, 1.4 mm with 2.0 mm |
+| Button to an Ø10 mm plug at TRIG or IN | 6.7 mm |
+| Ø12 mm knob to an Ø10 mm plug at OUT | 15.4 mm |
+| Ø10 mm plugs of two modules side by side | 5.2 mm |
+
+The checks also reject 44 deliberate faults, such as a gap in the guard ring, a small button hole or a part under the jack terminals.
+
+## Solder the button after cleaning
+
+1. Fit the surface-mount parts on the rear.
+2. Solder the header from the front. The IN jack, the button and the pot are not fitted yet, so its joints are free.
+3. Clean the board, above all the hold node and the guard ring, and dry it. The button must not be washed with solvent, so it is not on the board yet.
+4. Solder the button on the front with little flux.
+5. Put the jacks, the pot and the panel on together, tighten the jack nuts, then solder the jacks and the pot from the rear. Keep flux and fingers away from the ring.
+6. Clean any new flux near the ring with a swab only, then do the [first test](/docs/project/how-to-use/#test-a-new-board-outside-the-case-first).
+
+## Holds
+
+| Hold | Settled by |
+| --- | --- |
+| Jack pad drills | Measure jacks on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
+| Travel of the button and its feel at 2 mm above the panel | Measure and try one button |
+| Side of the key slot against pin 1, and the height of a plugged cable | Measure a real header and cable |
+| Nut, washer, screw head, plug and knob sizes | Measure the real parts |
+| Panel material and thickness | Choose with the panel artwork |
+| Leakage at the hold node, sample error, pulse feedthrough | Bench tests, see [verification](/docs/verification/) |

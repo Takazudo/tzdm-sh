@@ -22,7 +22,7 @@ One OPA4197IPWR holds all amplifiers. The fourth is not used.
 | SLEW | 1 kΩ plus 0 to 500 kΩ into 5 × 100 nF C0G | 1.1 ms to 0.55 s from 10 to 90 % |
 | OUT | 1 kΩ inside the loop, 10 kΩ from the jack, 1 nF | Exact at the jack, stable with a cable of up to 10 nF |
 
-The hold node is a few millimetres of copper that must not leak: 100 GΩ at 10 V would already lose more than the parts do. A guard ring at the same voltage, driven by amplifier B, will surround it on the board.
+The hold node is a few millimetres of copper that must not leak: 100 GΩ at 10 V would already lose more than the parts do. On the board a guard ring at the same voltage, driven by amplifier B, [surrounds it](/docs/project/tzdm-sh/#the-guard-ring-keeps-leakage-away-from-the-hold-node). The node behind SLEW needs no ring: it has at most 500 kΩ to its source, so 100 GΩ of leakage moves it by only 0.05 mV.
 
 ## The trigger and the button each make their own pulse
 
