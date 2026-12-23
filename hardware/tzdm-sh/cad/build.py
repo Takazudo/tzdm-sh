@@ -57,8 +57,9 @@ def silk(board):
     for wing in (-0.7, 0.7):
         T.line(board, pcbnew.B_SilkS, (10.0, 10.2), (10.0 + wing, 11.2))
     T.text(board, '+5V', 11.6, 51.4, angle=270)
-    T.text(board, 'VCC', 12.3, 58.6)
-    T.text(board, 'VEE', 10.2, 86.1)
+    T.text(board, 'VCC', 11.35, 58.75)
+    T.line(board, pcbnew.B_SilkS, (10.65, 59.5), (10.65, 59.95))
+    T.text(board, 'VEE', 10.35, 86.85)
     T.text(board, 'GND', 13.0, 82.1)
     T.text(board, 'PULSE', 12.0, 73.9, angle=270)
     T.line(board, pcbnew.B_SilkS, (11.45, 71.15), (12.45, 71.15))  # keeps RED apart from PULSE
