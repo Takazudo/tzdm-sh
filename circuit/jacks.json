@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "module": "tzdm-sh",
+  "jacks": {
+    "IN": {"direction": "in", "kinds": ["audio", "cv"], "ohm": 990000.0, "safe_v": [-12, 12], "clean_v": 10, "sheet": "signal", "settings": {}},
+    "TRIG": {"direction": "in", "kinds": ["gate"], "ohm": 82000.0, "safe_v": [-12, 12], "high_v": 2.0, "low_v": 1.2, "sheet": "control", "settings": {}},
+    "OUT": {"direction": "out", "kinds": ["cv", "pitch"], "ohm": 7, "volts": [-10, 10], "sheet": "signal", "settings": {}}
+  }
+}
