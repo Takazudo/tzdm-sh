@@ -36,6 +36,7 @@ SCREW_HEAD_D = 6.0      # trial M3 oval head
 PLUG_D, PLUG_D_WIDE = 8.0, 10.0  # trial plug barrels; only the first is a limit
 PLUG_ALLOW = 0.6        # combined barrel diameter and position allowance, as used for tzdm-ao
 WEB_MIN = 1.0           # trial panel material beside a hole
+SLOT_WEB_MIN = 0.5      # trial panel material between a screw slot and the panel side
 PANEL_T_TOL = 0.10      # relative
 NUT_TOL = 0.10
 SPARE_THREAD_MIN = 0.5  # trial thread left in front of the nut
@@ -76,7 +77,8 @@ def _parts(tree):
         ref = name['Reference']
         out[ref] = dict(ref=ref, x=at[0] - ORIGIN, y=at[1] - ORIGIN, rot=(at + [0.0])[2], value=name['Value'], mpn=name.get('MPN', ''),
                         rear=child(fp, 'layer')[1] == 'B.Cu', footprint=fp[1].split(':')[-1],
-                        drill=[float(child(p, 'drill')[1]) for p in children(fp, 'pad') if child(p, 'drill') and child(p, 'drill')[1] != 'oval'])
+                        drill=[float(child(p, 'drill')[1]) for p in children(fp, 'pad') if child(p, 'drill') and child(p, 'drill')[1] != 'oval'],
+                        slot=[tuple(map(float, child(p, 'drill')[2:4])) for p in children(fp, 'pad') if child(p, 'drill') and child(p, 'drill')[1] == 'oval'])
     return out
 
 
@@ -87,7 +89,7 @@ def read() -> dict:
     holes, parts = _parts(panel), _parts(board)
     return dict(card=_rect(board), face=_rect(panel), card_t=thickness(board), panel_t=thickness(panel),
                 parts=parts, bores={p['value']: (p['x'], p['y'], p['drill'][0]) for r, p in holes.items() if r.startswith('B')},
-                fix={r: (p['x'], p['y'], p['drill'][0]) for r, p in holes.items() if r.startswith('H')})
+                fix={r: (round(p['x'], 3), round(p['y'], 3), *p['slot'][0]) for r, p in holes.items() if r.startswith('H')})
 
 
 def inside(shape, rect) -> float:
@@ -144,8 +146,8 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     row('front body inside the panel sides', min(sides(b) for b in fronts.values()), POT_TOL + AXIS_ERR, 'body 0.20, position 0.10')
     row('panel width inside 3HP', SLOT - (face[3] - face[1]), 0.0, 'none')
 
-    if set(d['bores']) != set(fronts) or len(d['fix']) != 2:
-        raise SystemExit('FAIL panel holes do not match the front parts and two fixing holes')
+    if set(d['bores']) != set(fronts) or {r: h[2:] for r, h in d['fix'].items()} != dict.fromkeys(L.FIX, (L.FIX_L, L.FIX_D)):
+        raise SystemExit('FAIL panel holes do not match the front parts and two screw slots')
     off = {r: max(abs(d['bores'][r][0] - parts[r]['x']), abs(d['bores'][r][1] - parts[r]['y'])) for r in fronts}
     row('panel hole centre to the axis of its part (0.01 limit)', 0.01 - max(off.values()), 0.0, 'none')
     free = lambda r, dia: d['bores'][r][2] / 2 - dia / 2 - off[r]
@@ -154,12 +156,14 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     row('pot shaft in its panel hole, radial', free('RV1', G.RP['shaft_d']), BORE_TOL / 2 + 2 * AXIS_ERR, 'hole 0.10 on diameter, position 0.20')
     row('button stem in its panel hole, radial', free('SW1', G.BP['stem_d']), (BORE_TOL + STEM_TOL) / 2 + 2 * AXIS_ERR,
         'hole 0.10 and stem 0.10 on diameter, position 0.20')
-    everything = [circle(*h) for h in [*d['bores'].values(), *d['fix'].values()]]
-    row('panel material beside a hole', min(inside(h, face) for h in everything), WEB_MIN, 'trial minimum 1.0')
-    row('panel material between holes', min(G.clearance(a, b) for i, a in enumerate(everything) for b in everything[:i]), WEB_MIN, 'trial minimum 1.0')
+    bores = [circle(*h) for h in d['bores'].values()]
+    slots = [('rect', x - length / 2, y - width / 2, x + length / 2, y + width / 2) for x, y, length, width in d['fix'].values()]
+    row('panel material beside a hole', min(inside(h, face) for h in bores), WEB_MIN, 'trial minimum 1.0')
+    row('panel material beside a screw slot', min(inside(s, face) for s in slots), SLOT_WEB_MIN + BORE_TOL / 2, 'trial minimum 0.5 at the round end of the slot')
+    row('panel material between holes', min(G.clearance(a, b) for i, a in enumerate(bores + slots) for b in (bores + slots)[:i]), WEB_MIN, 'trial minimum 1.0')
 
     # Hands, plugs, knob and screws
-    heads = [circle(x, y, SCREW_HEAD_D) for x, y, _ in d['fix'].values()]
+    heads = [circle(x, y, SCREW_HEAD_D) for x, y, *_ in d['fix'].values()]
     around = lambda refs, dia: [circle(parts[r]['x'], parts[r]['y'], dia) for r in refs]
     nuts, stem, plugs = around(jacks, G.P['nut_d']), around(['SW1'], G.BP['stem_d'])[0], {w: around(jacks, w) for w in (PLUG_D, PLUG_D_WIDE)}
     knob = around(['RV1'], max(KNOBS))[0]
@@ -210,7 +214,7 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     row('jack terminal beyond the card rear', G.P['terminal_len'] - d['card_t'], BODY_TOL + d['card_t'] * 0.1 + 0.5,
         'terminal 0.15, card 10 %, trial 0.5 solder length')
     row('pot front behind the panel', front - G.RP['housing_depth'] - G.RP['front_feature'], POT_TOL + BODY_TOL, 'housing 0.20, jack body 0.15')
-    for t in L.PANEL_THICKNESSES:
+    for t in (L.PANEL_T,):
         tol = BODY_TOL + t * PANEL_T_TOL
         row(f'spare thread in front of the nut, {t} panel', G.P['bushing_h'] - t - G.P['washer_h'] - G.P['nut_h'],
             tol + NUT_TOL + SPARE_THREAD_MIN, 'thread 0.15, panel 10 %, nut 0.10, trial 0.5 left')
@@ -225,7 +229,7 @@ def reported(d: dict) -> list[str]:
     f = {(f['ref'], f['name']): f for f in solids(d)}
     deep = lambda key: G.P['body_depth'] - f[key]['z'][0]
     cable, front = f['P1', 'idc-socket']['shape'], G.P['body_depth']
-    out = lambda top: ', '.join(f'{top - front - t:.1f} over a {t} panel' for t in L.PANEL_THICKNESSES)
+    out = lambda top: f'{top - front - L.PANEL_T:.1f} over the {L.PANEL_T} panel'
     return [f'depth behind the panel: {deep(("P1", "idc-socket")):.1f} to the top of the mated cable socket, {deep(("P1", "cable-bend")):.1f} with '
             f'the {G.HP["bend"]:.0f} mm trial cable bend; {deep(("P1", "insulator")):.1f} to the shroud',
             f'cable socket X {cable[1]:.2f} to {cable[3]:.2f}, Y {cable[2]:.2f} to {cable[4]:.2f}; its key stays inside the shroud',
@@ -259,6 +263,11 @@ def _set(d, key, **fields):
     d[key] = tuple(fields.get(n, v) for n, v in zip(names, d[key]))
 
 
+def _slot(d, ref, dx=0.0, dy=0.0):
+    x, y, *size = d['fix'][ref]
+    d['fix'][ref] = (x + dx, y + dy, *size)
+
+
 MUTATIONS = {
     'a button against the IN jack': ('front body to the next', lambda d: _move(d, 'SW1', dy=6.0)),
     'a pot over the header joints': ('solder joints of another part', lambda d: _move(d, 'RV1', dy=-5.5)),
@@ -273,8 +282,8 @@ MUTATIONS = {
     'a small jack hole': ('jack thread', lambda d: _hole(d, 'J3', 6.2)),
     'a small pot hole': ('pot shaft in its', lambda d: _hole(d, 'RV1', 6.2)),
     'a small button hole': ('button stem in its', lambda d: _hole(d, 'SW1', 3.8)),
-    'a fixing hole near the side': ('screw head inside', lambda d: d['fix'].update(H1=(2.42, 3.0, 3.2))),
-    'a fixing hole near J1': ('screw head to a nut', lambda d: d['fix'].update(H1=(7.5, 9.0, 3.2))),
+    'a screw slot at the side': ('beside a screw slot', lambda d: _slot(d, 'H2', dx=-0.2)),
+    'a screw slot near a front part': ('screw head to a nut', lambda d: _slot(d, 'H1', dy=12.0)),
     'a button close to a plug': ('button stem to a 10 mm plug', lambda d: _move(d, 'J2', dy=-3.5)),
     'a knob close to a plug': ('knob to a 10 mm plug', lambda d: _move(d, 'J3', dy=-12.0)),
     'a header behind the IN jack': ('solder joints of another part', lambda d: _shift(d, 'P1', dy=-9.0)),

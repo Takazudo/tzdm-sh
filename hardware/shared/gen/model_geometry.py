@@ -348,17 +348,23 @@ def prism(shape, y0: float, y1: float, colour):
     return mesh
 
 
-def write_glb(board: Path, panel: Path, out: Path, parts: dict[str, dict], board_t: float, panel_t: float,
-              limit=5_000_000) -> None:
+def write_glb(board: Path, panel: list | Path, out: Path, parts: dict[str, dict], board_t: float, panel_t: float,
+              limit=5_000_000, nuts: dict[str, tuple] | None = None) -> None:
     """Board, panel, parts, trial hardware and power cable in one GLB. parts: exports.parts(board); board and panel
     files must share their coordinates. Frame: metres, x right, y out of the board front, z = KiCad y.
-    Part nodes are named REF~feature~group~fidelity."""
+    Part nodes are named REF~feature~group~fidelity.
+
+    panel: meshes in this frame, or the file of a bare panel. nuts: colours of the dress nuts by reference."""
     import numpy as np
     import trimesh
     scene = trimesh.Scene()
     front = P['body_depth']  # the jack bodies seat on the panel rear
     with tempfile.TemporaryDirectory() as d:
         for name, pcb, lift in (('board', board, 0.0), ('panel', panel, board_t + front)):
+            if isinstance(pcb, list):        # metal and print of the finished panel, from hardware/shared/panel
+                for mesh in pcb:
+                    scene.add_geometry(mesh, geom_name=name)
+                continue
             glb = Path(d) / f'{name}.glb'
             subprocess.run(['kicad-cli', 'pcb', 'export', 'glb', '-f', '--no-components', '--include-pads', '--include-soldermask',
                             '--include-silkscreen', '-o', str(glb), str(pcb)], check=True, capture_output=True)
@@ -370,7 +376,7 @@ def write_glb(board: Path, panel: Path, out: Path, parts: dict[str, dict], board
         for f in solids:
             if f['name'] == 'package':
                 continue
-            mesh = prism(f['shape'], board_t + f['z'][0], board_t + f['z'][1], COLOURS.get(f['name'].split('-')[0], TERMINAL))
+            mesh = prism(f['shape'], board_t + f['z'][0], board_t + f['z'][1], ((nuts or {}).get(f['ref']) if f['name'] == 'nut' else None) or COLOURS.get(f['name'].split('-')[0], TERMINAL))
             name = f'{f["ref"]}~{f["name"]}~{f["group"]}~{f["fid"]}'
             scene.add_geometry(mesh, geom_name=name, node_name=name)
         model = PACKAGES / f'{part["footprint"]}.glb'

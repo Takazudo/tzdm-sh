@@ -8,16 +8,14 @@ from __future__ import annotations
 VARIANT = 'tzdm-sh'
 REVISION = 'r1'
 
-# Panel height, hole diameter and hole Y: Doepfer A-100 construction details (https://doepfer.de/a100_man/a100m_e.htm).
+# Panel height and slot Y: Doepfer A-100 construction details (https://doepfer.de/a100_man/a100m_e.htm).
 # Its width table has no 3HP row, so 14.90 on the 15.24 pitch is a project choice (as tzdm-b-mult-3u).
 HP = 3
 HP_PITCH = 5.08
 PANEL_W, PANEL_H = 14.90, 128.50
-PANEL_T = 1.6                       # drawn thickness; 2.0 aluminium is checked as well
-PANEL_THICKNESSES = (1.6, 2.0)
-FIX_D = 3.2
-FIX_X = 7.5                         # first hole of Doepfer's 5.08 grid, 0.05 from the middle of this panel
-FIX = {'H1': (FIX_X, 3.0), 'H2': (FIX_X, 125.5)}
+PANEL_T = 2.0                       # black anodised aluminium: https://tzdm.zudolab.dev/docs/architecture/panels/
+FIX_L, FIX_D = 5.7, 3.2             # M3 slots, long side across the panel
+FIX = {'H1': (11.395, 3.0), 'H2': (3.505, 125.5)}   # top right and bottom left; logo and name use the other two corners
 JACK_BORE_D = 6.6                   # as tzdm-ao: thread 6.0 +/-0.15
 POT_BORE_D = 6.8                    # as tzdm-osc: shaft 6.0 +0.0/-0.1, no bushing
 BUTTON_BORE_D = 4.3                 # stem 3.5
