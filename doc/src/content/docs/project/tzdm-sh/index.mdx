@@ -10,19 +10,25 @@ One board behind a 3HP panel carries the whole module: a trigger input, a button
 
 | Item | Value |
 | --- | --- |
-| Panel | 14.90 × 128.50 mm (3HP), drawn 1.6 mm thick |
+| Panel | 14.90 × 128.50 mm (3HP), 2.0 mm black anodised aluminium, white print |
 | Board | 14.5 × 109.8 mm, 2 layers, 1.6 mm |
 | Parts | 58: 3 jacks, the button and the pot on the front, everything else on the rear |
 | Depth behind the panel | 28.7 mm to the top of the plugged cable socket, about 39 mm with a cable bend |
-| Button | 2.4 mm out of a 1.6 mm panel, 2.0 mm out of a 2.0 mm panel |
-| Pot shaft | 9.4 mm out of a 1.6 mm panel. It takes a push-on knob for a flatted 6 mm shaft, up to 12 mm wide |
-| Fixing | One M3 hole at the top and one at the bottom, Ø3.2 mm, 7.5 mm from the left edge |
+| Button | 2.0 mm out of the panel |
+| Pot shaft | 9.0 mm out of the panel. It takes a push-on knob for a flatted 6 mm shaft, up to 12 mm wide |
+| Fixing | Two slots for M3, 5.7 × 3.2 mm: top right and bottom left |
 
 ![Front and rear views of the board with three jacks, the button, the pot and the power header](/img/tzdm-sh/layout.svg)
 
-From the top: TRIG, SAMPLE, IN, SLEW, OUT. The bare panel does not name them; the later artwork must do that. The rear side of the board names every front part and its test points: +5 V, VCC, VEE, GND and the sample pulse.
+From the top: TRIG, SAMPLE, IN, SLEW, OUT. The panel names them. The rear side of the board names every front part and its test points: +5 V, VCC, VEE, GND and the sample pulse.
 
 [Parts list](/docs/project/tzdm-sh/bom/)
+
+## Black panel with white print
+
+![Front panel of tzdm-sh: white lines run round the parts and along the signal path on black metal](/img/tzdm-sh/panel.svg)
+
+The panel follows the [style of all tzdm panels](https://tzdm.zudolab.dev/docs/architecture/panels/). Black nuts mark inputs, red nuts outputs. Lines and names are drawn from the part positions: after a change, run [`cad/build.py`](https://github.com/Takazudo/tzdm-sh/tree/main/hardware/tzdm-sh). **No panel has been made.**
 
 ## 3D view
 
@@ -83,9 +89,9 @@ All parts fit and route on two layers at 3HP, so 4HP is not needed. The numbers 
 | Board edge in the 15.24 mm slot | 0.37 mm, 0.07 mm left after tolerances |
 | Bodies, terminals and cable | No collision, also with the same module next door |
 | 100 nF capacitors | Within 3 mm of the supply pins, pad to pad |
-| Pressed button | 1.7 mm above a 2.0 mm panel, with a trial travel of 0.3 mm |
+| Pressed button | 1.7 mm above the panel, with a trial travel of 0.3 mm |
 | Pot front behind the panel | 1.0 mm |
-| Thread in front of the nut | 1.8 mm with a 1.6 mm panel, 1.4 mm with 2.0 mm |
+| Thread in front of the nut | 1.4 mm |
 | Button to an Ø10 mm plug at TRIG or IN | 6.7 mm |
 | Ø12 mm knob to an Ø10 mm plug at OUT | 15.4 mm |
 | Ø10 mm plugs of two modules side by side | 5.2 mm |
@@ -109,5 +115,5 @@ The checks also reject 44 deliberate faults, such as a gap in the guard ring, a 
 | Travel of the button and its feel at 2 mm above the panel | Measure and try one button |
 | Side of the key slot against pin 1, and the height of a plugged cable | Measure a real header and cable |
 | Nut, washer, screw head, plug and knob sizes | Measure the real parts |
-| Panel material and thickness | Choose with the panel artwork |
+| Metal beside the screw slots (0.65 mm), print and tolerances of the panel | [Settle with a panel maker](https://tzdm.zudolab.dev/docs/architecture/panels/#open-before-a-panel-is-ordered) |
 | Leakage at the hold node, sample error, pulse feedthrough | Bench tests, see [verification](/docs/verification/) |
