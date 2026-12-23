@@ -54,7 +54,7 @@
       "class": "PROJECT_STATE",
       "value": "A rising edge at B with A low and R high starts one pulse at Q. A trigger during a pulse has no effect. R low ends the pulse; R going high while A is low and B is high also starts one.",
       "unit": "NONE",
-      "conditions": "A is tied to GND and R to +5 V.",
+      "conditions": "Function table of the data sheet. On this board A is tied to GND and R to +5 V.",
       "locator": "src-cd74hc221m96-ds: description and truth table with notes, physical PDF index 0 and 1, printed 1 and 2",
       "provenance": "PRIMARY-SPEC",
       "verdict": "PASS - primary-source confirmed",
