@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-tmux6112pwr-droop",
+      "record_ids": [
+        "rec-tmux6112pwr"
+      ],
+      "fact_ids": [
+        "fact-tmux6112pwr-off-leakage-25c",
+        "fact-tmux6112pwr-off-leakage-85c"
+      ],
+      "conditions": "5 pA typical from the switch and 5 pA from the op amp discharge 20 nF at 0.5 mV/s. Leakage over the board is not in this number and can be larger.",
+      "verdict": "NEEDS BENCH"
+    },
+    {
+      "interaction_id": "int-tmux6112pwr-settling",
+      "record_ids": [
+        "rec-tmux6112pwr"
+      ],
+      "fact_ids": [
+        "fact-tmux6112pwr-ron-curve",
+        "fact-tmux6112pwr-channel-current"
+      ],
+      "conditions": "The shortest pulse of 203 us and the highest resistance leave 0.47 mV of a 10 V step.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

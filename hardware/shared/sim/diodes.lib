@@ -1,0 +1,14 @@
+* Data-sheet-fitted substitutes, not vendor SPICE models. Copied from Takazudo/tzdm-ao@ba6106f
+* hardware/shared/sim/models/fitted-diodes.lib, where fit.py and its README give the fits.
+* BAT54S: Nexperia data sheet VF maxima at 25 C (0.24 V at 0.1 mA, 0.32 V at 1 mA, 0.4 V at 10 mA).
+.model D_BAT54 D (IS=1.03e-7 N=1.35 RS=1.5 EG=0.69 XTI=2 CJO=10p M=0.4 TT=5n BV=30 IBV=2u)
+* BAV199: Diodes Inc. DS30232 maximum VF table; leakage scaled to the IR maxima (5 nA at 75 V 25 C, 80 nA at 150 C).
+.model D_BAV199_MAXVF D (IS=3.7745e-14 N=1.46 RS=1.08 EG=1.11 XTI=3 CJO=1.6p M=0.3 TT=1u BV=85 IBV=100u)
+.subckt BAV199_LEAK a k
+D1 a k D_BAV199_MAXVF
+BLK k a I={5n/0.8875*(0.55*tanh(v(k,a)/2)+0.0045*v(k,a))*exp(0.022181*(temper-25))}
+.ends
+* SS14: Vishay SS12-SS16 data sheet Fig. 3, typical readings.
+.model D_SS14_TYP D (IS=3.1177e-07 N=1.00 RS=0.07 EG=0.69 XTI=2 CJO=200p M=0.5 TT=10n BV=40 IBV=0.2m)
+* Comparator output stage: a switch to ground with the typical 110 mV at 2.4 mA of the LM393B data sheet.
+.model S_LM393 SW (VT=0 VH=1m RON=46 ROFF=1e9)

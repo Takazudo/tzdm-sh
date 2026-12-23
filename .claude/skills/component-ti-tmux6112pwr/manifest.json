@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "skill": "component-ti-tmux6112pwr",
+  "records": [
+    {
+      "record_id": "rec-tmux6112pwr",
+      "line_id": "line-tmux6112pwr",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "TMUX6112PWR",
+      "manufacturer": "Texas Instruments",
+      "lcsc": "C2673384",
+      "package": "TSSOP-16 (PW)",
+      "source_ids": [
+        "src-tmux6112pwr-datasheet",
+        "src-tmux6112pwr-jlcpcb",
+        "src-tmux6112pwr-project"
+      ],
+      "fact_ids": [
+        "fact-tmux6112pwr-manufacturer",
+        "fact-tmux6112pwr-orderable-identity",
+        "fact-tmux6112pwr-pinout",
+        "fact-tmux6112pwr-supply-absolute",
+        "fact-tmux6112pwr-digital-input-absolute",
+        "fact-tmux6112pwr-analog-pin-absolute",
+        "fact-tmux6112pwr-supply-range",
+        "fact-tmux6112pwr-logic-thresholds",
+        "fact-tmux6112pwr-select-pulldown",
+        "fact-tmux6112pwr-ron-85c",
+        "fact-tmux6112pwr-off-leakage-85c",
+        "fact-tmux6112pwr-on-leakage-85c",
+        "fact-tmux6112pwr-normal-supply-current",
+        "fact-tmux6112pwr-truth-table",
+        "fact-tmux6112pwr-lcsc-identity",
+        "fact-tmux6112pwr-channel-current",
+        "fact-tmux6112pwr-ron-curve",
+        "fact-tmux6112pwr-charge-injection",
+        "fact-tmux6112pwr-off-leakage-25c",
+        "fact-tmux6112pwr-off-isolation",
+        "fact-tmux6112pwr-application",
+        "fact-tmux6112pwr-procurement",
+        "fact-tmux6112pwr-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-tmux6112pwr-droop",
+        "int-tmux6112pwr-settling"
+      ],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

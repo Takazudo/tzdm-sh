@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-cd74hc221m96-manufacturer",
+      "record_id": "rec-cd74hc221m96",
+      "source_id": "src-cd74hc221m96-ds",
+      "class": "PROJECT_STATE",
+      "value": "Texas Instruments",
+      "unit": "NONE",
+      "conditions": "Manufacturer of the exact orderable.",
+      "locator": "src-cd74hc221m96-ds: title block, physical PDF index 0, printed 1",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-cd74hc221m96-orderable-identity",
+      "record_id": "rec-cd74hc221m96",
+      "source_id": "src-cd74hc221m96-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "mpn": "CD74HC221M96",
+        "package": "SOIC (D) 16",
+        "packing": "2500, large tape and reel"
+      },
+      "unit": "NONE",
+      "conditions": "Exact orderable row; not stock.",
+      "locator": "Package option addendum table row CD74HC221M96",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-cd74hc221m96-pinout",
+      "record_id": "rec-cd74hc221m96",
+      "source_id": "src-cd74hc221m96-ds",
+      "class": "PROJECT_STATE",
+      "value": "1A 1; 1B 2; 1R 3; inverted 1Q 4; 2Q 5; 2CX 6; 2RXCX 7; GND 8; 2A 9; 2B 10; 2R 11; inverted 2Q 12; 1Q 13; 1CX 14; 1RXCX 15; VCC 16",
+      "unit": "NONE",
+      "conditions": "The logic diagram names pin 13 as Q and pin 4 as its inverse; the record in zudo-osc-hole-field has them the wrong way round.",
+      "locator": "src-cd74hc221m96-ds: Pinout figure and functional diagram, physical PDF index 1, printed 2; logic diagram, index 2, printed 3",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-cd74hc221m96-function",
+      "record_id": "rec-cd74hc221m96",
+      "source_id": "src-cd74hc221m96-ds",
+      "class": "PROJECT_STATE",
+      "value": "A rising edge at B with A low and R high starts one pulse at Q. A trigger during a pulse has no effect. R low ends the pulse; R going high while A is low and B is high also starts one.",
+      "unit": "NONE",
+      "conditions": "A is tied to GND and R to +5 V.",
+      "locator": "src-cd74hc221m96-ds: description and truth table with notes, physical PDF index 0 and 1, printed 1 and 2",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-cd74hc221m96-absolute-maximum",
+      "record_id": "rec-cd74hc221m96",
+      "source_id": "src-cd74hc221m96-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": {
+        "VCC_min_V": -0.5,
+        "VCC_max_V": 7,
+        "IIK_mA": 20,
+        "IOK_mA": 20,
+        "IO_mA": 25,
+        "ICC_mA": 50
+      },
+      "unit": "V / mA",
+      "conditions": "Stress rating, not an operating condition.",
+      "locator": "src-cd74hc221m96-ds: Absolute Maximum Ratings table, physical PDF index 3, printed 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-cd74hc221m96-operating",
+      "record_id": "rec-cd74hc221m96",
+      "source_id": "src-cd74hc221m96-ds",
+      "class": "RECOMMENDED_OPERATION",
+      "value": {
+        "VCC_min_V": 2,
+        "VCC_max_V": 6,
+        "temp_C": "-55..125",
+        "B_rise_time": "unlimited"
+      },
+      "unit": "V / C",
+      "conditions": "HC types.",
+      "locator": "src-cd74hc221m96-ds: Operating Conditions table, physical PDF index 3, printed 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-cd74hc221m96-input-levels",
+      "record_id": "rec-cd74hc221m96",
+      "source_id": "src-cd74hc221m96-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "VIH_min_V": 3.15,
+        "VIL_max_V": 1.35
+      },
+      "unit": "V",
+      "conditions": "VCC 4.5 V, all temperatures. At 5 V the design uses 3.5 V and 1.5 V, the same share of the supply.",
+      "locator": "src-cd74hc221m96-ds: DC Electrical Specifications table, VIH and VIL rows, physical PDF index 3, printed 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-cd74hc221m96-output-high",
+      "record_id": "rec-cd74hc221m96",
+      "source_id": "src-cd74hc221m96-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": 4.4,
+      "unit": "V",
+      "conditions": "Minimum at VCC 4.5 V and 0.02 mA; 3.84 V at 4 mA from -40 to 85 C.",
+      "locator": "src-cd74hc221m96-ds: DC Electrical Specifications table, VOH rows, physical PDF index 3, printed 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-cd74hc221m96-quiescent",
+      "record_id": "rec-cd74hc221m96",
+      "source_id": "src-cd74hc221m96-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": 80,
+      "unit": "uA",
+      "conditions": "Maximum at VCC 6 V, -40 to 85 C, without a pulse.",
+      "locator": "src-cd74hc221m96-ds: DC Electrical Specifications table, ICC row, physical PDF index 4, printed 5",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-cd74hc221m96-pulse-width",
+      "record_id": "rec-cd74hc221m96",
+      "source_id": "src-cd74hc221m96-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "min_25C_us": 630,
+        "max_25C_us": 770,
+        "min_85C_us": 602,
+        "max_85C_us": 798
+      },
+      "unit": "us",
+      "conditions": "VCC 5 V, CX 0.1 uF, RX 10 k. The board uses 10 nF and 37.4 k, which the table does not cover.",
+      "locator": "src-cd74hc221m96-ds: Prerequisite For Switching Function table, output pulse width row, physical PDF index 5, printed 6",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-cd74hc221m96-k-factor",
+      "record_id": "rec-cd74hc221m96",
+      "source_id": "src-cd74hc221m96-ds",
+      "class": "TYPICAL_CURVE",
+      "value": {
+        "range_at_5V": "0.64 to 0.80",
+        "curves": 4
+      },
+      "unit": "NONE",
+      "conditions": "Read visually. The figure does not say which capacitor belongs to which curve. With 10 % for the part, 1 % for RX and 5 % for CX the pulse is 203 to 347 us.",
+      "locator": "src-cd74hc221m96-ds: Figure 6 K factor vs supply voltage, physical PDF index 7, printed 8",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-cd74hc221m96-lcsc-identity",
+      "record_id": "rec-cd74hc221m96",
+      "source_id": "src-cd74hc221m96-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C133954",
+        "manufacturer": "Texas Instruments",
+        "mpn": "CD74HC221M96",
+        "variant": "listed model CD74HC221M96, brand Texas Instruments, package SOIC-16; JLCPCB library Extended; stock 959 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C133954",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-cd74hc221m96-application",
+      "record_id": "rec-cd74hc221m96",
+      "source_id": "src-cd74hc221m96-project",
+      "class": "PROJECT_STATE",
+      "value": "U5. Half 1 makes the pulse for TRIG, half 2 the pulse for the SAMPLE button. Placed as U5.",
+      "unit": "NONE",
+      "conditions": "Design choice. The calculated and simulated results are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section SHEETS: every part of this line",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-cd74hc221m96-procurement",
+      "record_id": "rec-cd74hc221m96",
+      "source_id": "src-cd74hc221m96-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C133954: 1 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-cd74hc221m96-mechanical-fit",
+      "record_id": "rec-cd74hc221m96",
+      "source_id": "src-cd74hc221m96-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

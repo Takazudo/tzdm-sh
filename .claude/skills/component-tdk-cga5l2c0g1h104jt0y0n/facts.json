@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-cga5l2c0g1h104jt0y0n-manufacturer",
+      "record_id": "rec-cga5l2c0g1h104jt0y0n",
+      "source_id": "src-cga5l2c0g1h104jt0y0n-ds",
+      "class": "PROJECT_STATE",
+      "value": "TDK",
+      "unit": "NONE",
+      "conditions": "Distributor copy of the TDK series sheet.",
+      "locator": "Title block, page 1 (index 0)",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-cga5l2c0g1h104jt0y0n-exact-identity",
+      "record_id": "rec-cga5l2c0g1h104jt0y0n",
+      "source_id": "src-cga5l2c0g1h104jt0y0n-ds",
+      "class": "PROJECT_STATE",
+      "value": "CGA5L2C0G1H104J with the suffix T0Y0N; the sheet lists the catalogue number CGA5L2C0G1H104J160AA for the same capacitor",
+      "unit": "NONE",
+      "conditions": "The sheet explains that the last characters differ between the catalogue number and the label.",
+      "locator": "Capacitance range table, C0G 100 nF 50 V row",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-cga5l2c0g1h104jt0y0n-capacitance",
+      "record_id": "rec-cga5l2c0g1h104jt0y0n",
+      "source_id": "src-cga5l2c0g1h104jt0y0n-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "nominal_nF": 100,
+        "tolerance_pct": 5
+      },
+      "unit": "nF / %",
+      "conditions": "C0G.",
+      "locator": "Capacitance range table, C0G 100 nF 50 V row",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-cga5l2c0g1h104jt0y0n-voltage",
+      "record_id": "rec-cga5l2c0g1h104jt0y0n",
+      "source_id": "src-cga5l2c0g1h104jt0y0n-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": 50,
+      "unit": "V",
+      "conditions": "Rated DC voltage. The slew node stays between the supply rails.",
+      "locator": "Capacitance range table, 50 V column",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-cga5l2c0g1h104jt0y0n-tcc",
+      "record_id": "rec-cga5l2c0g1h104jt0y0n",
+      "source_id": "src-cga5l2c0g1h104jt0y0n-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": 30,
+      "unit": "ppm/C",
+      "conditions": "Plus or minus, -55 to +125 C.",
+      "locator": "Temperature characteristics table, C0G row",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-cga5l2c0g1h104jt0y0n-dimensions",
+      "record_id": "rec-cga5l2c0g1h104jt0y0n",
+      "source_id": "src-cga5l2c0g1h104jt0y0n-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "L_mm": "3.20 +/-0.20",
+        "W_mm": "1.60 +/-0.20",
+        "T_mm": "1.60 +/-0.20",
+        "project_land": "tzdm-sh:C_1206_3216Metric"
+      },
+      "unit": "mm",
+      "conditions": "CGA5 row.",
+      "locator": "Dimensions table row CGA5, printed page 3/23",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-cga5l2c0g1h104jt0y0n-lcsc-identity",
+      "record_id": "rec-cga5l2c0g1h104jt0y0n",
+      "source_id": "src-cga5l2c0g1h104jt0y0n-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C338082",
+        "manufacturer": "TDK",
+        "mpn": "CGA5L2C0G1H104JT0Y0N",
+        "variant": "listed model CGA5L2C0G1H104JT0Y0N, brand TDK, package 1206; JLCPCB library Extended; stock 1559 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C338082",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-cga5l2c0g1h104jt0y0n-application",
+      "record_id": "rec-cga5l2c0g1h104jt0y0n",
+      "source_id": "src-cga5l2c0g1h104jt0y0n-project",
+      "class": "PROJECT_STATE",
+      "value": "C11 to C15 in parallel are the 500 nF of the slew. Placed as C11, C12, C13, C14, C15.",
+      "unit": "NONE",
+      "conditions": "Design choice. The calculated and simulated results are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section SHEETS: every part of this line",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-cga5l2c0g1h104jt0y0n-procurement",
+      "record_id": "rec-cga5l2c0g1h104jt0y0n",
+      "source_id": "src-cga5l2c0g1h104jt0y0n-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C338082: 5 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-cga5l2c0g1h104jt0y0n-mechanical-fit",
+      "record_id": "rec-cga5l2c0g1h104jt0y0n",
+      "source_id": "src-cga5l2c0g1h104jt0y0n-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

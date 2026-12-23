@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-pts645sm13smtr92-bounce",
+      "record_ids": [
+        "rec-pts645sm13smtr92"
+      ],
+      "fact_ids": [
+        "fact-pts645sm13smtr92-contacts"
+      ],
+      "conditions": "100 k and 100 nF hold the input of U5 above its guaranteed high level for openings shorter than 3.5 ms. Longer bounce could take the sample again.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

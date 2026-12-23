@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-cd74hc221m96-pulse",
+      "record_ids": [
+        "rec-cd74hc221m96"
+      ],
+      "fact_ids": [
+        "fact-cd74hc221m96-pulse-width",
+        "fact-cd74hc221m96-k-factor"
+      ],
+      "conditions": "The pulse must be long enough to charge the hold capacitors. Measure it on both halves at the first power-up: 200 to 350 us.",
+      "verdict": "NEEDS BENCH"
+    },
+    {
+      "interaction_id": "int-cd74hc221m96-power-up",
+      "record_ids": [
+        "rec-cd74hc221m96"
+      ],
+      "fact_ids": [
+        "fact-cd74hc221m96-function"
+      ],
+      "conditions": "The state at power-up is not defined by the design. A first pulse after power-up only takes one sample.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

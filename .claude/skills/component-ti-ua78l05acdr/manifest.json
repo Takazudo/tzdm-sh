@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "skill": "component-ti-ua78l05acdr",
+  "records": [
+    {
+      "record_id": "rec-ua78l05acdr",
+      "line_id": "line-ua78l05acdr",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "UA78L05ACDR",
+      "manufacturer": "Texas Instruments",
+      "lcsc": "C87360",
+      "package": "SOIC-8 (D)",
+      "source_ids": [
+        "src-ua78l05acdr-ds",
+        "src-ua78l05acdr-jlcpcb",
+        "src-ua78l05acdr-project"
+      ],
+      "fact_ids": [
+        "fact-ua78l05acdr-manufacturer",
+        "fact-ua78l05acdr-orderable-identity",
+        "fact-ua78l05acdr-pinout",
+        "fact-ua78l05acdr-input-absolute",
+        "fact-ua78l05acdr-input-recommended",
+        "fact-ua78l05acdr-output-voltage",
+        "fact-ua78l05acdr-dropout",
+        "fact-ua78l05acdr-capacitors",
+        "fact-ua78l05acdr-thermal",
+        "fact-ua78l05acdr-lcsc-identity",
+        "fact-ua78l05acdr-application",
+        "fact-ua78l05acdr-procurement",
+        "fact-ua78l05acdr-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-ua78l05acdr-load"
+      ],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

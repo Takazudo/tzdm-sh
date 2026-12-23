@@ -1,0 +1,11 @@
+{
+  "meta": {
+    "filename": "tzdm-sh.kicad_pro",
+    "version": 3
+  },
+  "sheets": [],
+  "text_variables": {},
+  "erc": {
+    "erc_exclusions": []
+  }
+}

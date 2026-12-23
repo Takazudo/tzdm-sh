@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-cd74hc221m96",
+      "record_id": "rec-cd74hc221m96",
+      "symbol": "CD74HC221",
+      "footprint": "SOIC-16_3.9x9.9mm_P1.27mm",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1A",
+          "footprint_pad": "1",
+          "function": "falling-edge trigger, tied to GND",
+          "net": "U5: GND"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "1B",
+          "footprint_pad": "2",
+          "function": "rising-edge trigger",
+          "net": "U5: TRIG_G"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "1R",
+          "footprint_pad": "3",
+          "function": "active-low reset, tied high",
+          "net": "U5: +5V"
+        },
+        {
+          "symbol_pin": "4",
+          "name": "1Q inverted",
+          "footprint_pad": "4",
+          "function": "inverted output 1, open",
+          "net": "U5: no connection"
+        },
+        {
+          "symbol_pin": "5",
+          "name": "2Q",
+          "footprint_pad": "5",
+          "function": "output 2",
+          "net": "U5: P2"
+        },
+        {
+          "symbol_pin": "6",
+          "name": "2CX",
+          "footprint_pad": "6",
+          "function": "timing capacitor 2",
+          "net": "U5: CX2"
+        },
+        {
+          "symbol_pin": "7",
+          "name": "2RXCX",
+          "footprint_pad": "7",
+          "function": "timing resistor and capacitor 2",
+          "net": "U5: RC2"
+        },
+        {
+          "symbol_pin": "8",
+          "name": "GND",
+          "footprint_pad": "8",
+          "function": "ground",
+          "net": "U5: GND"
+        },
+        {
+          "symbol_pin": "9",
+          "name": "2A",
+          "footprint_pad": "9",
+          "function": "falling-edge trigger, tied to GND",
+          "net": "U5: GND"
+        },
+        {
+          "symbol_pin": "10",
+          "name": "2B",
+          "footprint_pad": "10",
+          "function": "rising-edge trigger",
+          "net": "U5: BTN"
+        },
+        {
+          "symbol_pin": "11",
+          "name": "2R",
+          "footprint_pad": "11",
+          "function": "active-low reset, tied high",
+          "net": "U5: +5V"
+        },
+        {
+          "symbol_pin": "12",
+          "name": "2Q inverted",
+          "footprint_pad": "12",
+          "function": "inverted output 2, open",
+          "net": "U5: no connection"
+        },
+        {
+          "symbol_pin": "13",
+          "name": "1Q",
+          "footprint_pad": "13",
+          "function": "output 1",
+          "net": "U5: P1"
+        },
+        {
+          "symbol_pin": "14",
+          "name": "1CX",
+          "footprint_pad": "14",
+          "function": "timing capacitor 1",
+          "net": "U5: CX1"
+        },
+        {
+          "symbol_pin": "15",
+          "name": "1RXCX",
+          "footprint_pad": "15",
+          "function": "timing resistor and capacitor 1",
+          "net": "U5: RC1"
+        },
+        {
+          "symbol_pin": "16",
+          "name": "VCC",
+          "footprint_pad": "16",
+          "function": "positive supply",
+          "net": "U5: +5V"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with a kicad-cli netlist export"
+    }
+  ]
+}

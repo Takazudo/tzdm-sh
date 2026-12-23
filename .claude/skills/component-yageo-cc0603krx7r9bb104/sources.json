@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "src-cc0603krx7r9bb104-ds",
+      "record_id": "rec-cc0603krx7r9bb104",
+      "document_title": "YAGEO specification sheet CC0603KRX7R9BB104 (CC X7R, 0.1 uF, 10%, 50 VDC, 0603/1608)",
+      "document_number": "CC0603KRX7R9BB104",
+      "revision": "generated 12/20/2026; no document revision stated",
+      "document_date": "2026-12-20",
+      "authoritative_url": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-20",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "aa14630c4c589daf8334930740c80dc839607d171867123c8e297ac976a05959",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "none printed (first sheet)",
+      "locator": "Page 1 (index 0) title block, General Information table, Dimensions table, Specifications table and Packaging Specifications rows; page 2 (index 1) Simulations figure Capacitance Change vs. DC Voltage Bias",
+      "evidence_extract": "Direct download from yageogroup.com 2026-12-20 (the same generator the fitted CC0603JRNPO9BN100/220 sources use), 4 pages, 285940 bytes. Title CC0603KRX7R9BB104: CC X7R, Ceramic, 0.1 uF, 10%, 50 VDC, X7R, SMD, MLCC, General Purpose, 0603 / 1608. L 1.6 +/-0.1, W 0.8 +/-0.1, T 0.8 +/-0.1, B 0.4 +/-0.2 mm; temperature range -55/+125 C; DF 3.5%; IR 5 GOhm; endurance 200% rated voltage; T&R 178 mm paper tape, 4000; MSL 1; tin termination. Page 2 DC-bias chart is a K-SIM simulation of typical response ('These are simulations. This is not a specification!'): about -6 % at 12.5 V read from the plot. Stored in circuit-dev-resources yageo/cc0603krx7r9bb104/.",
+      "retained_path": ".circuit-cache/sources/src-cc0603krx7r9bb104-ds/document.pdf"
+    },
+    {
+      "source_id": "src-cc0603krx7r9bb104-jlcpcb",
+      "record_id": "rec-cc0603krx7r9bb104",
+      "document_title": "JLCPCB part detail C14663",
+      "document_number": "C14663",
+      "revision": "live listing read 2026-12-23",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://jlcpcb.com/partdetail/C14663",
+      "alternate_authoritative_url": "https://www.lcsc.com/product-detail/C14663.html",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "DISTRIBUTOR_IDENTITY",
+      "sha256": "f6cb0be043447c1f23e26036449d6a497c95167b6f5a70324809cd03e01bb073",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "web listing",
+      "locator": "Section: public parts search row of C14663, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "evidence_extract": "{\"componentBrandEn\": \"YAGEO\", \"componentCode\": \"C14663\", \"componentLibraryType\": \"base\", \"componentModelEn\": \"CC0603KRX7R9BB104\", \"componentSpecificationEn\": \"0603\", \"stockCount\": 35836931}",
+      "refresh_policy": "VOLATILE-HTML",
+      "identity_extract_sha256": "f696c3affd368b4e9a1c67f35f02a78fb5d40bcb14a030bee15c12d9c6d1123d",
+      "refresh_note": "The listing is not deterministic across time: stock changes. The SHA-256 covers the extract above, not a page; the identity hash covers the canonical identity value recorded with it."
+    },
+    {
+      "source_id": "src-cc0603krx7r9bb104-project",
+      "record_id": "rec-cc0603krx7r9bb104",
+      "document_title": "Sample and hold circuit specification (single maintained circuit source)",
+      "document_number": "hardware/shared/gen/spec.py",
+      "revision": "22c2ebbe4625545f454870c9c791c1455233503f",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-sh/blob/22c2ebbe4625545f454870c9c791c1455233503f/hardware/shared/gen/spec.py",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "PROJECT_GENERATOR",
+      "sha256": "9f48b638c6a95cee50aa79d907c1a64aadd192e58161861314ec0145a4097285",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not paginated",
+      "locator": "Section LINES and SHEETS; hardware/shared/gen/verify.py compares them with a kicad-cli 10.0.9 netlist export",
+      "evidence_extract": "The only maintained electrical source of the module: orderable lines, placements and nets."
+    }
+  ]
+}

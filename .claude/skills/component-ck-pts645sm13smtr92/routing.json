@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-pts645sm13smtr92",
+      "record_id": "rec-pts645sm13smtr92",
+      "aliases": {
+        "mpn": [
+          "PTS645SM13SMTR92 LFS"
+        ],
+        "lcsc": [
+          "C285488"
+        ],
+        "manufacturer": [
+          "C&K"
+        ],
+        "function": [
+          "sample push button"
+        ]
+      },
+      "positive": [
+        "check PTS645SM13SMTR92 LFS pinout",
+        "sample push button PTS645SM13SMTR92 LFS",
+        "audit C285488"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

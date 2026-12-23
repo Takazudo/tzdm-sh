@@ -1,3 +1,18 @@
 # tzdm-sh
 
-Sample and hold with slew for Takazudo Modular (tzdm), Eurorack 3U. Work in progress.
+Sample and hold with slew for Takazudo Modular (tzdm), Eurorack 3U. A trigger or a button press samples the input for about a quarter of a millisecond, and the output holds that voltage until the next one. SLEW makes the output glide to each new value.
+
+The circuit is drawn, simulated and checked. The board is not drawn yet. Nothing is ordered, built or measured.
+
+- [Documentation source](doc/src/content/docs/project/index.mdx). The site is not published yet ([deployment](circuit/WORKFLOW.md#deployment)).
+- [Hardware](hardware/tzdm-sh/README.md), [shared hardware and tools](hardware/shared/README.md)
+- [Workflow](circuit/WORKFLOW.md)
+
+```sh
+pnpm install
+pnpm dev                       # documentation site
+bash verification/validate.sh  # offline checks
+bash verification/kicad.sh     # KiCad 10.0.9 checks
+python3 hardware/shared/sim/run.py  # simulation: ngspice 42, downloads the TI model
+node verification/browser.mjs  # page screenshots, after pnpm build; needs Playwright
+```

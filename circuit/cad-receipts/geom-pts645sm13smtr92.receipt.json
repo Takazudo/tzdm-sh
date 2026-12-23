@@ -1,0 +1,135 @@
+{
+  "receipt_version": 1,
+  "identity": {
+    "asset_id": "geom-pts645sm13smtr92",
+    "record_id": "rec-pts645sm13smtr92",
+    "manufacturer": "C&K",
+    "mpn": "PTS645SM13SMTR92 LFS",
+    "package": "SW_CK_PTS645_SMTR92",
+    "variant_notes": "Tact switch with a 13 mm stem; not vendor CAD"
+  },
+  "acquisition": {
+    "provider": "project-generated (hardware/shared/gen/model_geometry.py)",
+    "library_release_tag": null,
+    "source_url": null,
+    "acquired_on": null,
+    "original_filenames": [],
+    "sha256": {}
+  },
+  "representation": {
+    "files": [],
+    "formats": [
+      "features written into the variant assembly GLBs"
+    ],
+    "units": "mm (footprint frame: x right, y down; h above the mounting face)",
+    "original_paths": []
+  },
+  "fidelity": {
+    "class": "derived",
+    "reason": "Primitives from the dimensions under derivation.parameters. Features marked envelope are labelled bounding volumes. Not printed on a drawing: travel.",
+    "evidence": [
+      "C&K PTS645 Series data sheet, page B-92: 13.0 MM HEIGHT ONLY and PCB LAYOUT"
+    ]
+  },
+  "derivation": {
+    "derived": true,
+    "input_sha256": {
+      "src-pts645sm13smtr92-drawing": "a99dd963d4d0f7263ac0f80cf8d4aa14d812bb206aa5061bd30bb394eaa4eb90",
+      "hardware/shared/lib/tzdm-sh.pretty/SW_CK_PTS645_SMTR92.kicad_mod": "42f2108e976e66b4c59d1d183aa688eefc1dc0b3484b788101396babe419b609"
+    },
+    "tool": "hardware/shared/gen/model_geometry.py",
+    "tool_version": "committed with this receipt",
+    "parameters": {
+      "body": {
+        "value": 6.2,
+        "status": "dimensioned",
+        "locator": "13.0 mm height drawing, 6.2 x 6.2"
+      },
+      "body_h": {
+        "value": 3.45,
+        "status": "dimensioned",
+        "locator": "13.0 mm height drawing, 3.45"
+      },
+      "rivet_h": {
+        "value": 0.3,
+        "status": "dimensioned",
+        "locator": "13.0 mm height drawing, (0.3) above the body"
+      },
+      "height": {
+        "value": 13.0,
+        "status": "dimensioned",
+        "locator": "13.0 mm height drawing, 13 +/-0.1 from the board"
+      },
+      "stem_d": {
+        "value": 3.5,
+        "status": "dimensioned",
+        "locator": "13.0 mm height drawing, dia 3.5; the line work narrows to about 3.1 at the end"
+      },
+      "lead_span": {
+        "value": 9.0,
+        "status": "dimensioned",
+        "locator": "13.0 mm height drawing, 9 over the leads"
+      },
+      "lead_pitch": {
+        "value": 4.5,
+        "status": "dimensioned",
+        "locator": "13.0 mm height drawing, 4.5"
+      },
+      "lead_w": {
+        "value": 0.7,
+        "status": "dimensioned",
+        "locator": "13.0 mm height drawing, 0.7 +/-0.1"
+      },
+      "lead_t": {
+        "value": 0.3,
+        "status": "dimensioned",
+        "locator": "13.0 mm height drawing, 0.3 +0/-0.02"
+      },
+      "travel": {
+        "value": 0.3,
+        "status": "trial",
+        "locator": "UNSOURCED, project trial; the data sheet gives no travel"
+      }
+    },
+    "output_sha256": {
+      "features (canonical JSON)": "04402cf2bb11fdf7aad22c84033d206670a922ecebe0dc084cf5cccf5c7bf3dc"
+    }
+  },
+  "cad_use": {
+    "symbol": null,
+    "footprint": "tzdm-sh:SW_CK_PTS645_SMTR92",
+    "model_path": "${KIPRJMOD}/../../shared/lib/tzdm-sh.3dshapes/SW_CK_PTS645_SMTR92.wrl",
+    "transform": {
+      "offset": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotation": [
+        "0",
+        "0",
+        "0"
+      ],
+      "scale": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "seating_plane": "h = 0 is the face of the board that the part sits on"
+  },
+  "checks": {
+    "performed": [
+      "pad positions against the footprint"
+    ],
+    "remaining_physical_checks": [
+      "stem position in the panel hole after hand soldering",
+      "height above the panel at rest and pressed"
+    ]
+  },
+  "publication": {
+    "preview_selected": false,
+    "download_published": false,
+    "permitted_scope": "project-authored geometry; no vendor file copied"
+  }
+}

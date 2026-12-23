@@ -1,0 +1,34 @@
+---
+title: "Sample and hold with slew"
+description: "A trigger or a button takes one sample of the input voltage and holds it. Eurorack 3U, digital design on physical hold."
+sidebar_position: 1
+---
+
+Takazudo Modular (tzdm) sample and hold for Eurorack 3U. Each trigger takes one sample of the voltage at IN, and OUT keeps it until the next trigger. SLEW makes OUT glide to the new value.
+
+**Physical hold:** nothing is ordered, built or measured. The circuit is drawn and simulated. The board is not drawn yet.
+
+## Three jacks, one button, one knob
+
+| From the top | What it does |
+| --- | --- |
+| TRIG (J1) | A rising edge above about 1.8 V takes one sample |
+| SAMPLE (SW1) | Each press takes one sample, also while TRIG is high |
+| IN (J2) | The voltage to sample, −10 to +10 V. Without a cable it is 0 V |
+| SLEW (RV1) | Fully left: OUT moves in about 1 ms. Fully right: about half a second |
+| OUT (J3) | The held voltage, after the slew |
+
+Changing the voltage at IN does nothing on its own, and neither does a falling edge at TRIG.
+
+## Numbers from the simulation and the data sheets
+
+| Property | Value |
+| --- | --- |
+| Range | ±10 V at IN and OUT |
+| Sample time | About 0.26 ms; 0.20 to 0.35 ms over all tolerances |
+| Error of a sample | 0.4 mV worst case at 25 °C, and 0.5 mV after a 10 V step |
+| Droop of the held voltage | 0.5 mV per second typical at 25 °C, plus what the real board leaks |
+| Supply budget | 15 mA at +12 V, 6 mA at −12 V |
+| Power header | 10-pin, with a shroud |
+
+The [verification](/docs/verification/) page has all results and says what they do not cover. Read [how to use it](/docs/project/how-to-use/) before you connect power, and [next actions](/docs/project/next-actions/) before you order.

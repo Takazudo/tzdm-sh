@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "skill": "component-ck-pts645sm13smtr92",
+  "records": [
+    {
+      "record_id": "rec-pts645sm13smtr92",
+      "line_id": "line-pts645sm13smtr92",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "PTS645SM13SMTR92 LFS",
+      "manufacturer": "C&K",
+      "lcsc": "C285488",
+      "package": "6 x 6 mm tactile switch, 13 mm high, gull wing (SMD)",
+      "source_ids": [
+        "src-pts645sm13smtr92-ds",
+        "src-pts645sm13smtr92-drawing",
+        "src-pts645sm13smtr92-jlcpcb",
+        "src-pts645sm13smtr92-project"
+      ],
+      "fact_ids": [
+        "fact-pts645sm13smtr92-manufacturer",
+        "fact-pts645sm13smtr92-orderable-identity",
+        "fact-pts645sm13smtr92-contact-rating",
+        "fact-pts645sm13smtr92-contact-resistance",
+        "fact-pts645sm13smtr92-environment",
+        "fact-pts645sm13smtr92-contacts",
+        "fact-pts645sm13smtr92-dimensions",
+        "fact-pts645sm13smtr92-land",
+        "fact-pts645sm13smtr92-lcsc-identity",
+        "fact-pts645sm13smtr92-application",
+        "fact-pts645sm13smtr92-procurement",
+        "fact-pts645sm13smtr92-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-pts645sm13smtr92-bounce"
+      ],
+      "open_domains": [
+        "exact orderable identity",
+        "pinout",
+        "package and land",
+        "electrical limits",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "skill": "component-murata-grm1885c1h103ja01d",
+  "records": [
+    {
+      "record_id": "rec-grm1885c1h103ja01d",
+      "line_id": "line-grm1885c1h103ja01d",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "GRM1885C1H103JA01D",
+      "manufacturer": "Murata",
+      "lcsc": "C85973",
+      "package": "0603",
+      "source_ids": [
+        "src-grm1885c1h103ja01d-datasheet",
+        "src-grm1885c1h103ja01d-jlcpcb",
+        "src-grm1885c1h103ja01d-project"
+      ],
+      "fact_ids": [
+        "fact-grm1885c1h103ja01d-manufacturer",
+        "fact-grm1885c1h103ja01d-identity",
+        "fact-grm1885c1h103ja01d-nominal",
+        "fact-grm1885c1h103ja01d-voltage",
+        "fact-grm1885c1h103ja01d-temperature",
+        "fact-grm1885c1h103ja01d-body",
+        "fact-grm1885c1h103ja01d-pinout",
+        "fact-grm1885c1h103ja01d-lcsc-identity",
+        "fact-grm1885c1h103ja01d-insulation",
+        "fact-grm1885c1h103ja01d-application",
+        "fact-grm1885c1h103ja01d-procurement",
+        "fact-grm1885c1h103ja01d-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

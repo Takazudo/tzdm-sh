@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-bat54s-215-manufacturer",
+      "record_id": "rec-bat54s-215",
+      "source_id": "src-bat54s-215-ds",
+      "class": "PROJECT_STATE",
+      "value": "Nexperia",
+      "unit": "NONE",
+      "conditions": "Manufacturer.",
+      "locator": "src-bat54s-215-ds title block, physical PDF index 0, printed 1/9",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bat54s-215-type-identity",
+      "record_id": "rec-bat54s-215",
+      "source_id": "src-bat54s-215-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "type_number": "BAT54S",
+        "package": "SOT23",
+        "marking": "%V4"
+      },
+      "unit": "NONE",
+      "conditions": "The datasheet lists the type number only; the \",215\" packing suffix is not in this document.",
+      "locator": "Section 6 Ordering information Table 3 and Section 7 Table 4, physical PDF index 1, printed 2/9",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bat54s-215-opn-suffix",
+      "record_id": "rec-bat54s-215",
+      "source_id": "src-bat54s-215-ds",
+      "class": "PROJECT_STATE",
+      "value": "BAT54S,215 (12NC packing variant) is not named in the retained datasheet; only the LCSC listing names it.",
+      "unit": "NONE",
+      "conditions": "Manufacturer packing page not retrievable (HTTP 403).",
+      "locator": "Section 6 Ordering information Table 3: no packing column",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bat54s-215-pinout",
+      "record_id": "rec-bat54s-215",
+      "source_id": "src-bat54s-215-ds",
+      "class": "PROJECT_STATE",
+      "value": "pin 1 A1 (anode diode 1); pin 2 K2 (cathode diode 2); pin 3 K1/A2 (common)",
+      "unit": "NONE",
+      "conditions": "SOT23.",
+      "locator": "Section 5 Table 2 Pinning information, physical PDF index 0, printed 1/9",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bat54s-215-limits",
+      "record_id": "rec-bat54s-215",
+      "source_id": "src-bat54s-215-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": {
+        "VR_V": 30,
+        "IF_mA": 200,
+        "IFRM_mA": 300,
+        "IFSM_mA": 600,
+        "Ptot_mW": 250,
+        "Tj_C": 150
+      },
+      "unit": "V / mA / mW / C",
+      "conditions": "Tamb = 25 C; one diode loaded.",
+      "locator": "Section 8 Table 5 Limiting values, physical PDF index 1, printed 2/9",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bat54s-215-vf",
+      "record_id": "rec-bat54s-215",
+      "source_id": "src-bat54s-215-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "0.1mA_mV": 240,
+        "1mA_mV": 320,
+        "10mA_mV": 400,
+        "30mA_mV": 500,
+        "100mA_mV": 800
+      },
+      "unit": "mV max",
+      "conditions": "Pulsed, Tamb = 25 C.",
+      "locator": "Section 10 Table 7 Characteristics VF rows, physical PDF index 2, printed 3/9",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bat54s-215-ir-cd",
+      "record_id": "rec-bat54s-215",
+      "source_id": "src-bat54s-215-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "IR_max_uA_at_25V": 2,
+        "Cd_max_pF_at_1V": 10,
+        "trr_max_ns": 5
+      },
+      "unit": "uA / pF / ns",
+      "conditions": "Tamb = 25 C; Fig. 2 shows typical IR rising strongly at 85 and 125 C.",
+      "locator": "Section 10 Table 7 IR, Cd, trr rows and Fig. 2, physical PDF index 2, printed 3/9",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bat54s-215-land",
+      "record_id": "rec-bat54s-215",
+      "source_id": "src-bat54s-215-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "nexperia_reflow_land": "3 lands 0.6 x 0.7 mm, 1.9 mm pitch, 2.0 mm row offset",
+        "project": "SOT-23 (OSC copy of KiCad IPC land, pads 1.475 x 0.6 at x +/-0.9375, y +/-0.95)"
+      },
+      "unit": "mm",
+      "conditions": "Pad numbering 1/2 on one side, 3 opposite: matches.",
+      "locator": "Section 13 Fig. 6 Reflow soldering footprint for SOT23, physical PDF index 5, printed 6/9",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bat54s-215-lcsc-identity",
+      "record_id": "rec-bat54s-215",
+      "source_id": "src-bat54s-215-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C47546",
+        "manufacturer": "Nexperia",
+        "mpn": "BAT54S,215",
+        "variant": "listed model BAT54S,215, brand Nexperia, package SOT-23; JLCPCB library Extended; stock 340462 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C47546",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bat54s-215-application",
+      "record_id": "rec-bat54s-215",
+      "source_id": "src-bat54s-215-project",
+      "class": "PROJECT_STATE",
+      "value": "D4 holds the TRIG comparator input between GND and VCC behind 100 k. Placed as D4.",
+      "unit": "NONE",
+      "conditions": "Design choice. The calculated and simulated results are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section SHEETS: every part of this line",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bat54s-215-procurement",
+      "record_id": "rec-bat54s-215",
+      "source_id": "src-bat54s-215-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C47546: 1 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bat54s-215-mechanical-fit",
+      "record_id": "rec-bat54s-215",
+      "source_id": "src-bat54s-215-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

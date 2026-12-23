@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-bav70-215",
+      "record_id": "rec-bav70-215",
+      "aliases": {
+        "mpn": [
+          "BAV70,215"
+        ],
+        "lcsc": [
+          "C2501"
+        ],
+        "manufacturer": [
+          "Nexperia"
+        ],
+        "function": [
+          "common-cathode diode pair"
+        ]
+      },
+      "positive": [
+        "check BAV70,215 pinout",
+        "common-cathode diode pair BAV70,215",
+        "audit C2501"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-bav199-7-f-exact-orderable-identity",
+      "record_id": "rec-bav199-7-f",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "The manufacturer document and the listing name the exact orderable.",
+      "fact_ids": [
+        "fact-bav199-7-f-manufacturer",
+        "fact-bav199-7-f-orderable",
+        "fact-bav199-7-f-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-bav199-7-f-pinout",
+      "record_id": "rec-bav199-7-f",
+      "domain": "pinout",
+      "status": "OPEN",
+      "reason": "No manufacturer-hosted document confirms these facts, or a bench check decides them: pin numbers.",
+      "fact_ids": [
+        "fact-bav199-7-f-topology",
+        "fact-bav199-7-f-pin-numbers"
+      ],
+      "blocking_fact_ids": [
+        "fact-bav199-7-f-pin-numbers"
+      ]
+    },
+    {
+      "coverage_id": "cov-bav199-7-f-package-and-land",
+      "record_id": "rec-bav199-7-f",
+      "domain": "package and land",
+      "status": "COVERED",
+      "reason": "The outline rests on the manufacturer document; the project land is compared with it.",
+      "fact_ids": [
+        "fact-bav199-7-f-package"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-bav199-7-f-electrical-limits",
+      "record_id": "rec-bav199-7-f",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "The limits used in the circuit review are retained from the manufacturer document.",
+      "fact_ids": [
+        "fact-bav199-7-f-vr",
+        "fact-bav199-7-f-limits",
+        "fact-bav199-7-f-vf",
+        "fact-bav199-7-f-ir-max-25c",
+        "fact-bav199-7-f-ir-max-150c",
+        "fact-bav199-7-f-ir-typical-curve",
+        "fact-bav199-7-f-ct-trr"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-bav199-7-f-project-operating-point",
+      "record_id": "rec-bav199-7-f",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "The values are calculated or simulated. No board of this design has been built or measured.",
+      "fact_ids": [
+        "fact-bav199-7-f-application"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-bav199-7-f-procurement",
+      "record_id": "rec-bav199-7-f",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Nothing is ordered or allocated. Stock is a dated observation.",
+      "fact_ids": [
+        "fact-bav199-7-f-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-bav199-7-f-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-bav199-7-f-mechanical-fit",
+      "record_id": "rec-bav199-7-f",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No assembled board exists.",
+      "fact_ids": [
+        "fact-bav199-7-f-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-bav199-7-f-mechanical-fit"
+      ]
+    }
+  ]
+}

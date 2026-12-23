@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "skill": "component-nexperia-bav70-215",
+  "records": [
+    {
+      "record_id": "rec-bav70-215",
+      "line_id": "line-bav70-215",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "BAV70,215",
+      "manufacturer": "Nexperia",
+      "lcsc": "C2501",
+      "package": "SOT23",
+      "source_ids": [
+        "src-bav70-215-ds",
+        "src-bav70-215-jlcpcb",
+        "src-bav70-215-project"
+      ],
+      "fact_ids": [
+        "fact-bav70-215-manufacturer",
+        "fact-bav70-215-type-identity",
+        "fact-bav70-215-opn-suffix",
+        "fact-bav70-215-pinout",
+        "fact-bav70-215-limits",
+        "fact-bav70-215-vf",
+        "fact-bav70-215-ir",
+        "fact-bav70-215-lcsc-identity",
+        "fact-bav70-215-application",
+        "fact-bav70-215-procurement",
+        "fact-bav70-215-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-bav70-215-select-level"
+      ],
+      "open_domains": [
+        "exact orderable identity",
+        "pinout",
+        "electrical limits",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

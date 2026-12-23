@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "src-ua78l05acdr-ds",
+      "record_id": "rec-ua78l05acdr",
+      "document_title": "UA78L 100-mA Positive-Voltage Linear Regulators",
+      "document_number": "SLVS010X",
+      "revision": "Rev. X",
+      "document_date": "2023-06",
+      "authoritative_url": "https://www.ti.com/lit/ds/symlink/ua78l.pdf",
+      "alternate_authoritative_url": "https://www.ti.com/product/UA78L",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "c98ae0ee8fe1b01d5cf80e1bae7612b8a4c339c97a708bd10ddd1bb0af03f0fc",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 6,
+      "printed_page_label": "7",
+      "locator": "Section 5 pin table (index 2); sections 6.1 and 6.3 (index 3); 6.4 (index 4); 6.7 (indices 5 and 6); package option addendum",
+      "evidence_extract": "D package: 1 OUTPUT; 2, 3, 6, 7 COMMON; 4, 5 NC, not connected internally; 8 INPUT. UA78L05AC: 7 to 20 V in, 100 mA. Output 4.75 to 5.25 V over the full range (legacy chip), 4.85 to 5.15 V (new chip). Dropout 1.7 V typical. No external capacitor is needed for stability; 0.33 uF in and 0.1 uF out are recommended. Orderable UA78L05ACDR, reel of 2500, marking 78L05A, 0 to 125 C."
+    },
+    {
+      "source_id": "src-ua78l05acdr-jlcpcb",
+      "record_id": "rec-ua78l05acdr",
+      "document_title": "JLCPCB part detail C87360",
+      "document_number": "C87360",
+      "revision": "live listing read 2026-12-23",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://jlcpcb.com/partdetail/C87360",
+      "alternate_authoritative_url": "https://www.lcsc.com/product-detail/C87360.html",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "DISTRIBUTOR_IDENTITY",
+      "sha256": "f2dfe5d957ddbc474c5df0a4f14d533f2a3702c2ae0ec96484dfd8ae475da0e2",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "web listing",
+      "locator": "Section: public parts search row of C87360, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "evidence_extract": "{\"componentBrandEn\": \"Texas Instruments\", \"componentCode\": \"C87360\", \"componentLibraryType\": \"expand\", \"componentModelEn\": \"UA78L05ACDR\", \"componentSpecificationEn\": \"SOIC-8\", \"stockCount\": 16706}",
+      "refresh_policy": "VOLATILE-HTML",
+      "identity_extract_sha256": "1c1e004c33366529a44feccb5ca285304904790ae1fa3a0aa9410c40d187872c",
+      "refresh_note": "The listing is not deterministic across time: stock changes. The SHA-256 covers the extract above, not a page; the identity hash covers the canonical identity value recorded with it."
+    },
+    {
+      "source_id": "src-ua78l05acdr-project",
+      "record_id": "rec-ua78l05acdr",
+      "document_title": "Sample and hold circuit specification (single maintained circuit source)",
+      "document_number": "hardware/shared/gen/spec.py",
+      "revision": "22c2ebbe4625545f454870c9c791c1455233503f",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-sh/blob/22c2ebbe4625545f454870c9c791c1455233503f/hardware/shared/gen/spec.py",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "PROJECT_GENERATOR",
+      "sha256": "9f48b638c6a95cee50aa79d907c1a64aadd192e58161861314ec0145a4097285",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not paginated",
+      "locator": "Section LINES and SHEETS; hardware/shared/gen/verify.py compares them with a kicad-cli 10.0.9 netlist export",
+      "evidence_extract": "The only maintained electrical source of the module: orderable lines, placements and nets."
+    }
+  ]
+}

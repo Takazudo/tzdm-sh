@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-ua78l05acdr-load",
+      "record_ids": [
+        "rec-ua78l05acdr"
+      ],
+      "fact_ids": [
+        "fact-ua78l05acdr-input-recommended",
+        "fact-ua78l05acdr-output-voltage",
+        "fact-ua78l05acdr-thermal"
+      ],
+      "conditions": "The load is 2.2 mA at most. The input stays above 10 V at an 11.4 V bus.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-ua78l05acdr-exact-orderable-identity",
+      "record_id": "rec-ua78l05acdr",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "The manufacturer document states these facts for the exact part.",
+      "fact_ids": [
+        "fact-ua78l05acdr-manufacturer",
+        "fact-ua78l05acdr-orderable-identity",
+        "fact-ua78l05acdr-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ua78l05acdr-pinout",
+      "record_id": "rec-ua78l05acdr",
+      "domain": "pinout",
+      "status": "COVERED",
+      "reason": "The manufacturer document states these facts for the exact part.",
+      "fact_ids": [
+        "fact-ua78l05acdr-pinout"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ua78l05acdr-electrical-limits",
+      "record_id": "rec-ua78l05acdr",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "The manufacturer document states these facts for the exact part.",
+      "fact_ids": [
+        "fact-ua78l05acdr-input-absolute",
+        "fact-ua78l05acdr-input-recommended",
+        "fact-ua78l05acdr-output-voltage",
+        "fact-ua78l05acdr-dropout",
+        "fact-ua78l05acdr-capacitors",
+        "fact-ua78l05acdr-thermal"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ua78l05acdr-project-operating-point",
+      "record_id": "rec-ua78l05acdr",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "The values are calculated or simulated. No board of this design has been built or measured.",
+      "fact_ids": [
+        "fact-ua78l05acdr-application"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ua78l05acdr-procurement",
+      "record_id": "rec-ua78l05acdr",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Nothing is ordered or allocated. Stock is a dated observation.",
+      "fact_ids": [
+        "fact-ua78l05acdr-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-ua78l05acdr-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-ua78l05acdr-mechanical-fit",
+      "record_id": "rec-ua78l05acdr",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No assembled board exists.",
+      "fact_ids": [
+        "fact-ua78l05acdr-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-ua78l05acdr-mechanical-fit"
+      ]
+    }
+  ]
+}

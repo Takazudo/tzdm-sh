@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-ua78l05acdr-manufacturer",
+      "record_id": "rec-ua78l05acdr",
+      "source_id": "src-ua78l05acdr-ds",
+      "class": "PROJECT_STATE",
+      "value": "Texas Instruments",
+      "unit": "NONE",
+      "conditions": "Manufacturer of the exact orderable.",
+      "locator": "Section: title block, printed page 1",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ua78l05acdr-orderable-identity",
+      "record_id": "rec-ua78l05acdr",
+      "source_id": "src-ua78l05acdr-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "mpn": "UA78L05ACDR",
+        "package": "SOIC (D) 8",
+        "packing": "2500, large tape and reel",
+        "marking": "78L05A",
+        "status": "Active"
+      },
+      "unit": "NONE",
+      "conditions": "Exact orderable row; not stock.",
+      "locator": "Package option addendum table row UA78L05ACDR",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ua78l05acdr-pinout",
+      "record_id": "rec-ua78l05acdr",
+      "source_id": "src-ua78l05acdr-ds",
+      "class": "PROJECT_STATE",
+      "value": "OUTPUT 1; COMMON 2, 3, 6, 7; NC 4, 5; INPUT 8",
+      "unit": "NONE",
+      "conditions": "D package, top view.",
+      "locator": "Section 5 figure 5-1 and pin table, printed page 3",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ua78l05acdr-input-absolute",
+      "record_id": "rec-ua78l05acdr",
+      "source_id": "src-ua78l05acdr-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": 30,
+      "unit": "V",
+      "conditions": "Legacy chip row; the new chip is rated 45 V. The lower value is used.",
+      "locator": "Section 6.1 table, printed page 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ua78l05acdr-input-recommended",
+      "record_id": "rec-ua78l05acdr",
+      "source_id": "src-ua78l05acdr-ds",
+      "class": "RECOMMENDED_OPERATION",
+      "value": {
+        "min_V": 7,
+        "max_V": 20,
+        "IO_max_mA": 100,
+        "TJ_C": "0..125"
+      },
+      "unit": "V / mA / C",
+      "conditions": "UA78L05AC, both chip versions.",
+      "locator": "Section 6.3 table, printed page 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ua78l05acdr-output-voltage",
+      "record_id": "rec-ua78l05acdr",
+      "source_id": "src-ua78l05acdr-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "min_V": 4.75,
+        "typ_V": 5,
+        "max_V": 5.25
+      },
+      "unit": "V",
+      "conditions": "VI 7 to 20 V, IO 1 to 40 mA, full temperature range, legacy chip. The new chip is 4.85 to 5.15 V.",
+      "locator": "Section 6.7 table, output voltage rows, printed page 6",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ua78l05acdr-dropout",
+      "record_id": "rec-ua78l05acdr",
+      "source_id": "src-ua78l05acdr-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "typ_V": 1.7
+      },
+      "unit": "V",
+      "conditions": "TJ 25 C, typical only. The design keeps the recommended minimum input of 7 V instead.",
+      "locator": "Section 6.7 table, dropout voltage row, printed page 7",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ua78l05acdr-capacitors",
+      "record_id": "rec-ua78l05acdr",
+      "source_id": "src-ua78l05acdr-ds",
+      "class": "RECOMMENDED_OPERATION",
+      "value": {
+        "input_uF": 0.33,
+        "output_uF": 0.1
+      },
+      "unit": "uF",
+      "conditions": "Recommended for transients; stability needs none. The board has 1 uF at the input and 10 uF plus 100 nF at the output.",
+      "locator": "Section 6.3 table and notes 2 to 4, printed page 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ua78l05acdr-thermal",
+      "record_id": "rec-ua78l05acdr",
+      "source_id": "src-ua78l05acdr-ds",
+      "class": "THERMAL_SOA",
+      "value": 115,
+      "unit": "C/W",
+      "conditions": "D package, junction to ambient.",
+      "locator": "Section 6.4 table, printed page 5",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ua78l05acdr-lcsc-identity",
+      "record_id": "rec-ua78l05acdr",
+      "source_id": "src-ua78l05acdr-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C87360",
+        "manufacturer": "Texas Instruments",
+        "mpn": "UA78L05ACDR",
+        "variant": "listed model UA78L05ACDR, brand Texas Instruments, package SOIC-8; JLCPCB library Extended; stock 16706 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C87360",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ua78l05acdr-application",
+      "record_id": "rec-ua78l05acdr",
+      "source_id": "src-ua78l05acdr-project",
+      "class": "PROJECT_STATE",
+      "value": "U1 supplies the trigger comparator output, the one-shot and the button, behind 100 ohm and 1 uF. Placed as U1.",
+      "unit": "NONE",
+      "conditions": "Design choice. The calculated and simulated results are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section SHEETS: every part of this line",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ua78l05acdr-procurement",
+      "record_id": "rec-ua78l05acdr",
+      "source_id": "src-ua78l05acdr-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C87360: 1 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ua78l05acdr-mechanical-fit",
+      "record_id": "rec-ua78l05acdr",
+      "source_id": "src-ua78l05acdr-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

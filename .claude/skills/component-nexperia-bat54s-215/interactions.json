@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-bat54s-215-trigger-input",
+      "record_ids": [
+        "rec-bat54s-215"
+      ],
+      "fact_ids": [
+        "fact-bat54s-215-vf",
+        "fact-bat54s-215-limits"
+      ],
+      "conditions": "With +/-12 V at TRIG the clamp carries 0.14 mA and the comparator input stays above -0.3 V in the simulation.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

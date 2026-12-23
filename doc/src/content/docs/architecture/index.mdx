@@ -1,0 +1,76 @@
+---
+title: "Architecture"
+description: "Signal path, trigger and button, nets and supplies of the sample and hold."
+sidebar_position: 1
+---
+
+## A switch charges a capacitor for a quarter of a millisecond
+
+```mermaid
+flowchart LR
+  IN((IN)) --> A["Amp A, follower"] --> R["750 Ω"] --> S["TMUX6112 switch"] --> C["Hold, 20 nF"] --> B["Amp B, follower"] --> P["1 kΩ and SLEW, 500 kΩ"] --> Q["Slew, 500 nF"] --> D["Amp C"] --> OUT((OUT))
+  X["Pulse, 0.26 ms"] --> S
+```
+
+One OPA4197IPWR holds all amplifiers. The fourth is not used.
+
+| Block | Values | Effect |
+| --- | --- | --- |
+| IN | 1 MΩ to ground, 4.7 kΩ, BAV199 to both rails | 0 V without a cable; safe at every voltage inside ±12 V |
+| Switch | 750 Ω, about 120 to 211 Ω in the switch | Charges 20 nF with a time constant of 20 µs or less. The shortest pulse is ten times as long |
+| Hold | 2 × 10 nF C0G on the drain of the switch | Loses 0.5 mV per second through the typical leakage of switch and amplifier |
+| SLEW | 1 kΩ plus 0 to 500 kΩ into 5 × 100 nF C0G | 1.1 ms to 0.55 s from 10 to 90 % |
+| OUT | 1 kΩ inside the loop, 10 kΩ from the jack, 1 nF | Exact at the jack, stable with a cable of up to 10 nF |
+
+The hold node is a few millimetres of copper that must not leak: 100 GΩ at 10 V would already lose more than the parts do. A guard ring at the same voltage, driven by amplifier B, will surround it on the board.
+
+## The trigger and the button each make their own pulse
+
+```mermaid
+flowchart LR
+  T((TRIG)) --> K["Comparator, 1.83 and 1.33 V"] --> H1["CD74HC221, half 1"] --> J["BAV70"]
+  W["SAMPLE button"] --> F["1 kΩ, 100 kΩ, 100 nF"] --> H2["CD74HC221, half 2"] --> J
+  J --> S["Switch"]
+```
+
+- **TRIG** has a 100 kΩ load and a clamp to ground and VCC behind another 100 kΩ. The comparator needs 1.83 V to switch on and falls back at 1.33 V, so slow and noisy edges give one pulse.
+- **The button** charges 100 nF in 0.1 ms and releases it in about 10 ms, so its bounce gives one pulse.
+- **A pulse cannot be extended.** The CD74HC221 ignores triggers while a pulse runs, so a fast clock cannot hold the switch closed.
+- **Each half of the CD74HC221 is on for 0.7 × 37.4 kΩ × 10 nF = 0.26 ms.**
+
+This part is its own sheet, `control`. Another module can take it with +5 V, VCC and ground.
+
+## Nets
+
+| Net | Pins | Note |
+| --- | --- | --- |
+| `/signal/HOLD` | U3.2, C9.1, C10.1, U2.5 | The hold node, nothing else may connect to it |
+| `/signal/HELD` | U2.6, U2.7, R5.1 | Held voltage; drives the guard ring |
+| `/signal/SLEW` | RV1.2, RV1.3, C11.1 to C15.1, U2.10 | After the slew |
+| `/signal/OUT` | J3.T, R6.2, R7.1 | Regulated at the jack |
+| `/SAMPLE` | D5.3, R18.1, U3.1 | The pulse; high closes the switch |
+| `/control/TRIG_G` | U4.1, R10.1, R11.2, U5.2 | High while TRIG is high |
+| `/control/BTN` | R14.2, R15.1, C19.1, U5.10 | High while the button is pressed |
+| `VCC`, `VEE` | U2.4 and U2.11, U3.13 and U3.4, and VCC at U4.8 | Rails behind the diodes and fuses |
+| `+5V` | U1.1, C4, U5.16, resets, R11, R12, R16, R17, SW1 | Never leaves the board |
+| `GND` | Jack sleeves, switch contacts of J1 and J2, P1.3 to P1.8, all spare inputs | One ground |
+| none | Switch contact of J3, U5.4, U5.12, U4.7, U3.12, U1.4, U1.5 | Explicit no-connects |
+
+`hardware/shared/gen/spec.py` is the complete list.
+
+## Power entry and the 5 V supply
+
+```mermaid
+flowchart LR
+  P9["P1 pins 9, 10: +12 V"] --> D1["SS14"] --> F1["160 mA fuse"] --> VCC["VCC, 10 µF"]
+  P1["P1 pins 1, 2: −12 V"] --> D2["SS14"] --> F2["160 mA fuse"] --> VEE["VEE, 10 µF"]
+  VCC --> R1["100 Ω, 1 µF"] --> U1["UA78L05A"] --> V5["+5 V, 10 µF and 100 nF"]
+```
+
+| | +12 V | −12 V |
+| --- | --- | --- |
+| Supply budget from data sheet maxima | 15 mA | 6 mA |
+
+- The +5 V supply feeds the pull-up of the comparator, its threshold, the CD74HC221 and the button: 2.2 mA at most.
+- The regulator turns at most 84 mW into heat, about 10 °C above the air.
+- The resettable fuse holds 160 mA at 20 °C and 120 mA at 50 °C. The diodes block a reversed power cable.

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-opa4197ipwr-capacitive-load",
+      "record_ids": [
+        "rec-opa4197ipwr"
+      ],
+      "fact_ids": [
+        "fact-opa4197ipwr-output-swing"
+      ],
+      "conditions": "OUT is regulated at the jack through 10 k, with 1 k inside the loop and 1 nF from the output to the inverting input. The simulated phase margin with 0 to 10 nF at the jack is above 60 degrees.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

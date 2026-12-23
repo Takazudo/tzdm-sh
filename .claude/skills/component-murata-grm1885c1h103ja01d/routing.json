@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-grm1885c1h103ja01d",
+      "record_id": "rec-grm1885c1h103ja01d",
+      "aliases": {
+        "mpn": [
+          "GRM1885C1H103JA01D"
+        ],
+        "lcsc": [
+          "C85973"
+        ],
+        "manufacturer": [
+          "Murata"
+        ],
+        "function": [
+          "10 nF C0G capacitor"
+        ]
+      },
+      "positive": [
+        "check GRM1885C1H103JA01D pinout",
+        "10 nF C0G capacitor GRM1885C1H103JA01D",
+        "audit C85973"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

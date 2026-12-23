@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "skill": "component-tdk-cga5l2c0g1h104jt0y0n",
+  "records": [
+    {
+      "record_id": "rec-cga5l2c0g1h104jt0y0n",
+      "line_id": "line-cga5l2c0g1h104jt0y0n",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "CGA5L2C0G1H104JT0Y0N",
+      "manufacturer": "TDK",
+      "lcsc": "C338082",
+      "package": "1206",
+      "source_ids": [
+        "src-cga5l2c0g1h104jt0y0n-ds",
+        "src-cga5l2c0g1h104jt0y0n-jlcpcb",
+        "src-cga5l2c0g1h104jt0y0n-project"
+      ],
+      "fact_ids": [
+        "fact-cga5l2c0g1h104jt0y0n-manufacturer",
+        "fact-cga5l2c0g1h104jt0y0n-exact-identity",
+        "fact-cga5l2c0g1h104jt0y0n-capacitance",
+        "fact-cga5l2c0g1h104jt0y0n-voltage",
+        "fact-cga5l2c0g1h104jt0y0n-tcc",
+        "fact-cga5l2c0g1h104jt0y0n-dimensions",
+        "fact-cga5l2c0g1h104jt0y0n-lcsc-identity",
+        "fact-cga5l2c0g1h104jt0y0n-application",
+        "fact-cga5l2c0g1h104jt0y0n-procurement",
+        "fact-cga5l2c0g1h104jt0y0n-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "exact orderable identity",
+        "package and land",
+        "electrical limits",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

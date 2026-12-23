@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "src-bav70-215-ds",
+      "record_id": "rec-bav70-215",
+      "document_title": "BAV70 High-speed switching double diode",
+      "document_number": "BAV70",
+      "revision": "1 July 2022",
+      "document_date": "2022-07-01",
+      "authoritative_url": "https://datasheet.lcsc.com/datasheet/pdf/0a05386bcab0f3862489218d1f14b57f.pdf?productCode=C2501",
+      "alternate_authoritative_url": "https://assets.nexperia.com/documents/data-sheet/BAV70.pdf",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "MANUFACTURER_MIRROR",
+      "sha256": "8af3a1214cc19d081bd8604ed1cdb98dc83dbb5a91bbdfba3663484a78450108",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 2,
+      "printed_page_label": "3 / 10",
+      "locator": "Section 5 pinning (index 1); section 8 limiting values and section 10 characteristics (index 2 and 3)",
+      "evidence_extract": "SOT23: 1 anode of diode 1, 2 anode of diode 2, 3 common cathode. VR 100 V. IF 215 mA with one diode loaded. VF at most 715 mV at 1 mA. IR at most 30 nA at 25 V and 0.5 uA at 80 V, 25 C. Cd 1.5 pF. Distributor copy; the Nexperia host refused the download (HTTP 403)."
+    },
+    {
+      "source_id": "src-bav70-215-jlcpcb",
+      "record_id": "rec-bav70-215",
+      "document_title": "JLCPCB part detail C2501",
+      "document_number": "C2501",
+      "revision": "live listing read 2026-12-23",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://jlcpcb.com/partdetail/C2501",
+      "alternate_authoritative_url": "https://www.lcsc.com/product-detail/C2501.html",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "DISTRIBUTOR_IDENTITY",
+      "sha256": "84d37700fd868ad2ee766cde247a1c75ca611ba666359443dc3622cb29fd95e2",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "web listing",
+      "locator": "Section: public parts search row of C2501, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "evidence_extract": "{\"componentBrandEn\": \"Nexperia\", \"componentCode\": \"C2501\", \"componentLibraryType\": \"expand\", \"componentModelEn\": \"BAV70,215\", \"componentSpecificationEn\": \"SOT-23\", \"stockCount\": 603439}",
+      "refresh_policy": "VOLATILE-HTML",
+      "identity_extract_sha256": "e10b51700fe42d189f471850f414009959f2f0bcc1cc8eaeb9b1baeac93f97f4",
+      "refresh_note": "The listing is not deterministic across time: stock changes. The SHA-256 covers the extract above, not a page; the identity hash covers the canonical identity value recorded with it."
+    },
+    {
+      "source_id": "src-bav70-215-project",
+      "record_id": "rec-bav70-215",
+      "document_title": "Sample and hold circuit specification (single maintained circuit source)",
+      "document_number": "hardware/shared/gen/spec.py",
+      "revision": "22c2ebbe4625545f454870c9c791c1455233503f",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-sh/blob/22c2ebbe4625545f454870c9c791c1455233503f/hardware/shared/gen/spec.py",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "PROJECT_GENERATOR",
+      "sha256": "9f48b638c6a95cee50aa79d907c1a64aadd192e58161861314ec0145a4097285",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not paginated",
+      "locator": "Section LINES and SHEETS; hardware/shared/gen/verify.py compares them with a kicad-cli 10.0.9 netlist export",
+      "evidence_extract": "The only maintained electrical source of the module: orderable lines, placements and nets."
+    }
+  ]
+}
