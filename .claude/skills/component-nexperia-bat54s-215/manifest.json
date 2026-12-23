@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "skill": "component-nexperia-bat54s-215",
+  "records": [
+    {
+      "record_id": "rec-bat54s-215",
+      "line_id": "line-bat54s-215",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "BAT54S,215",
+      "manufacturer": "Nexperia",
+      "lcsc": "C47546",
+      "package": "SOT23",
+      "source_ids": [
+        "src-bat54s-215-ds",
+        "src-bat54s-215-jlcpcb",
+        "src-bat54s-215-project"
+      ],
+      "fact_ids": [
+        "fact-bat54s-215-manufacturer",
+        "fact-bat54s-215-type-identity",
+        "fact-bat54s-215-opn-suffix",
+        "fact-bat54s-215-pinout",
+        "fact-bat54s-215-limits",
+        "fact-bat54s-215-vf",
+        "fact-bat54s-215-ir-cd",
+        "fact-bat54s-215-land",
+        "fact-bat54s-215-lcsc-identity",
+        "fact-bat54s-215-application",
+        "fact-bat54s-215-procurement",
+        "fact-bat54s-215-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-bat54s-215-trigger-input"
+      ],
+      "open_domains": [
+        "exact orderable identity",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-bav199-7-f",
+      "record_id": "rec-bav199-7-f",
+      "symbol": "BAV199-7-F",
+      "footprint": "SOT-23",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "A1",
+          "footprint_pad": "1",
+          "function": "anode diode 1",
+          "net": "D3: VEE"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "K2",
+          "footprint_pad": "2",
+          "function": "cathode diode 2",
+          "net": "D3: VCC"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "K1/A2",
+          "footprint_pad": "3",
+          "function": "common node",
+          "net": "D3: IN_P"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with a kicad-cli netlist export"
+    }
+  ]
+}

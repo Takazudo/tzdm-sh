@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-bav70-215-manufacturer",
+      "record_id": "rec-bav70-215",
+      "source_id": "src-bav70-215-ds",
+      "class": "PROJECT_STATE",
+      "value": "Nexperia",
+      "unit": "NONE",
+      "conditions": "Manufacturer.",
+      "locator": "src-bav70-215-ds: title block, physical PDF index 0, printed 1",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bav70-215-type-identity",
+      "record_id": "rec-bav70-215",
+      "source_id": "src-bav70-215-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "type_number": "BAV70",
+        "package": "SOT23",
+        "marking": "A4%"
+      },
+      "unit": "NONE",
+      "conditions": "The data sheet lists the type number only.",
+      "locator": "src-bav70-215-ds: Sections 6 and 7, tables 3 and 4, physical PDF index 1, printed 2 / 10",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bav70-215-opn-suffix",
+      "record_id": "rec-bav70-215",
+      "source_id": "src-bav70-215-ds",
+      "class": "PROJECT_STATE",
+      "value": "The packing suffix \",215\" is not named in the retained data sheet; only the listing names it.",
+      "unit": "NONE",
+      "conditions": "No packing column in the ordering table.",
+      "locator": "src-bav70-215-ds: Section 6 table 3, physical PDF index 1, printed 2 / 10",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bav70-215-pinout",
+      "record_id": "rec-bav70-215",
+      "source_id": "src-bav70-215-ds",
+      "class": "PROJECT_STATE",
+      "value": "pin 1 A1 (anode diode 1); pin 2 A2 (anode diode 2); pin 3 CC (common cathode)",
+      "unit": "NONE",
+      "conditions": "SOT23.",
+      "locator": "src-bav70-215-ds: Section 5 table 2, physical PDF index 1, printed 2 / 10",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bav70-215-limits",
+      "record_id": "rec-bav70-215",
+      "source_id": "src-bav70-215-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": {
+        "VR_V": 100,
+        "IF_single_mA": 215
+      },
+      "unit": "V / mA",
+      "conditions": "Tamb 25 C, one diode loaded.",
+      "locator": "src-bav70-215-ds: Section 8 table 5, physical PDF index 2, printed 3 / 10",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bav70-215-vf",
+      "record_id": "rec-bav70-215",
+      "source_id": "src-bav70-215-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "at_1mA_max_mV": 715,
+        "at_10mA_max_mV": 855
+      },
+      "unit": "mV",
+      "conditions": "Tamb 25 C. The current here is about 0.4 mA.",
+      "locator": "src-bav70-215-ds: Section 10 characteristics table, VF rows",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bav70-215-ir",
+      "record_id": "rec-bav70-215",
+      "source_id": "src-bav70-215-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "at_25V_max_nA": 30,
+        "at_80V_max_nA": 500
+      },
+      "unit": "nA",
+      "conditions": "Tamb 25 C.",
+      "locator": "src-bav70-215-ds: Section 10 characteristics table, IR rows",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bav70-215-lcsc-identity",
+      "record_id": "rec-bav70-215",
+      "source_id": "src-bav70-215-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C2501",
+        "manufacturer": "Nexperia",
+        "mpn": "BAV70,215",
+        "variant": "listed model BAV70,215, brand Nexperia, package SOT-23; JLCPCB library Extended; stock 603439 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C2501",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bav70-215-application",
+      "record_id": "rec-bav70-215",
+      "source_id": "src-bav70-215-project",
+      "class": "PROJECT_STATE",
+      "value": "D5 joins the two pulses, so that either one closes the switch. Placed as D5.",
+      "unit": "NONE",
+      "conditions": "Design choice. The calculated and simulated results are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section SHEETS: every part of this line",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bav70-215-procurement",
+      "record_id": "rec-bav70-215",
+      "source_id": "src-bav70-215-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C2501: 1 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bav70-215-mechanical-fit",
+      "record_id": "rec-bav70-215",
+      "source_id": "src-bav70-215-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

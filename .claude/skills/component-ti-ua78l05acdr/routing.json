@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-ua78l05acdr",
+      "record_id": "rec-ua78l05acdr",
+      "aliases": {
+        "mpn": [
+          "UA78L05ACDR"
+        ],
+        "lcsc": [
+          "C87360"
+        ],
+        "manufacturer": [
+          "Texas Instruments"
+        ],
+        "function": [
+          "positive 5 V regulator"
+        ]
+      },
+      "positive": [
+        "check UA78L05ACDR pinout",
+        "positive 5 V regulator UA78L05ACDR",
+        "audit C87360"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

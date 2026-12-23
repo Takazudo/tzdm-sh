@@ -1,0 +1,77 @@
+---
+title: "Verification"
+description: "Which digital checks exist, what they prove, and the physical checks that have not been run."
+sidebar_position: 1
+---
+
+All results are calculations, simulations and checks on committed files. There are no bench measurements and no fit results.
+
+## The circuit meets all simulation limits
+
+`python3 hardware/shared/sim/run.py` runs ngspice 42 with the TI model of the op amp and a simple switch model, and calculates what a simulation cannot show:
+
+| Check | Limit | Result |
+| --- | --- | --- |
+| A 10 V step, shortest pulse, highest switch resistance at 25 °C | within 0.5 mV when the switch opens | 0.47 mV |
+| Switch current, 20 V step | 25 mA or less | 24.2 mA |
+| Pulse width over part tolerances and a +5 V of 4.75 to 5.25 V (calculated) | 200 to 350 µs | 203 to 347 µs |
+| Level at the switch input during the pulse (calculated) | 2 V or more | 3.55 V |
+| DC error from IN to OUT, 25 °C (calculated) | 0.5 mV or less | 0.37 mV |
+| Droop, typical, 25 °C (calculated) | 1 mV/s or less | 0.5 mV/s |
+| Feedthrough of 10 V, 1 kHz at IN while holding | 1 mV or less | 0.05 mV |
+| SLEW, 10 to 90 % | 1.5 ms or less at minimum; 0.45 to 0.65 s at maximum | 1.10 ms and 0.55 s |
+| Loop phase margin of each amplifier, 0 to 10 nF at OUT | 45 degrees or more | 63.9 degrees |
+| OUT shorted to ground | held value moves by 0.1 mV or less; resistor below 0.25 W | 0.009 mV; 0.138 W |
+| ±10 V with rails of 11.4 V | within 1 mV | 0.01 mV |
+| TRIG: 0–5 V, 0–10 V, a ramp of 1 V/ms and ±12 V | one sample per rising edge, none from a falling edge, all ratings kept | met |
+| SAMPLE with 5 ms of bounce | one sample per press | met |
+| Input of the 5 V regulator at an 11.4 V bus | 7 V or more | 10.3 V |
+
+Four results are close to their limits because the inputs are worst cases at the same time. The pulse width uses the outer edges of a data sheet figure whose curves have no names.
+
+### Reported without a limit
+
+| Value | Result |
+| --- | --- |
+| Step at OUT when the switch opens (charge injection) | 0.05 mV typical from −5 to +8 V; 0.22 mV with the capacitor on the other side of the switch |
+| SLEW at minimum if the pot keeps 5 kΩ, which its data sheet allows | 6.6 ms |
+| Droop with the 25 °C limits of switch and amplifier | 2 mV/s |
+| Droop with the 85 °C limit of the switch | 7 mV/s, and the amplifier comes on top |
+| Droop if the amplifier has its limit for the full range to 125 °C | 750 mV/s |
+| Droop if the hold capacitors have the lowest insulation their data sheet allows, 10 V held | 100 mV/s |
+
+The last two are data sheet limits far above usual parts, but the maker promises nothing better.
+
+### What no simulation covers
+
+- **Real leakage of the board.** Flux, dust or moisture can leak more than all parts together.
+- **Dielectric absorption** of the hold capacitors: after a large step, a small part of the old voltage can creep back.
+- **Coupling from the pulse to the hold node** on the real board.
+- **The bounce of the real button.** The model opens the contact for up to 2.5 ms at a time. The calculated safe limit is 3.5 ms.
+- **The state after power-on.** OUT is undefined until the first sample.
+- Pulses of the CD74HC221 itself: no model is used, only its data sheet thresholds and pulse width.
+
+TI does not allow its model to be redistributed. The script downloads it and checks its hash, and `--check` confirms offline that the recorded results belong to the current circuit.
+
+## The schematic passes its checks
+
+`bash verification/kicad.sh` runs with KiCad 10.0.9:
+
+| Check | What it proves |
+| --- | --- |
+| Library and schematic regeneration | Committed files match their generators exactly |
+| Electrical rules | No finding |
+| Netlist | Every path is traced by data sheet pin numbers. The hold node has only its four connections, all spare inputs are tied off, and +5 V comes only from the regulator |
+| Board tools | Trial board: parity, stable output, parts on the right side, conflicts reported |
+
+More than 40 deliberately broken copies, such as swapped one-shot outputs, a part on the hold node or a comparator pulled up to VCC, must be rejected.
+
+`bash verification/validate.sh` checks the simulation record, component evidence, generated pages, links and what the site publishes. It needs no KiCad.
+
+## Physical checks: NOT RUN
+
+| Check | Reason |
+| --- | --- |
+| Pulse width, sample error, droop, charge step, slew times, button bounce | No board exists |
+| Jack terminal fit in the held drills | No jack measured yet; use the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
+| Board, panel, button, knob and power cable fit | No board exists |

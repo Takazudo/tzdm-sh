@@ -1,0 +1,25 @@
+---
+title: "Decisions"
+description: "Accepted choices for the sample and hold and their reasons."
+sidebar_position: 1
+---
+
+| Decision | Reason |
+| --- | --- |
+| Switch, capacitor and op amp instead of an LF398 | The LF398 needs an offset trimmer and leaks more. TMUX6112 and OPA4197 have limits in the millivolt range without trimming |
+| 20 nF hold capacitor, C0G | Large enough for a droop of 0.5 mV per second, small enough to charge in one short pulse |
+| Hold capacitor on the drain of the switch | The charge that the switch injects there stays near 1 pC at every voltage. On the source it changes from −3.6 to +4.4 pC |
+| 750 Ω in front of the switch | A 20 V step then stays inside the 25 mA that the switch may carry |
+| A pulse of fixed length, not the length of the gate | The output holds from the moment of the trigger, and a long gate cannot follow the input |
+| One half of the one-shot for TRIG and one for the button | The button works while TRIG is high |
+| Timing resistor 37.4 kΩ, not the planned 39 kΩ | The data sheet figure for the pulse has four curves without names. With 37.4 kΩ all of them stay between 0.20 and 0.35 ms |
+| Pulse taken from pins 13 and 5 of the CD74HC221 | These are the true outputs. The [original draft](https://github.com/Takazudo/zudo-osc-hole-field) used the inverted ones, which would sample all the time |
+| Comparator output pulled up to +5 V, not to VCC | The one-shot runs from +5 V and may not see more |
+| Slew after the hold, with a 500 kΩ audio taper pot and 500 nF | From 1 ms to half a second with one knob and no extra amplifier |
+| Output resistor inside the feedback loop, size 1206 | The voltage is exact at the jack, and a shorted jack puts 0.14 W into the resistor |
+| No lamps | The original draft has none, and the space goes to the header |
+| Eurorack 3U only | A knob and a button need the height |
+| Header with a shroud | A shifted or reversed cable cannot be plugged in |
+| +5 V sheet taken unchanged from tzdm-noise | It is drawn and checked there |
+| Jack pad drills carried over unchanged | They wait for one jack measurement that applies to all tzdm modules |
+| Mechanical panel without artwork | The panel design is planned separately, across several modules |

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "skill": "component-bourns-ptv09a-4020f-a504",
+  "records": [
+    {
+      "record_id": "rec-ptv09a-4020f-a504",
+      "line_id": "line-ptv09a-4020f-a504",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "PTV09A-4020F-A504",
+      "manufacturer": "Bourns",
+      "lcsc": "C5830003",
+      "package": "9 mm potentiometer, rear mount, 20 mm flat shaft (THT)",
+      "source_ids": [
+        "src-ptv09a-4020f-a504-ds",
+        "src-ptv09a-4020f-a504-jlcpcb",
+        "src-ptv09a-4020f-a504-project"
+      ],
+      "fact_ids": [
+        "fact-ptv09a-4020f-a504-manufacturer",
+        "fact-ptv09a-4020f-a504-orderable-identity",
+        "fact-ptv09a-4020f-a504-ratings",
+        "fact-ptv09a-4020f-a504-pinout-rotation",
+        "fact-ptv09a-4020f-a504-shaft",
+        "fact-ptv09a-4020f-a504-pcb-layout",
+        "fact-ptv09a-4020f-a504-lcsc-identity",
+        "fact-ptv09a-4020f-a504-application",
+        "fact-ptv09a-4020f-a504-procurement",
+        "fact-ptv09a-4020f-a504-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-ptv09a-4020f-a504-residual"
+      ],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

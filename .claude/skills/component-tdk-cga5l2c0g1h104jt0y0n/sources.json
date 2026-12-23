@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "record_id": "rec-cga5l2c0g1h104jt0y0n",
+      "source_id": "src-cga5l2c0g1h104jt0y0n-ds",
+      "document_title": "TDK multilayer ceramic chip capacitors, automotive grade, general (up to 75 V), CGA series",
+      "document_number": "CGA series, October 2018",
+      "revision": "October 2018",
+      "document_date": "2018-10",
+      "authoritative_url": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_TDK-CGA5L2C0G1H104JT0Y0N_C338082.pdf",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "MANUFACTURER_MIRROR",
+      "sha256": "112d6c040a52fe5b74e3e6585030c37a091278c2f7838a1027ac081761ea3bc1",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 2,
+      "printed_page_label": "3/23",
+      "locator": "Dimensions table row CGA5; capacitance range table for C0G at 50 V, 100 nF row; note on catalogue and label numbers",
+      "evidence_extract": "CGA5: 3.20 +/-0.20 x 1.60 +/-0.20 x 1.60 +/-0.20 mm. C0G, -55 to +125 C, 0 +/-30 ppm/C. 100 nF, 5 %, 50 V: catalogue number CGA5L2C0G1H104J160AA. The last characters of the order number differ between the catalogue number and the item description on the label. Distributor copy; not read on a TDK host."
+    },
+    {
+      "source_id": "src-cga5l2c0g1h104jt0y0n-jlcpcb",
+      "record_id": "rec-cga5l2c0g1h104jt0y0n",
+      "document_title": "JLCPCB part detail C338082",
+      "document_number": "C338082",
+      "revision": "live listing read 2026-12-23",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://jlcpcb.com/partdetail/C338082",
+      "alternate_authoritative_url": "https://www.lcsc.com/product-detail/C338082.html",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "DISTRIBUTOR_IDENTITY",
+      "sha256": "ec09c7592650927abce12e88a496163bc2a66062fe2963b1f470d5e7db4bc4f4",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "web listing",
+      "locator": "Section: public parts search row of C338082, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "evidence_extract": "{\"componentBrandEn\": \"TDK\", \"componentCode\": \"C338082\", \"componentLibraryType\": \"expand\", \"componentModelEn\": \"CGA5L2C0G1H104JT0Y0N\", \"componentSpecificationEn\": \"1206\", \"stockCount\": 1559}",
+      "refresh_policy": "VOLATILE-HTML",
+      "identity_extract_sha256": "c1bc20ba3a417d3b18a1cbdd98a7fe4cbbcb0a97926e70e356427c9cbfe6aec9",
+      "refresh_note": "The listing is not deterministic across time: stock changes. The SHA-256 covers the extract above, not a page."
+    },
+    {
+      "source_id": "src-cga5l2c0g1h104jt0y0n-project",
+      "record_id": "rec-cga5l2c0g1h104jt0y0n",
+      "document_title": "Sample and hold circuit specification (single maintained circuit source)",
+      "document_number": "hardware/shared/gen/spec.py",
+      "revision": "22c2ebbe4625545f454870c9c791c1455233503f",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-sh/blob/22c2ebbe4625545f454870c9c791c1455233503f/hardware/shared/gen/spec.py",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "PROJECT_GENERATOR",
+      "sha256": "9f48b638c6a95cee50aa79d907c1a64aadd192e58161861314ec0145a4097285",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not paginated",
+      "locator": "Section LINES and SHEETS; hardware/shared/gen/verify.py compares them with a kicad-cli 10.0.9 netlist export",
+      "evidence_extract": "The only maintained electrical source of the module: orderable lines, placements and nets."
+    }
+  ]
+}

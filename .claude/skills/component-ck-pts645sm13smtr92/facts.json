@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-pts645sm13smtr92-manufacturer",
+      "record_id": "rec-pts645sm13smtr92",
+      "source_id": "src-pts645sm13smtr92-ds",
+      "class": "PROJECT_STATE",
+      "value": "C&K",
+      "unit": "NONE",
+      "conditions": "Manufacturer.",
+      "locator": "src-pts645sm13smtr92-ds title block, physical PDF index 0, printed B-141",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-pts645sm13smtr92-orderable-identity",
+      "record_id": "rec-pts645sm13smtr92",
+      "source_id": "src-pts645sm13smtr92-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "series": "PTS645",
+        "termination": "S straight",
+        "actuator": "round",
+        "force": "M 160 gf",
+        "height": "13 = 13.0 mm, SMT only",
+        "insertion": "SMTR92 surface mount G-type, tape and reel",
+        "suffix": "LFS RoHS, silver plated"
+      },
+      "unit": "NONE",
+      "conditions": "Decoded from the How To Order key.",
+      "locator": "src-pts645sm13smtr92-ds How To Order table, physical PDF index 0, printed B-141",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-pts645sm13smtr92-contact-rating",
+      "record_id": "rec-pts645sm13smtr92",
+      "source_id": "src-pts645sm13smtr92-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": {
+        "max_mA": 50,
+        "max_V_DC": 12
+      },
+      "unit": "mA / V",
+      "conditions": "Here 5 V through 1 k: 5 mA at the first contact.",
+      "locator": "src-pts645sm13smtr92-ds Specification table, Electrical, physical PDF index 0, printed B-141",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-pts645sm13smtr92-contact-resistance",
+      "record_id": "rec-pts645sm13smtr92",
+      "source_id": "src-pts645sm13smtr92-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": 100,
+      "unit": "mohm",
+      "conditions": "Maximum, initial.",
+      "locator": "src-pts645sm13smtr92-ds Specification table, Electrical, physical PDF index 0, printed B-141",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-pts645sm13smtr92-environment",
+      "record_id": "rec-pts645sm13smtr92",
+      "source_id": "src-pts645sm13smtr92-ds",
+      "class": "RECOMMENDED_OPERATION",
+      "value": {
+        "temp_C": "-40..85",
+        "life_operations": 100000,
+        "cleaning": "Do not clean the switch with solvents."
+      },
+      "unit": "C / operations",
+      "conditions": "Current issue. The older issue states -20 to 60 C.",
+      "locator": "src-pts645sm13smtr92-ds Specification table, Environmental and Process sections, physical PDF index 0, printed B-141",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-pts645sm13smtr92-contacts",
+      "record_id": "rec-pts645sm13smtr92",
+      "source_id": "src-pts645sm13smtr92-drawing",
+      "class": "PROJECT_STATE",
+      "value": "Terminals 1 and 2 are joined, 3 and 4 are joined; pressing joins the two pairs.",
+      "unit": "NONE",
+      "conditions": "Normally open, momentary.",
+      "locator": "src-pts645sm13smtr92-drawing SCHEMATIC figure, physical PDF index 1, printed B-91",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-pts645sm13smtr92-dimensions",
+      "record_id": "rec-pts645sm13smtr92",
+      "source_id": "src-pts645sm13smtr92-drawing",
+      "class": "PROJECT_STATE",
+      "value": {
+        "body": "6.2 x 6.2",
+        "body_height": 3.45,
+        "height": "13 +/-0.1",
+        "stem_dia": 3.5,
+        "over_leads": 9,
+        "lead_pitch": 4.5,
+        "lead_width": "0.7 +/-0.1"
+      },
+      "unit": "mm",
+      "conditions": "13.0 mm version. The line work of the stem narrows to about 3.1 at the end.",
+      "locator": "src-pts645sm13smtr92-drawing 13.0 mm height drawing figure, physical PDF index 2, printed B-92",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-pts645sm13smtr92-land",
+      "record_id": "rec-pts645sm13smtr92",
+      "source_id": "src-pts645sm13smtr92-drawing",
+      "class": "PROJECT_STATE",
+      "value": {
+        "x": "9.5 overall, 6.4 inside",
+        "y": "5.8 overall, 3.2 inside",
+        "project": "tzdm-sh:SW_CK_PTS645_SMTR92, pads 1.55 x 1.3 at +/-3.975, +/-2.25"
+      },
+      "unit": "mm",
+      "conditions": "Four lands.",
+      "locator": "src-pts645sm13smtr92-drawing surface-mount PCB LAYOUT figure, physical PDF index 2, printed B-92",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-pts645sm13smtr92-lcsc-identity",
+      "record_id": "rec-pts645sm13smtr92",
+      "source_id": "src-pts645sm13smtr92-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C285488",
+        "manufacturer": "C&K",
+        "mpn": "PTS645SM13SMTR92 LFS",
+        "variant": "listed model PTS645SM13SMTR92LFS, brand C&K, package SMD,6x6mm; JLCPCB library Extended; stock 264 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C285488",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-pts645sm13smtr92-application",
+      "record_id": "rec-pts645sm13smtr92",
+      "source_id": "src-pts645sm13smtr92-project",
+      "class": "PROJECT_STATE",
+      "value": "SW1, SAMPLE, from +5 V to the debounce network. Placed as SW1.",
+      "unit": "NONE",
+      "conditions": "Design choice. The calculated and simulated results are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section SHEETS: every part of this line",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-pts645sm13smtr92-procurement",
+      "record_id": "rec-pts645sm13smtr92",
+      "source_id": "src-pts645sm13smtr92-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C285488: 1 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-pts645sm13smtr92-mechanical-fit",
+      "record_id": "rec-pts645sm13smtr92",
+      "source_id": "src-pts645sm13smtr92-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

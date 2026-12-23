@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-ua78l05acdr",
+      "record_id": "rec-ua78l05acdr",
+      "symbol": "UA78L05ACDR",
+      "footprint": "SOIC-8_3.9x4.9mm_P1.27mm",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "OUTPUT",
+          "footprint_pad": "1",
+          "function": "regulated output",
+          "net": "U1: +5V"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "COMMON",
+          "footprint_pad": "2",
+          "function": "ground",
+          "net": "U1: GND"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "COMMON",
+          "footprint_pad": "3",
+          "function": "ground",
+          "net": "U1: GND"
+        },
+        {
+          "symbol_pin": "4",
+          "name": "NC",
+          "footprint_pad": "4",
+          "function": "no internal connection",
+          "net": "U1: no connection"
+        },
+        {
+          "symbol_pin": "5",
+          "name": "NC",
+          "footprint_pad": "5",
+          "function": "no internal connection",
+          "net": "U1: no connection"
+        },
+        {
+          "symbol_pin": "6",
+          "name": "COMMON",
+          "footprint_pad": "6",
+          "function": "ground",
+          "net": "U1: GND"
+        },
+        {
+          "symbol_pin": "7",
+          "name": "COMMON",
+          "footprint_pad": "7",
+          "function": "ground",
+          "net": "U1: GND"
+        },
+        {
+          "symbol_pin": "8",
+          "name": "INPUT",
+          "footprint_pad": "8",
+          "function": "input",
+          "net": "U1: REG_IN"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with a kicad-cli netlist export"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+---
+title: "How to use it"
+description: "Patches, the state after power-on, the power cable and the first test of a new board."
+sidebar_position: 2
+---
+
+## Turn any moving voltage into steps
+
+- **Random steps:** noise into IN, a clock into TRIG, OUT to the pitch of an oscillator. Use a quantizer if the notes should be in tune.
+- **Staircases:** a slow ramp or triangle into IN, a faster clock into TRIG.
+- **Glide:** turn SLEW up and the steps become slopes. With a slow clock and full SLEW, noise becomes a slowly wandering voltage.
+- **By hand:** press SAMPLE to catch the present voltage. Without a cable in IN, a press sets OUT to 0 V.
+
+SLEW needs time to arrive: after a step, OUT is within 1 % of the new value after about two times the slew time.
+
+## The first sample decides the output after power-on
+
+Until the first trigger or button press, OUT has an undefined voltage. Press SAMPLE once after you switch on. The module does not remember its voltage without power.
+
+The held voltage also drifts slowly. Do not use it to keep a pitch for minutes.
+
+## Never connect an external source to OUT
+
+OUT is protected against a short to ground, not against a hard external voltage. A supply rail of +12 V or −12 V on it can overload the 1 kΩ output resistor.
+
+IN and TRIG accept every voltage inside the ±12 V rails.
+
+## Fit the power cable with the power off
+
+- The red stripe goes to the **−12 V** side: pins 1 and 2.
+- The shroud of the header takes a keyed socket one way only.
+- A reversed cable is blocked by a diode in each rail.
+
+## Test a new board outside the case first
+
+Use a bench supply with a current limit. Stop at the first step that fails.
+
+| Step | Do | Expect |
+| --- | --- | --- |
+| 1. Clean | Look at the hold parts and the guard ring with a magnifier | No flux and no fingerprints |
+| 2. Shorts, no power | Measure P1 pins 1 and 9 to ground, and VCC, VEE and +5 V to ground at their 10 µF capacitors | No short |
+| 3. Rails | Set ±12 V, limit 50 mA. Measure VCC and VEE at the 10 µF capacitors, and +5 V at C4 | At least 11.4 V each way, and 4.75 to 5.25 V |
+| 4. Current | Read both rails | 15 mA or less at +12 V, 6 mA or less at −12 V |
+| 5. Pulse | Put a clock into TRIG and look at R18 with an oscilloscope, then press SAMPLE | One pulse of 0.20 to 0.35 ms for each edge and each press |
+| 6. Sample | Put 5.000 V into IN and press SAMPLE | OUT within 1 mV |
+| 7. Hold | Sample +5 V, change IN to −5 V, wait a minute | OUT stays; write down the drift. 30 mV per minute is the typical data sheet value |
+| 8. Pulse feedthrough | Look at OUT at a high gain while it samples a constant voltage | Write down the step; about 0.05 mV is expected |
+| 9. Slew | Sample steps with SLEW fully left and fully right | About 1 ms and 0.55 s |
+| 10. Button | Press SAMPLE 50 times with noise at IN | OUT changes once for each press |

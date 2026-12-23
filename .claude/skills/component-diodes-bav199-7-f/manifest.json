@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "skill": "component-diodes-bav199-7-f",
+  "records": [
+    {
+      "record_id": "rec-bav199-7-f",
+      "line_id": "line-bav199-7-f",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "BAV199-7-F",
+      "manufacturer": "Diodes Incorporated",
+      "lcsc": "C155248",
+      "package": "SOT23",
+      "source_ids": [
+        "src-bav199-7-f-ds",
+        "src-bav199-7-f-sot23-package",
+        "src-bav199-7-f-jlcpcb",
+        "src-bav199-7-f-project"
+      ],
+      "fact_ids": [
+        "fact-bav199-7-f-manufacturer",
+        "fact-bav199-7-f-orderable",
+        "fact-bav199-7-f-topology",
+        "fact-bav199-7-f-pin-numbers",
+        "fact-bav199-7-f-vr",
+        "fact-bav199-7-f-limits",
+        "fact-bav199-7-f-vf",
+        "fact-bav199-7-f-ir-max-25c",
+        "fact-bav199-7-f-ir-max-150c",
+        "fact-bav199-7-f-ir-typical-curve",
+        "fact-bav199-7-f-ct-trr",
+        "fact-bav199-7-f-package",
+        "fact-bav199-7-f-lcsc-identity",
+        "fact-bav199-7-f-application",
+        "fact-bav199-7-f-procurement",
+        "fact-bav199-7-f-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-bav199-7-f-leakage"
+      ],
+      "open_domains": [
+        "pinout",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

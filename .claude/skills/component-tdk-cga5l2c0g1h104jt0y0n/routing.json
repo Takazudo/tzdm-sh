@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-cga5l2c0g1h104jt0y0n",
+      "record_id": "rec-cga5l2c0g1h104jt0y0n",
+      "aliases": {
+        "mpn": [
+          "CGA5L2C0G1H104JT0Y0N"
+        ],
+        "lcsc": [
+          "C338082"
+        ],
+        "manufacturer": [
+          "TDK"
+        ],
+        "function": [
+          "100 nF C0G capacitor"
+        ]
+      },
+      "positive": [
+        "check CGA5L2C0G1H104JT0Y0N pinout",
+        "100 nF C0G capacitor CGA5L2C0G1H104JT0Y0N",
+        "audit C338082"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

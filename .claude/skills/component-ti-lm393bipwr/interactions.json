@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-lm393bipwr-input-range",
+      "record_ids": [
+        "rec-lm393bipwr"
+      ],
+      "fact_ids": [
+        "fact-lm393bipwr-common-mode-range"
+      ],
+      "conditions": "BAT54S holds the input between 0.3 V below GND and VCC. The threshold input stays at 1.67 V, so the output is correct when the other input is above the common-mode range.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

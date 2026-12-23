@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "src-cd74hc221m96-ds",
+      "record_id": "rec-cd74hc221m96",
+      "document_title": "CD54HC221, CD74HC221, CD74HCT221 High-Speed CMOS Logic Dual Monostable Multivibrator with Reset",
+      "document_number": "SCHS166F",
+      "revision": "Rev. F",
+      "document_date": "2003-10",
+      "authoritative_url": "https://www.ti.com/lit/ds/symlink/cd74hc221.pdf",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "f448ebe1603eb4d7938def3e807d63e182e0cb0dbc0af9d44c576f9bcef255f2",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 5,
+      "printed_page_label": "6",
+      "locator": "Pinout and truth table (index 0 and 1); ratings and DC table (index 3 and 4); pulse width (index 5); figure 6 K factor (index 7)",
+      "evidence_extract": "1A 1, 1B 2, 1R 3, inverted 1Q 4, 2Q 5, 2CX 6, 2RXCX 7, GND 8, 2A 9, 2B 10, 2R 11, inverted 2Q 12, 1Q 13, 1CX 14, 1RXCX 15, VCC 16. Not retriggerable. B: leading edge, Schmitt trigger. tW = 0.7 RX CX at 4.5 V. 630 to 770 us with 0.1 uF and 10 k at 5 V and 25 C; 602 to 798 us from -40 to 85 C."
+    },
+    {
+      "source_id": "src-cd74hc221m96-jlcpcb",
+      "record_id": "rec-cd74hc221m96",
+      "document_title": "JLCPCB part detail C133954",
+      "document_number": "C133954",
+      "revision": "live listing read 2026-12-23",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://jlcpcb.com/partdetail/C133954",
+      "alternate_authoritative_url": "https://www.lcsc.com/product-detail/C133954.html",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "DISTRIBUTOR_IDENTITY",
+      "sha256": "968bfcf23d7241fc57ac3f7424b0210401fdcd4fd5a00bb479093238f9da6aaa",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "web listing",
+      "locator": "Section: public parts search row of C133954, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "evidence_extract": "{\"componentBrandEn\": \"Texas Instruments\", \"componentCode\": \"C133954\", \"componentLibraryType\": \"expand\", \"componentModelEn\": \"CD74HC221M96\", \"componentSpecificationEn\": \"SOIC-16\", \"stockCount\": 959}",
+      "refresh_policy": "VOLATILE-HTML",
+      "identity_extract_sha256": "77019b6a3cfe3abfa6015cd62f8d055149cd71ca8af851f50d38298d3a97b988",
+      "refresh_note": "The listing is not deterministic across time: stock changes. The SHA-256 covers the extract above, not a page; the identity hash covers the canonical identity value recorded with it."
+    },
+    {
+      "source_id": "src-cd74hc221m96-project",
+      "record_id": "rec-cd74hc221m96",
+      "document_title": "Sample and hold circuit specification (single maintained circuit source)",
+      "document_number": "hardware/shared/gen/spec.py",
+      "revision": "22c2ebbe4625545f454870c9c791c1455233503f",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-sh/blob/22c2ebbe4625545f454870c9c791c1455233503f/hardware/shared/gen/spec.py",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "PROJECT_GENERATOR",
+      "sha256": "9f48b638c6a95cee50aa79d907c1a64aadd192e58161861314ec0145a4097285",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not paginated",
+      "locator": "Section LINES and SHEETS; hardware/shared/gen/verify.py compares them with a kicad-cli 10.0.9 netlist export",
+      "evidence_extract": "The only maintained electrical source of the module: orderable lines, placements and nets."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-bav70-215",
+      "record_id": "rec-bav70-215",
+      "symbol": "BAV70",
+      "footprint": "SOT-23",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "A1",
+          "footprint_pad": "1",
+          "function": "anode of diode 1",
+          "net": "D5: P1"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "A2",
+          "footprint_pad": "2",
+          "function": "anode of diode 2",
+          "net": "D5: P2"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "CC",
+          "footprint_pad": "3",
+          "function": "common cathode",
+          "net": "D5: SAMPLE"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with a kicad-cli netlist export"
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "receipt_version": 1,
+  "identity": {
+    "asset_id": "geom-wqp518ma",
+    "record_id": "rec-wqp518ma",
+    "manufacturer": "Qingpu",
+    "mpn": "WQP518MA",
+    "package": "Jack_3.5mm_QingPu_WQP518MA",
+    "variant_notes": "Parametric geometry for fit checks and views; not vendor CAD"
+  },
+  "acquisition": {
+    "provider": "project-generated (hardware/shared/gen/model_geometry.py)",
+    "library_release_tag": null,
+    "source_url": null,
+    "acquired_on": null,
+    "original_filenames": [],
+    "sha256": {}
+  },
+  "representation": {
+    "files": [
+      "hardware/shared/lib/tzdm-sh.3dshapes/Jack_3.5mm_QingPu_WQP518MA.wrl"
+    ],
+    "formats": [
+      "wrl",
+      "features written into the variant assembly GLBs"
+    ],
+    "units": "mm (footprint frame: x right, y down, origin on the barrel axis); WRL in KiCad 0.1 inch units",
+    "original_paths": []
+  },
+  "fidelity": {
+    "class": "derived",
+    "reason": "Primitives from the dimensions under derivation.parameters. Features marked envelope are labelled bounding volumes. Trial parameters without a supplier source: washer_h, nut_h, nut_d.",
+    "evidence": [
+      "Qingpu drawing WQP-WQP518MA VER 1 (LCSC mirror): PDF index 0, PAGE 1 OF 1: front view, side view, PCB LAYOUT (TOP VIEW); title block TOLERANCE +/-0.15"
+    ]
+  },
+  "derivation": {
+    "derived": true,
+    "input_sha256": {
+      "src-wqp518ma-drawing": "579fcc1a49665b088530ecf4569badcfba5dd953afc1cc4f673ae54ff53f4eef",
+      "hardware/shared/lib/tzdm-sh.pretty/Jack_3.5mm_QingPu_WQP518MA.kicad_mod": "dadce1db5bea4813f591af62e0b08e65352234dd0e0a60d1dd3fef179db1a30a"
+    },
+    "tool": "hardware/shared/gen/model_geometry.py",
+    "tool_version": "committed with this receipt",
+    "parameters": {
+      "body_w": {
+        "value": 9.0,
+        "status": "dimensioned",
+        "locator": "front view, 9"
+      },
+      "axis_to_tip_side": {
+        "value": 6.0,
+        "status": "dimensioned",
+        "locator": "front view, 6 from the axis to the body edge on the tip side"
+      },
+      "axis_to_sleeve_side": {
+        "value": 4.5,
+        "status": "dimensioned",
+        "locator": "front view, 4.5 from the axis to the body edge on the sleeve side"
+      },
+      "body_depth": {
+        "value": 9.0,
+        "status": "dimensioned",
+        "locator": "side view, body 9"
+      },
+      "collar_h": {
+        "value": 1.0,
+        "status": "dimensioned",
+        "locator": "side view, 1.00 collar"
+      },
+      "bushing_h": {
+        "value": 5.5,
+        "status": "dimensioned",
+        "locator": "side view, 5.5 bushing including the collar"
+      },
+      "thread_d": {
+        "value": 6.0,
+        "status": "dimensioned",
+        "locator": "side view, thread dia 6"
+      },
+      "terminal_len": {
+        "value": 3.5,
+        "status": "dimensioned",
+        "locator": "side view, 3.5 terminals behind the body"
+      },
+      "sleeve_tab_w": {
+        "value": 0.8,
+        "status": "dimensioned",
+        "locator": "front view, sleeve tab 0.8 wide"
+      },
+      "sleeve_tab_out": {
+        "value": 1.5,
+        "status": "dimensioned",
+        "locator": "front view, sleeve tab 1.5 beyond the body"
+      },
+      "tolerance": {
+        "value": 0.15,
+        "status": "dimensioned",
+        "locator": "title block TOLERANCE +/-0.15"
+      },
+      "washer_h": {
+        "value": 0.3,
+        "status": "trial",
+        "locator": "UNSOURCED, project trial"
+      },
+      "nut_h": {
+        "value": 1.8,
+        "status": "trial",
+        "locator": "UNSOURCED, project trial"
+      },
+      "nut_d": {
+        "value": 8.0,
+        "status": "trial",
+        "locator": "UNSOURCED, project trial"
+      }
+    },
+    "output_sha256": {
+      "hardware/shared/lib/tzdm-sh.3dshapes/Jack_3.5mm_QingPu_WQP518MA.wrl": "3175bc64aadd7ba5edb0d4dccf5c01e939f84abcef75c90c3e545caf4c93cfde",
+      "features (canonical JSON)": "5fb71ba7f67c39ced2c2a282650c3825cca01ce62ba409e891e0e487139d393d"
+    }
+  },
+  "cad_use": {
+    "symbol": null,
+    "footprint": "tzdm-sh:Jack_3.5mm_QingPu_WQP518MA",
+    "model_path": "${KIPRJMOD}/../../shared/lib/tzdm-sh.3dshapes/Jack_3.5mm_QingPu_WQP518MA.wrl",
+    "transform": {
+      "offset": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotation": [
+        "0",
+        "0",
+        "0"
+      ],
+      "scale": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "seating_plane": "h = 0 is the board front face; the body front at 9.0 seats on the panel rear"
+  },
+  "checks": {
+    "performed": [
+      "drawing dimensions against the parameters",
+      "pad positions against the drawing"
+    ],
+    "remaining_physical_checks": [
+      "terminal fit in the drilled holes",
+      "panel stack, nut, washer and panel hole",
+      "sleeve tab bend"
+    ]
+  },
+  "publication": {
+    "preview_selected": false,
+    "download_published": false,
+    "permitted_scope": "project-authored geometry; no vendor file copied"
+  }
+}

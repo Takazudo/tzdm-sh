@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-tmux6112pwr-exact-orderable-identity",
+      "record_id": "rec-tmux6112pwr",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "The manufacturer document and the listing name the exact orderable.",
+      "fact_ids": [
+        "fact-tmux6112pwr-manufacturer",
+        "fact-tmux6112pwr-orderable-identity",
+        "fact-tmux6112pwr-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-tmux6112pwr-pinout",
+      "record_id": "rec-tmux6112pwr",
+      "domain": "pinout",
+      "status": "COVERED",
+      "reason": "Pin functions rest on the manufacturer document.",
+      "fact_ids": [
+        "fact-tmux6112pwr-pinout",
+        "fact-tmux6112pwr-analog-pin-absolute",
+        "fact-tmux6112pwr-truth-table"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-tmux6112pwr-electrical-limits",
+      "record_id": "rec-tmux6112pwr",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "The limits used in the circuit review are retained from the manufacturer document.",
+      "fact_ids": [
+        "fact-tmux6112pwr-supply-absolute",
+        "fact-tmux6112pwr-digital-input-absolute",
+        "fact-tmux6112pwr-supply-range",
+        "fact-tmux6112pwr-logic-thresholds",
+        "fact-tmux6112pwr-select-pulldown",
+        "fact-tmux6112pwr-ron-85c",
+        "fact-tmux6112pwr-off-leakage-85c",
+        "fact-tmux6112pwr-on-leakage-85c",
+        "fact-tmux6112pwr-normal-supply-current",
+        "fact-tmux6112pwr-channel-current",
+        "fact-tmux6112pwr-ron-curve",
+        "fact-tmux6112pwr-off-leakage-25c",
+        "fact-tmux6112pwr-charge-injection",
+        "fact-tmux6112pwr-off-isolation"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-tmux6112pwr-project-operating-point",
+      "record_id": "rec-tmux6112pwr",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "The values are calculated or simulated. No board of this design has been built or measured.",
+      "fact_ids": [
+        "fact-tmux6112pwr-application"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-tmux6112pwr-procurement",
+      "record_id": "rec-tmux6112pwr",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Nothing is ordered or allocated. Stock is a dated observation.",
+      "fact_ids": [
+        "fact-tmux6112pwr-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-tmux6112pwr-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-tmux6112pwr-mechanical-fit",
+      "record_id": "rec-tmux6112pwr",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No assembled board exists.",
+      "fact_ids": [
+        "fact-tmux6112pwr-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-tmux6112pwr-mechanical-fit"
+      ]
+    }
+  ]
+}

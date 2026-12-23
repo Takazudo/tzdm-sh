@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-grm1885c1h103ja01d-manufacturer",
+      "record_id": "rec-grm1885c1h103ja01d",
+      "source_id": "src-grm1885c1h103ja01d-datasheet",
+      "class": "PROJECT_STATE",
+      "value": "Murata",
+      "unit": "NONE",
+      "conditions": "Exact primary-source component record; no installed qualification inferred.",
+      "locator": "Exact part system and D packaging row; rated values/dimensions; physical26/printed27 mounting lands",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-grm1885c1h103ja01d-identity",
+      "record_id": "rec-grm1885c1h103ja01d",
+      "source_id": "src-grm1885c1h103ja01d-datasheet",
+      "class": "PROJECT_STATE",
+      "value": {
+        "manufacturer": "Murata",
+        "mpn": "GRM1885C1H103JA01D",
+        "package": "0603"
+      },
+      "unit": "NONE",
+      "conditions": "Complete exact order code; Murata D explicitly maps to180mm paper W8P4 reel4000. No supplier stock inferred.",
+      "locator": "Exact part system and D packaging row; rated values/dimensions; physical26/printed27 mounting lands",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-grm1885c1h103ja01d-nominal",
+      "record_id": "rec-grm1885c1h103ja01d",
+      "source_id": "src-grm1885c1h103ja01d-datasheet",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": 1e-08,
+      "unit": "F",
+      "conditions": "Initial±5%; Murata1kHz±10%,1Vrms±0.2 at room temperature.",
+      "locator": "Exact part system and D packaging row; rated values/dimensions; physical26/printed27 mounting lands",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-grm1885c1h103ja01d-voltage",
+      "record_id": "rec-grm1885c1h103ja01d",
+      "source_id": "src-grm1885c1h103ja01d-datasheet",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": 50,
+      "unit": "V",
+      "conditions": "Rated DC voltage, not dielectric-proof operating rating. AC superposition/pulse peak-to-peak or zero-to-peak and abnormal surge/static/pulse must stay within rating; self-heating below20C at25C ambient and body below125C under specified AC/pulse use.",
+      "locator": "Exact part system and D packaging row; rated values/dimensions; physical26/printed27 mounting lands",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-grm1885c1h103ja01d-temperature",
+      "record_id": "rec-grm1885c1h103ja01d",
+      "source_id": "src-grm1885c1h103ja01d-datasheet",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "operating_min_C": -55,
+        "operating_max_C": 125,
+        "TCC_ppm_per_C": 30
+      },
+      "unit": "NONE",
+      "conditions": "C0G. Murata table coefficient25..125C referenced25C; below25C TableA stage limits must be respected, not extrapolated coefficient.",
+      "locator": "Exact part system and D packaging row; rated values/dimensions; physical26/printed27 mounting lands",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-grm1885c1h103ja01d-body",
+      "record_id": "rec-grm1885c1h103ja01d",
+      "source_id": "src-grm1885c1h103ja01d-datasheet",
+      "class": "PROJECT_STATE",
+      "value": {
+        "L_mm": 1.6,
+        "W_mm": 0.8,
+        "T_mm": 0.8,
+        "LW_tolerance_mm": 0.1,
+        "T_tolerance_mm": 0.1
+      },
+      "unit": "NONE",
+      "conditions": "Source dimensions only; model height0.8mm is nominal, not worst-case assembled envelope.",
+      "locator": "Exact part system and D packaging row; rated values/dimensions; physical26/printed27 mounting lands",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-grm1885c1h103ja01d-pinout",
+      "record_id": "rec-grm1885c1h103ja01d",
+      "source_id": "src-grm1885c1h103ja01d-datasheet",
+      "class": "PROJECT_STATE",
+      "value": "Two end terminations; project1→pad1 and2→pad2.",
+      "unit": "NONE",
+      "conditions": "No manufacturer terminal numbers inferred; project mappings preserved.",
+      "locator": "Exact part system and D packaging row; rated values/dimensions; physical26/printed27 mounting lands",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-grm1885c1h103ja01d-lcsc-identity",
+      "record_id": "rec-grm1885c1h103ja01d",
+      "source_id": "src-grm1885c1h103ja01d-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C85973",
+        "manufacturer": "Murata",
+        "mpn": "GRM1885C1H103JA01D",
+        "variant": "listed model GRM1885C1H103JA01D, brand Murata Electronics, package 0603; JLCPCB library Extended; stock 711979 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C85973",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-grm1885c1h103ja01d-insulation",
+      "record_id": "rec-grm1885c1h103ja01d",
+      "source_id": "src-grm1885c1h103ja01d-datasheet",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": 10000,
+      "unit": "Mohm",
+      "conditions": "More than this value at room temperature and the rated voltage. No typical value is published.",
+      "locator": "src-grm1885c1h103ja01d-datasheet: Specifications and Test Methods table, item 5 Insulation Resistance, physical PDF index 2",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-grm1885c1h103ja01d-application",
+      "record_id": "rec-grm1885c1h103ja01d",
+      "source_id": "src-grm1885c1h103ja01d-project",
+      "class": "PROJECT_STATE",
+      "value": "C9 and C10 in parallel are the 20 nF hold capacitor; C21 and C22 set the length of the pulses. Placed as C9, C10, C21, C22.",
+      "unit": "NONE",
+      "conditions": "Design choice. The calculated and simulated results are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section SHEETS: every part of this line",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-grm1885c1h103ja01d-procurement",
+      "record_id": "rec-grm1885c1h103ja01d",
+      "source_id": "src-grm1885c1h103ja01d-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C85973: 4 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-grm1885c1h103ja01d-mechanical-fit",
+      "record_id": "rec-grm1885c1h103ja01d",
+      "source_id": "src-grm1885c1h103ja01d-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-bav199-7-f",
+      "record_id": "rec-bav199-7-f",
+      "aliases": {
+        "mpn": [
+          "BAV199-7-F"
+        ],
+        "lcsc": [
+          "C155248"
+        ],
+        "manufacturer": [
+          "Diodes Incorporated"
+        ],
+        "function": [
+          "low-leakage clamp diode pair"
+        ]
+      },
+      "positive": [
+        "check BAV199-7-F pinout",
+        "low-leakage clamp diode pair BAV199-7-F",
+        "audit C155248"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

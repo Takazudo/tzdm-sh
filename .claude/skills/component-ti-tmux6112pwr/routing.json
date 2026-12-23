@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-tmux6112pwr",
+      "record_id": "rec-tmux6112pwr",
+      "aliases": {
+        "mpn": [
+          "TMUX6112PWR"
+        ],
+        "lcsc": [
+          "C2673384"
+        ],
+        "manufacturer": [
+          "Texas Instruments"
+        ],
+        "function": [
+          "sampling analog switch"
+        ]
+      },
+      "positive": [
+        "check TMUX6112PWR pinout",
+        "sampling analog switch TMUX6112PWR",
+        "audit C2673384"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

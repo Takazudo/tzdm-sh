@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-ptv09a-4020f-a504-residual",
+      "record_ids": [
+        "rec-ptv09a-4020f-a504"
+      ],
+      "fact_ids": [
+        "fact-ptv09a-4020f-a504-ratings"
+      ],
+      "conditions": "With 1 k in series the 10 to 90 % time at the fast end is 1.1 ms; 5 k left in the pot makes it 6.6 ms.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

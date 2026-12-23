@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "src-bat54s-215-ds",
+      "record_id": "rec-bat54s-215",
+      "document_title": "BAT54S Schottky barrier diodes",
+      "document_number": "BAT54S v.6",
+      "revision": "6",
+      "document_date": "1 July 2022",
+      "authoritative_url": "https://assets.nexperia.com/documents/data-sheet/BAT54S.pdf",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-17",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "0baaac4f52b05b5d41932c445eb8dddc636e464b1f717d11ee41b27ba1202fe7",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "1/9",
+      "locator": "Section 5 Pinning information, Table 2",
+      "evidence_extract": "Direct re-fetch from assets.nexperia.com returned HTTP 403 on 2026-12-17; the bytes were taken from zudo-osc-hole-field d999b92 circuit/sources/ic-library/BAT54S.pdf (originally from this URL) and re-hashed here; hash equals the OSC record. Pin 1 A1, pin 2 K2, pin 3 K1/A2."
+    },
+    {
+      "source_id": "src-bat54s-215-jlcpcb",
+      "record_id": "rec-bat54s-215",
+      "document_title": "JLCPCB part detail C47546",
+      "document_number": "C47546",
+      "revision": "live listing read 2026-12-23",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://jlcpcb.com/partdetail/C47546",
+      "alternate_authoritative_url": "https://www.lcsc.com/product-detail/C47546.html",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "DISTRIBUTOR_IDENTITY",
+      "sha256": "447ce40a6f7462bcbc9894e98d6111a166be43f7be04daae1c0cd181908fe594",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "web listing",
+      "locator": "Section: public parts search row of C47546, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "evidence_extract": "{\"componentBrandEn\": \"Nexperia\", \"componentCode\": \"C47546\", \"componentLibraryType\": \"expand\", \"componentModelEn\": \"BAT54S,215\", \"componentSpecificationEn\": \"SOT-23\", \"stockCount\": 340462}",
+      "refresh_policy": "VOLATILE-HTML",
+      "identity_extract_sha256": "17ae539360acb03b1d22ddd175c2f3a15b0c02ecdad8fcbe487bdf9405159b80",
+      "refresh_note": "The listing is not deterministic across time: stock changes. The SHA-256 covers the extract above, not a page."
+    },
+    {
+      "source_id": "src-bat54s-215-project",
+      "record_id": "rec-bat54s-215",
+      "document_title": "Sample and hold circuit specification (single maintained circuit source)",
+      "document_number": "hardware/shared/gen/spec.py",
+      "revision": "22c2ebbe4625545f454870c9c791c1455233503f",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-sh/blob/22c2ebbe4625545f454870c9c791c1455233503f/hardware/shared/gen/spec.py",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "PROJECT_GENERATOR",
+      "sha256": "9f48b638c6a95cee50aa79d907c1a64aadd192e58161861314ec0145a4097285",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not paginated",
+      "locator": "Section LINES and SHEETS; hardware/shared/gen/verify.py compares them with a kicad-cli 10.0.9 netlist export",
+      "evidence_extract": "The only maintained electrical source of the module: orderable lines, placements and nets."
+    }
+  ]
+}

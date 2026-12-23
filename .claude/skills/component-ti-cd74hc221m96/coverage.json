@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-cd74hc221m96-exact-orderable-identity",
+      "record_id": "rec-cd74hc221m96",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "The manufacturer document states these facts for the exact part.",
+      "fact_ids": [
+        "fact-cd74hc221m96-manufacturer",
+        "fact-cd74hc221m96-orderable-identity",
+        "fact-cd74hc221m96-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cd74hc221m96-pinout",
+      "record_id": "rec-cd74hc221m96",
+      "domain": "pinout",
+      "status": "COVERED",
+      "reason": "The manufacturer document states these facts for the exact part.",
+      "fact_ids": [
+        "fact-cd74hc221m96-pinout",
+        "fact-cd74hc221m96-function"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cd74hc221m96-electrical-limits",
+      "record_id": "rec-cd74hc221m96",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "The manufacturer document states these facts for the exact part.",
+      "fact_ids": [
+        "fact-cd74hc221m96-absolute-maximum",
+        "fact-cd74hc221m96-operating",
+        "fact-cd74hc221m96-input-levels",
+        "fact-cd74hc221m96-output-high",
+        "fact-cd74hc221m96-quiescent",
+        "fact-cd74hc221m96-pulse-width",
+        "fact-cd74hc221m96-k-factor"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cd74hc221m96-project-operating-point",
+      "record_id": "rec-cd74hc221m96",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "The values are calculated or simulated. No board of this design has been built or measured.",
+      "fact_ids": [
+        "fact-cd74hc221m96-application"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cd74hc221m96-procurement",
+      "record_id": "rec-cd74hc221m96",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Nothing is ordered or allocated. Stock is a dated observation.",
+      "fact_ids": [
+        "fact-cd74hc221m96-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-cd74hc221m96-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-cd74hc221m96-mechanical-fit",
+      "record_id": "rec-cd74hc221m96",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No assembled board exists.",
+      "fact_ids": [
+        "fact-cd74hc221m96-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-cd74hc221m96-mechanical-fit"
+      ]
+    }
+  ]
+}

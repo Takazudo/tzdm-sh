@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-bav199-7-f-leakage",
+      "record_ids": [
+        "rec-bav199-7-f"
+      ],
+      "fact_ids": [
+        "fact-bav199-7-f-ir-max-25c"
+      ],
+      "conditions": "The leakage of the pair flows through the 4.7 k input resistor: at most 5 nA x 4.7 k = 24 uV at 25 C.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}
