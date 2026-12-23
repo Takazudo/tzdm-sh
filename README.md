@@ -6,7 +6,7 @@ Sample and hold with slew for Takazudo Modular (tzdm), Eurorack 3U. A trigger or
 
 Circuit, board and panel are drawn and checked, and the circuit is simulated. Nothing is ordered, built or measured.
 
-- [Documentation source](doc/src/content/docs/project/index.mdx). The site is not published yet ([deployment](circuit/WORKFLOW.md#deployment)).
+- [Documentation site with 3D viewer](https://tzdm-sh.zudolab.dev/) ([source](doc/src/content/docs/project/index.mdx), [deployment](circuit/WORKFLOW.md#deployment))
 - [Hardware](hardware/tzdm-sh/README.md), [shared hardware and tools](hardware/shared/README.md)
 - [Workflow](circuit/WORKFLOW.md)
 

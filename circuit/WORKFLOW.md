@@ -377,16 +377,14 @@ After a board or panel change, rebuild with `hardware/tzdm-sh/cad/build.py`, the
 
 ## Deployment
 
-**Not published yet.** Nothing answers at the address below until the owner has made the settings in the table.
+The site goes to a static Cloudflare Worker named `tzdm-sh`, at <https://tzdm-sh.zudolab.dev>. This is the same rule as for the other tzdm modules: Worker name and subdomain both equal the repository name.
 
-The site is meant for a static Cloudflare Worker named `tzdm-sh`, at <https://tzdm-sh.zudolab.dev>. This is the same rule as for the other tzdm modules: Worker name and subdomain both equal the repository name.
-
-Once enabled, every push to `main` runs the `production` job in `.github/workflows/docs.yml`. It uses:
+Every push to `main` runs the `production` job in `.github/workflows/docs.yml`. It uses:
 
 | Where | Setting |
 | --- | --- |
 | GitHub environment `tzdm-sh-docs-production`, limited to `main` | Secrets `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. Use an account token with Workers Scripts edit only, without zone or DNS access |
 | GitHub repository variable | `SH_PRODUCTION_ENABLED` = `true` |
-| Cloudflare Worker `tzdm-sh`, custom domain | `tzdm-sh.zudolab.dev`, attached by hand after the first deployment has created the Worker |
+| Cloudflare Worker `tzdm-sh`, custom domain | `tzdm-sh.zudolab.dev`, attached by hand |
 
-`bash verification/smoke.sh` compares the public site with a build of the same commit. It needs the 3D viewer models, so enable publishing only after they are in the repository. To stop publishing, set the variable to `false`, then restore an earlier version in the Worker's deployments.
+First published on 2026-12-23 from `27a9513` ([run](https://github.com/Takazudo/tzdm-sh/actions/runs/51399695587)). `bash verification/smoke.sh` compares the live site with a build of the same commit. To stop publishing, set the variable to `false`, then restore an earlier version in the Worker's deployments.
