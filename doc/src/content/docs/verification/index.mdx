@@ -63,10 +63,19 @@ TI does not allow its model to be redistributed. The script downloads it and che
 | Electrical rules | No finding |
 | Netlist | Every path is traced by data sheet pin numbers. The hold node has only its four connections, all spare inputs are tied off, and +5 V comes only from the regulator |
 | Board tools | Trial board: parity, stable output, parts on the right side, conflicts reported |
+| Board rebuild | Board, panel, drawings, review files, parts list and 3D model are identical |
+| Design rules with schematic parity | 0 violations, 0 unconnected |
+| Copper traced without net names | Each net is one separate piece, every open pin is alone, ground is poured on both sides |
+| Guard ring | Closed around the hold node up to three chip pads, and free of solder mask |
+| Pulse track | Ground or a supply rail beside 86 % of it; the gaps are at pads and short hops |
 
-More than 40 deliberately broken copies, such as swapped one-shot outputs, a part on the hold node or a comparator pulled up to VCC, must be rejected.
+More than 40 deliberately broken copies, such as swapped one-shot outputs, a part on the hold node or a comparator pulled up to VCC, must be rejected. So must ten broken boards, such as one with a gap in the guard ring.
 
 `bash verification/validate.sh` checks the simulation record, component evidence, generated pages, links and what the site publishes. It needs no KiCad.
+
+## Board, panel and cable fit on paper
+
+`python3 hardware/tzdm-sh/test/fit.py --report` prints 46 fit checks on the committed board and panel, with tolerances, and `--mutate` rejects 34 deliberate faults. The [board page](/docs/project/tzdm-sh/) has the main results. Sizes without a printed source are trial values.
 
 ## Physical checks: NOT RUN
 

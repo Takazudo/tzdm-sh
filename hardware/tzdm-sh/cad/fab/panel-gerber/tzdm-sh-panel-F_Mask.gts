@@ -1,0 +1,45 @@
+G04 #@! TF.GenerationSoftware,KiCad,Pcbnew,10.0.9-10.0.9~ubuntu24.04.1*
+G04 #@! TF.ProjectId,tzdm-sh-panel,747a646d-2d73-4682-9d70-616e656c2e6b,r1*
+G04 #@! TF.SameCoordinates,Original*
+G04 #@! TF.FileFunction,Soldermask,Top*
+G04 #@! TF.FilePolarity,Negative*
+%FSLAX46Y46*%
+G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
+G04 Created by KiCad (PCBNEW 10.0.9-10.0.9~ubuntu24.04.1)*
+%MOMM*%
+%LPD*%
+G01*
+G04 APERTURE LIST*
+%ADD10C,3.200000*%
+%ADD11C,4.300000*%
+%ADD12C,6.600000*%
+%ADD13C,6.800000*%
+G04 APERTURE END LIST*
+D10*
+G04 #@! TO.C,H1*
+X107500000Y-103000000D03*
+G04 #@! TD*
+D11*
+G04 #@! TO.C,BSW1*
+X107450000Y-130500000D03*
+G04 #@! TD*
+D10*
+G04 #@! TO.C,H2*
+X107500000Y-225500000D03*
+G04 #@! TD*
+D12*
+G04 #@! TO.C,BJ3*
+X107450000Y-204000000D03*
+G04 #@! TD*
+G04 #@! TO.C,BJ1*
+X107450000Y-117070000D03*
+G04 #@! TD*
+D13*
+G04 #@! TO.C,BRV1*
+X107450000Y-177600000D03*
+G04 #@! TD*
+D12*
+G04 #@! TO.C,BJ2*
+X107450000Y-144200000D03*
+G04 #@! TD*
+M02*
