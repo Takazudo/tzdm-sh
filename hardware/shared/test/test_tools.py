@@ -89,7 +89,7 @@ def exercise(T, X, G, verify, work: Path, variant: str) -> None:
     glb = (out / 'a.glb').read_bytes()
     assert glb == (out / 'b.glb').read_bytes(), 'second model differs'
     nodes = {n.get('name', '') for n in json.loads(glb[20:20 + struct.unpack('<I', glb[12:16])[0]])['nodes']}
-    first_solid = {'WQP518MA': 'body~front', 'PTV09A-4020F-A504': 'housing~front', 'PTS645SM13SMTR92 LFS': 'body~front', 'IDC2.54-01-05PZS': 'insulator~rear'}
+    first_solid = {'WQP518MA': 'body~front', 'RV09AF-40-25K-A1M': 'housing~front', 'PTS645SM13SMTR92 LFS': 'body~front', 'IDC2.54-01-05PZS': 'insulator~rear'}
     want = {f'{r}~{first_solid[p["mpn"]]}~derived' if p['mpn'] in first_solid else f'{r}~package~rear~family' for r, p in placed.items()}
     assert want <= nodes, f'missing from the model: {sorted(want - nodes)}'
     assert any('B_Paste' in f for f in X.gerbers(pcb, out / 'gerber')), 'no rear paste layer'

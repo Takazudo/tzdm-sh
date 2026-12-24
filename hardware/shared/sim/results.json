@@ -1,5 +1,5 @@
 {
-  "circuit_sha256": "6e0f17f65525c5c7330129eafea69d76bc96b158def188ed9f75b695d054f180",
+  "circuit_sha256": "bc9385829d4ada853618595fe687bd8b3ce1b02594a2728743b6b97c2c89ebf2",
   "ngspice": "42",
   "model": {
     "part": "OPA4197IPWR (the model covers OPAx197)",
@@ -26,13 +26,13 @@
     },
     "DC error IN to OUT, calculated, 25 C, from a 0 ohm source": {
       "limit": "0.5 mV or less without charge injection",
-      "result": "0.37 mV",
+      "result": "0.38 mV",
       "status": "PASS",
       "parts": {
         "op amp offsets, three": "300.0 uV",
         "common-mode rejection, three amplifiers over 10 V": "30.0 uV",
         "clamp leakage in the 4.7 k": "23.5 uV",
-        "bias current in the SLEW pot at maximum": "12.0 uV",
+        "bias current in the SLEW pot at maximum": "26.0 uV",
         "bias current in the 4.7 k and the 10 k": "0.3 uV"
       }
     },
@@ -68,16 +68,16 @@
     },
     "Feedthrough of a 10 V, 1 kHz sine at IN while holding": {
       "limit": "1 mV or less at OUT",
-      "result": "0.05 mV peak",
+      "result": "0.08 mV peak",
       "status": "PASS",
       "note": "0.18 mV on the hold capacitors, before the slew filter. Coupling inside the switch only; the board can add to it."
     },
     "SLEW 10 to 90 %, nominal pot": {
-      "limit": "1.5 ms or less at minimum, 0.45 to 0.65 s at maximum",
-      "result": "1.10 ms and 0.55 s",
+      "limit": "1.5 ms or less at minimum, 0.5 to 0.8 s at maximum",
+      "result": "0.66 ms and 0.66 s",
       "status": "PASS",
-      "with 5 k left at minimum": "6.6 ms",
-      "pot tolerance": "the 20 % of the pot moves the maximum by the same share"
+      "at maximum with the pot 30 % high": "0.86 s",
+      "pot tolerance": "the 30 % of the pot moves the maximum by the same share"
     },
     "Loop phase margin, each amplifier, OUT with 0 to 10 nF": {
       "limit": "45 degrees or more",
@@ -127,8 +127,8 @@
       },
       "HOLD": {
         "SLEW at minimum": 66.9,
-        "SLEW at minimum with 5 k left": 64.4,
-        "SLEW at maximum": 63.9
+        "SLEW at maximum": 63.9,
+        "SLEW at maximum, pot +30 %": 63.9
       },
       "OUT": {
         "0 nF at OUT": 64.0,

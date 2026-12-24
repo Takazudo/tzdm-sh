@@ -8,7 +8,7 @@ sidebar_position: 1
 
 ```mermaid
 flowchart LR
-  IN((IN)) --> A["Amp A, follower"] --> R["750 Ω"] --> S["TMUX6112 switch"] --> C["Hold, 20 nF"] --> B["Amp B, follower"] --> P["1 kΩ and SLEW, 500 kΩ"] --> Q["Slew, 500 nF"] --> D["Amp C"] --> OUT((OUT))
+  IN((IN)) --> A["Amp A, follower"] --> R["750 Ω"] --> S["TMUX6112 switch"] --> C["Hold, 20 nF"] --> B["Amp B, follower"] --> P["1 kΩ and SLEW, 1 MΩ"] --> Q["Slew, 300 nF"] --> D["Amp C"] --> OUT((OUT))
   X["Pulse, 0.26 ms"] --> S
 ```
 
@@ -19,7 +19,7 @@ One OPA4197IPWR holds all amplifiers. The fourth is not used.
 | IN | 1 MΩ to ground, 4.7 kΩ, BAV199 to both rails | 0 V without a cable; safe at every voltage inside ±12 V |
 | Switch | 750 Ω, about 120 to 211 Ω in the switch | Charges 20 nF with a time constant of 20 µs or less. The shortest pulse is ten times as long |
 | Hold | 2 × 10 nF C0G on the drain of the switch | Loses 0.5 mV per second through the typical leakage of switch and amplifier |
-| SLEW | 1 kΩ plus 0 to 500 kΩ into 5 × 100 nF C0G | 1.1 ms to 0.55 s from 10 to 90 % |
+| SLEW | 1 kΩ plus 0 to 1 MΩ into 3 × 100 nF C0G | 0.66 ms to 0.66 s from 10 to 90 % |
 | OUT | 1 kΩ inside the loop, 10 kΩ from the jack, 1 nF | Exact at the jack, stable with a cable of up to 10 nF |
 
 The hold node is a few millimetres of copper that must not leak: 100 GΩ at 10 V would already lose more than the parts do. On the board a guard ring at the same voltage, driven by amplifier B, [surrounds it](/docs/project/tzdm-sh/#the-guard-ring-keeps-leakage-away-from-the-hold-node). The node behind SLEW needs no ring: it has at most 500 kΩ to its source, so 100 GΩ of leakage moves it by only 0.05 mV.
@@ -46,7 +46,7 @@ This part is its own sheet, `control`. Another module can take it with +5 V, VCC
 | --- | --- | --- |
 | `/signal/HOLD` | U3.2, C9.1, C10.1, U2.5 | The hold node, nothing else may connect to it |
 | `/signal/HELD` | U2.6, U2.7, R5.1 | Held voltage; drives the guard ring |
-| `/signal/SLEW` | RV1.2, RV1.3, C11.1 to C15.1, U2.10 | After the slew |
+| `/signal/SLEW` | RV1.2, RV1.3, C11.1 to C13.1, U2.10 | After the slew |
 | `/signal/OUT` | J3.T, R6.2, R7.1 | Regulated at the jack |
 | `/SAMPLE` | D5.3, R18.1, U3.1 | The pulse; high closes the switch |
 | `/control/TRIG_G` | U4.1, R10.1, R11.2, U5.2 | High while TRIG is high |

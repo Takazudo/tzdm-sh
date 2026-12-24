@@ -46,7 +46,7 @@ def report() -> str:
         spare = [card - w for w in list(need.values())[:2]]
         result = 'fail' if card < max(need.values()) else 'chosen' if hp == L.HP else 'fits, not needed'
         out.append(f'| {hp}HP | {face:.2f} | {card:.1f} | {spare[0]:+.2f} | {spare[1]:+.2f} | {result} |')
-    out += ['', 'At 3HP all 53 rear parts fit, and the board routes on two layers with 0 violations and 0 unconnected items. So neither 4HP nor '
+    out += ['', 'At 3HP all 51 rear parts fit, and the board routes on two layers with 0 violations and 0 unconnected items. So neither 4HP nor '
             'four layers are needed.', '',
             'The 14.90 panel is a project choice, because Doepfer\'s table has no 3HP row. 2HP (9.80) and 4HP (20.00) are Doepfer\'s values.', '']
     return '\n'.join(out)

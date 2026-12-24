@@ -9,7 +9,7 @@ from core import Instance, Part, Sheet, designator
 
 LIB = 'tzdm-sh'
 VARIANT = 'tzdm-sh'
-JACK_FP, POT_FP, BUTTON_FP = 'Jack_3.5mm_QingPu_WQP518MA', 'PTV09A-4020F', 'SW_CK_PTS645_SMTR92'
+JACK_FP, POT_FP, BUTTON_FP = 'Jack_3.5mm_QingPu_WQP518MA', 'Potentiometer_Alpha_RV09AF-40', 'SW_CK_PTS645_SMTR92'
 HEADER_FP = 'IDC-Header_2x05_XUNPU_Vertical'
 FRONT = (JACK_FP, POT_FP, BUTTON_FP)                   # on the front of the board; every other part is on the rear
 HAND_SOLDERED = (*FRONT, HEADER_FP)                    # not in the placement file
@@ -21,7 +21,7 @@ FRONT_NAMES = {**JACKS, 'SW1': 'SAMPLE', 'RV1': 'SLEW'}
 # kind: (symbol, prefix, value, footprint, MPN, manufacturer, LCSC code; empty = none)
 LINES = {
     'jack': ('WQP518MA', 'J', 'WQP518MA', JACK_FP, 'WQP518MA', 'Qingpu', ''),
-    'pot': ('PTV09A', 'RV', '500k audio', POT_FP, 'PTV09A-4020F-A504', 'Bourns', 'C5830003'),
+    'pot': ('RV09AF', 'RV', '1M audio', POT_FP, 'RV09AF-40-25K-A1M', 'Alpha', ''),
     'button': ('PTS645_SMT', 'SW', 'PTS645SM13SMTR92', BUTTON_FP, 'PTS645SM13SMTR92 LFS', 'C&K', 'C285488'),
     'opamp': ('OPA4197IPWR', 'U', 'OPA4197IPWR', 'TSSOP-14_4.4x5mm_P0.65mm', 'OPA4197IPWR', 'Texas Instruments', 'C2057327'),
     'switch': ('TMUX6112PWR', 'U', 'TMUX6112PWR', 'TSSOP-16_4.4x5mm_P0.65mm', 'TMUX6112PWR', 'Texas Instruments', 'C2673384'),
@@ -153,7 +153,7 @@ def _signal() -> Sheet:
         amp(2, 1.5, 1, 'HELD', 'HELD', 'HOLD'),
         _two('1k', 5, 2.4, 1, 'HELD', 'SLEW_A', 'slew minimum'),
         _part('pot', 1, 3.4, 1, {'1': 'SLEW_A', '2': 'SLEW', '3': 'SLEW', '4': GND, '5': GND}, 'SLEW'),
-        *(_two('100n-c0g', 11 + n, 4.2 + 0.5 * n, 1, 'SLEW', GND, 'slew') for n in range(5)),
+        *(_two('100n-c0g', 11 + n, 4.2 + 0.5 * n, 1, 'SLEW', GND, 'slew') for n in range(3)),
         amp(3, 0.3, 2, 'DRV', 'FB', 'SLEW'),
         _two('1n', 16, 1.3, 2, 'DRV', 'FB', 'OUT loop compensation'),
         _two('1k-1206', 6, 1.9, 2, 'DRV', 'OUT', 'OUT short protection'),

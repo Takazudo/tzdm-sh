@@ -19,7 +19,7 @@ SLEW needs time to arrive: after a step, OUT is within 1 % of the new value afte
 Put an oscillator into TRIG and another sound into IN. OUT becomes a staircase copy of the sound with new, often clashing overtones.
 
 - The module follows triggers up to about 3 kHz. Each sample takes up to 0.35 ms, and edges that arrive during a sample are ignored. A faster oscillator therefore gives every second or third edge.
-- SLEW fully left still smooths the steps: tones above roughly 300 Hz get quieter. A pot with a high remaining resistance lowers this limit.
+- SLEW fully left still smooths the steps: tones above roughly 500 Hz get quieter.
 - During each sample OUT follows IN, so a little of the original sound comes through.
 
 ## The first sample decides the output after power-on
@@ -56,6 +56,6 @@ Use a bench supply with a current limit. Stop at the first step that fails.
 | 8. Sample | Put −10, −5, +1, +5 and +10 V into IN, one after the other, and press SAMPLE each time | OUT within 1 mV of IN |
 | 9. Hold | Sample +5 V, change IN to −5 V, wait 60 seconds | OUT stays; write down the drift. 30 mV per minute is the typical data sheet value |
 | 10. Pulse feedthrough | Look at OUT at a high gain while it samples a constant voltage | Write down the step; about 0.05 mV is expected |
-| 11. Slew | Sample steps with SLEW fully left and fully right | About 1 ms and 0.55 s |
+| 11. Slew | Sample steps with SLEW fully left and fully right | About 0.7 ms, and 0.46 to 0.86 s |
 | 12. Button | Press SAMPLE 50 times with noise at IN | OUT changes once for each press |
 | 13. Short | Sample +10 V, connect OUT to ground for ten seconds, then remove the short | OUT returns to the same voltage without a new sample |

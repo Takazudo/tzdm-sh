@@ -45,7 +45,7 @@ COMPARATOR_VP, COMPARATOR_GND = '8', '4'
 ONESHOT = {1: dict(a='1', b='2', reset='3', q='13', nq='4', cx='14', rc='15'), 2: dict(a='9', b='10', reset='11', q='5', nq='12', cx='6', rc='7')}
 ONESHOT_VCC, ONESHOT_GND = '16', '8'
 BUTTON = {'one': ('1', '2'), 'other': ('3', '4')}   # C&K PTS645 page B-92: 1-2 joined, 3-4 joined
-POT = {'ccw': '1', 'wiper': '2', 'cw': '3', 'tabs': ('4', '5')}  # Bourns PTV09
+POT = {'ccw': '1', 'wiper': '2', 'cw': '3', 'tabs': ('4', '5')}  # Alpha RV09AF
 KINDS = {line[4]: kind for kind, line in spec.LINES.items()}
 FIELDS = ('MPN', 'Manufacturer', 'LCSC')
 
@@ -250,13 +250,13 @@ def check_nets(variant: str, nets: dict[str, set], kinds: dict[str, str] | None 
     t.need(held == sense, f'HOLD: the amplifier is not a follower: {held}, {sense}')
     t.members(hold, [(switch, d), *several(hold, '10n', 2, gnd, 'HOLD'), plus_pin], 'HOLD')
 
-    # SLEW: 1k, pot as a rheostat from pin 1, five capacitors
+    # SLEW: 1k, pot as a rheostat from pin 1, three capacitors
     r_slew, low = t.through(held, '1k', 'SLEW minimum')
     t.members(held, [*follower, *pins(held, r_slew)], 'HOLD follower output, which is the guard')
     t.members(low, [*pins(low, r_slew), (pot, POT['ccw'])], 'SLEW pot, full CCW end')
     slew = at(pot, POT['wiper'])
     drive, sense, _, plus_pin = amplifier('OUT', slew)
-    t.members(slew, [(pot, POT['wiper']), (pot, POT['cw']), *several(slew, '100n-c0g', 5, gnd, 'SLEW'), plus_pin], 'SLEW')
+    t.members(slew, [(pot, POT['wiper']), (pot, POT['cw']), *several(slew, '100n-c0g', 3, gnd, 'SLEW'), plus_pin], 'SLEW')
     t.need({at(pot, p) for p in POT['tabs']} == {gnd}, 'SLEW pot: a mounting tab is off ground')
 
     # OUT: 1k inside the loop, 10k from the jack, 1n compensation
@@ -378,7 +378,7 @@ MUTATIONS = {
     'the guard on the wrong amplifier': (r'which is the guard|HOLD|SLEW', move(('R5', '1'), ('U2', '1'))),
     'SLEW fastest at the wrong end': (r'SLEW pot, full CCW end', exchange(('RV1', '1'), ('RV1', '3'))),
     'an open pot end': (r'SLEW: .*holds', move(('RV1', '3'), ('U5', '4'))),
-    'four slew capacitors': (r'SLEW: .*needs 5', move(('C15', '1'), 'GND')),
+    'two slew capacitors': (r'SLEW: .*needs 3', move(('C13', '1'), 'GND')),
     'OUT feedback before the 1k': (r'OUT feedback from the jack', move(('R7', '1'), ('U2', '8'))),
     'a spare amplifier input off ground': (r'spare amplifier D', move(('U2', '12'), ('U2', '14'))),
     '+5 V from VCC': (r'\+5 V', join(('U1', '1'), ('U2', '4'))),

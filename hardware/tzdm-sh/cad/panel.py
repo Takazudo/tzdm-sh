@@ -8,5 +8,5 @@ JOIN = (L.CX, 60.6)
 PANEL = A.Panel(
     'sh', L.PANEL_W, L.PANEL_H,
     [A.Part(r, 'out' if r == 'J3' else 'in', x, y, {'J1': 'TRIG', 'J2': 'IN', 'J3': 'OUT'}[r], L.JACK_BORE_D) for r, (x, y, _) in L.JACKS.items()]
-    + [A.Part('SW1', 'button', *L.BUTTON['SW1'][:2], 'SAMPLE', L.BUTTON_BORE_D, dy=4.2), A.Part('RV1', 'knob', *L.POT['RV1'][:2], 'SLEW', L.POT_BORE_D)],
+    + [A.Part('SW1', 'button', *L.BUTTON['SW1'][:2], 'SAMPLE', L.BUTTON_BORE_D, dy=4.2), A.Part('RV1', 'trimmer', *L.POT['RV1'][:2], 'SLEW', L.POT_BORE_D)],
     [['J2', JOIN, 'RV1'], ['RV1', 'J3']])

@@ -16,10 +16,10 @@ All results are calculations, simulations and checks on committed files. There a
 | Switch current, 20 V step | 25 mA or less | 24.2 mA |
 | Pulse width over part tolerances and a +5 V of 4.75 to 5.25 V (calculated) | 200 to 350 µs | 203 to 347 µs |
 | Level at the switch input during the pulse (calculated) | 2 V or more | 3.55 V |
-| DC error from IN to OUT, 25 °C (calculated) | 0.5 mV or less | 0.37 mV |
+| DC error from IN to OUT, 25 °C (calculated) | 0.5 mV or less | 0.38 mV |
 | Droop, typical, 25 °C (calculated) | 1 mV/s or less | 0.5 mV/s |
-| Feedthrough of 10 V, 1 kHz at IN while holding | 1 mV or less | 0.05 mV |
-| SLEW, 10 to 90 % | 1.5 ms or less at minimum; 0.45 to 0.65 s at maximum | 1.10 ms and 0.55 s |
+| Feedthrough of 10 V, 1 kHz at IN while holding | 1 mV or less | 0.08 mV |
+| SLEW, 10 to 90 % | 1.5 ms or less at minimum; 0.5 to 0.8 s at maximum | 0.66 ms and 0.66 s |
 | Loop phase margin of each amplifier, 0 to 10 nF at OUT | 45 degrees or more | 63.9 degrees |
 | OUT shorted to ground | held value moves by 0.1 mV or less; resistor below 0.25 W | 0.009 mV; 0.138 W |
 | ±10 V with rails of 11.4 V | within 1 mV | 0.01 mV |
@@ -34,7 +34,7 @@ Four results are close to their limits because the inputs are worst cases at the
 | Value | Result |
 | --- | --- |
 | Step at OUT when the switch opens (charge injection) | 0.05 mV typical from −5 to +8 V; 0.22 mV with the capacitor on the other side of the switch |
-| SLEW at minimum if the pot keeps 5 kΩ, which its data sheet allows | 6.6 ms |
+| SLEW at maximum with the pot 30 % high, which its data sheet allows | 0.86 s |
 | Droop with the 25 °C limits of switch and amplifier | 2 mV/s |
 | Droop with the 85 °C limit of the switch | 7 mV/s, and the amplifier comes on top |
 | Droop if the amplifier has its limit for the full range to 125 °C | 750 mV/s |

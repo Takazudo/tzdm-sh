@@ -2,16 +2,16 @@
   "schema_version": 1,
   "pin_maps": [
     {
-      "pin_map_id": "pinmap-ptv09a-4020f-a504",
-      "record_id": "rec-ptv09a-4020f-a504",
-      "symbol": "PTV09A",
-      "footprint": "PTV09A-4020F",
+      "pin_map_id": "pinmap-rv09af-40-25k-a1m",
+      "record_id": "rec-rv09af-40-25k-a1m",
+      "symbol": "RV09AF",
+      "footprint": "Potentiometer_Alpha_RV09AF-40",
       "pins": [
         {
           "symbol_pin": "1",
           "name": "CCW",
           "footprint_pad": "1",
-          "function": "track end, full CCW",
+          "function": "track end, counter-clockwise",
           "net": "RV1: SLEW_A"
         },
         {
@@ -25,25 +25,25 @@
           "symbol_pin": "3",
           "name": "CW",
           "footprint_pad": "3",
-          "function": "track end, full CW",
+          "function": "track end, clockwise",
           "net": "RV1: SLEW"
         },
         {
           "symbol_pin": "4",
           "name": "MOUNT",
           "footprint_pad": "4",
-          "function": "mounting tab (mechanical)",
+          "function": "mounting tab, on GND",
           "net": "RV1: GND"
         },
         {
           "symbol_pin": "5",
           "name": "MOUNT",
           "footprint_pad": "5",
-          "function": "mounting tab (mechanical)",
+          "function": "mounting tab, on GND",
           "net": "RV1: GND"
         }
       ],
-      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with a kicad-cli netlist export"
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
     }
   ]
 }

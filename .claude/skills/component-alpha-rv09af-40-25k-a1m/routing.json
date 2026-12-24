@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-rv09af-40-25k-a1m",
+      "record_id": "rec-rv09af-40-25k-a1m",
+      "aliases": {
+        "mpn": [
+          "RV09AF-40-25K-A1M"
+        ],
+        "lcsc": [],
+        "manufacturer": [
+          "Alpha"
+        ],
+        "function": [
+          "small 1 M audio panel potentiometer without a knob"
+        ]
+      },
+      "positive": [
+        "check RV09AF-40-25K-A1M pinout",
+        "review the small 1 M audio panel potentiometer without a knob RV09AF-40-25K-A1M"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

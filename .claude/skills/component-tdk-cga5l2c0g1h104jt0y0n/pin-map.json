@@ -12,14 +12,14 @@
           "name": "1",
           "footprint_pad": "1",
           "function": "terminal, no polarity",
-          "net": "C11/C12/C13/C14/C15: SLEW"
+          "net": "C11/C12/C13: SLEW"
         },
         {
           "symbol_pin": "2",
           "name": "2",
           "footprint_pad": "2",
           "function": "terminal, no polarity",
-          "net": "C11/C12/C13/C14/C15: GND"
+          "net": "C11/C12/C13: GND"
         }
       ],
       "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with a kicad-cli netlist export"
