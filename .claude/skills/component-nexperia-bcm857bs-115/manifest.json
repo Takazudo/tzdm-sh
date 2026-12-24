@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "skill": "component-nexperia-bcm857bs-115",
+  "records": [
+    {
+      "record_id": "rec-bcm857bs-115",
+      "line_id": "line-bcm857bs-115",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "BCM857BS,115",
+      "manufacturer": "Nexperia",
+      "lcsc": "C105887",
+      "package": "SOT-363 (SC-88)",
+      "source_ids": [
+        "src-bcm857bs-115-ds",
+        "src-bcm857bs-115-primary-unavailable",
+        "src-bcm857bs-115-jlcpcb",
+        "src-bcm857bs-115-project"
+      ],
+      "fact_ids": [
+        "fact-bcm857bs-115-manufacturer",
+        "fact-bcm857bs-115-exact-identity",
+        "fact-bcm857bs-115-pinout",
+        "fact-bcm857bs-115-limits",
+        "fact-bcm857bs-115-matching",
+        "fact-bcm857bs-115-gain",
+        "fact-bcm857bs-115-leakage",
+        "fact-bcm857bs-115-base-emitter-curve",
+        "fact-bcm857bs-115-lcsc-identity",
+        "fact-bcm857bs-115-application",
+        "fact-bcm857bs-115-procurement",
+        "fact-bcm857bs-115-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-bcm857bs-115-matching"
+      ],
+      "open_domains": [
+        "exact orderable identity",
+        "pinout",
+        "electrical limits",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

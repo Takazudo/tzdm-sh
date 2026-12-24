@@ -3,7 +3,7 @@
 
     /usr/bin/python3 hardware/shared/test/test_tools.py [--keep DIR]
 
-Builds a widely spaced trial board and panel in a temporary copy of the hardware folder: jacks, pot and button on the
+Builds a widely spaced trial board and panel in a temporary copy of the hardware folder: jacks, slider and button on the
 front, the other parts on the rear, ground poured and one net routed. It then requires that only the unrouted nets
 are reported, that the board nets match the specification, that a second build has identical bytes, that the
 assembly model, parts list and placement file hold every part, and that a missing track, a short between two jacks and
@@ -28,7 +28,7 @@ def build(T, cad: Path, variant: str, fault: str = ''):
     placed, nets = T.spec.placed(variant), T.spec.nets(variant)
     front = [r for r, p in placed.items() if p['footprint'] in T.spec.FRONT]
     rear = [r for r in placed if r not in front]
-    positions = {r: (8.0, 10.0 + 18.0 * i, 0.0) for i, r in enumerate(front)}
+    positions = {r: (8.0, 26.0 + 30.0 * i, 0.0) for i, r in enumerate(front)}
     # Rear parts in columns beside the front parts, turned through all four directions.
     positions |= {r: (28.0 + 24.0 * (i % 5), 24.0 + 24.0 * (i // 5), 90.0 * (i % 4)) for i, r in enumerate(rear)}
     height = max(y for _, y, _ in positions.values()) + 22.0

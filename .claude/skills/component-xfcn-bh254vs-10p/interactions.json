@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-bh254vs-10p-polarity",
+      "record_ids": [
+        "rec-bh254vs-10p"
+      ],
+      "fact_ids": [
+        "fact-bh254vs-10p-pinout"
+      ],
+      "conditions": "The shroud admits a keyed socket one way. The Schottky diodes block a reversed cable. Which side the key faces must be checked with a real cable.",
+      "verdict": "NEEDS BENCH"
+    },
+    {
+      "interaction_id": "int-bh254vs-10p-pull",
+      "record_ids": [
+        "rec-bh254vs-10p"
+      ],
+      "fact_ids": [
+        "fact-bh254vs-10p-land"
+      ],
+      "conditions": "Ten surface joints and no pegs take the force of plugging and unplugging the power cable. The data sheet gives no strength for them.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

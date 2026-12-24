@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-lm13700mx-nopb",
+      "record_id": "rec-lm13700mx-nopb",
+      "aliases": {
+        "mpn": [
+          "LM13700MX/NOPB"
+        ],
+        "lcsc": [
+          "C174050"
+        ],
+        "manufacturer": [
+          "Texas Instruments"
+        ],
+        "function": [
+          "dual transconductance amplifier"
+        ]
+      },
+      "positive": [
+        "check LM13700MX/NOPB pinout",
+        "dual transconductance amplifier LM13700MX/NOPB",
+        "audit C174050"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

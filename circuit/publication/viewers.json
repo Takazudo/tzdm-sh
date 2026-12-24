@@ -5,12 +5,12 @@
   "variants": [
     {
       "id": "tzdm-sh",
-      "sha256": "1474a68acf103f03b4fdf0a616d1d4f831c4f05dc232ba5f4f0b06df79e8a364",
-      "bytes": 2790440,
+      "sha256": "3b9d1427a153fa0153e4ef991cda16c26e055e9b84c80b8da2aa97899af27ccc",
+      "bytes": 3071236,
       "sources": {
-        "hardware/tzdm-sh/cad/tzdm-sh.kicad_pcb": "574d47deac2b609315264caff544c068c5b71d57b0da5c52a5009ca9e1ad2abd",
-        "hardware/tzdm-sh/cad/tzdm-sh-panel.kicad_pcb": "936b5f9edf4421fe7605c03ed7c0c17b3ed60f32ffd0d5278823eacfc6fbf949",
-        "hardware/shared/gen/model_geometry.py": "24ecf1896ddd297e93d5691619bab70cdd226b8bc47353e0a067bcf9fb1ddd56"
+        "hardware/tzdm-sh/cad/tzdm-sh.kicad_pcb": "39849b36ffcc02360a6da4d618e996f841354e3837ac7a224c102be057e26a17",
+        "hardware/tzdm-sh/cad/tzdm-sh-panel.kicad_pcb": "ee68018fb0cebe41356987643163b29e01b0fc9b186d602a0396eb1466846349",
+        "hardware/shared/gen/model_geometry.py": "4464cc3f5e5275fa7b357a9232e3463a6360ad7ee0119c9d9269cd93ae72140a"
       }
     }
   ]

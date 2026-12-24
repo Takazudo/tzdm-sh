@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-bcm857bs-115-manufacturer",
+      "record_id": "rec-bcm857bs-115",
+      "source_id": "src-bcm857bs-115-ds",
+      "class": "PROJECT_STATE",
+      "value": "Nexperia",
+      "unit": "NONE",
+      "conditions": "The sheet still names NXP; its cover page names Nexperia as the successor. LCSC copy of the Nexperia data sheet; not read on a Nexperia host.",
+      "locator": "Cover page and title block, PDF index 0 and 1",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bcm857bs-115-exact-identity",
+      "record_id": "rec-bcm857bs-115",
+      "source_id": "src-bcm857bs-115-ds",
+      "class": "PROJECT_STATE",
+      "value": "BCM857BS in SOT363. The packing suffix \",115\" is named by the listing, not by this data sheet.",
+      "unit": "NONE",
+      "conditions": "Ordering table. LCSC copy of the Nexperia data sheet; not read on a Nexperia host.",
+      "locator": "Table 4 ordering information, PDF index 2",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bcm857bs-115-pinout",
+      "record_id": "rec-bcm857bs-115",
+      "source_id": "src-bcm857bs-115-ds",
+      "class": "PROJECT_STATE",
+      "value": "1 emitter TR1; 2 base TR1; 3 collector TR2; 4 emitter TR2; 5 base TR2; 6 collector TR1",
+      "unit": "NONE",
+      "conditions": "SOT363. Each collector is on the opposite side of its own emitter and base. LCSC copy of the Nexperia data sheet; not read on a Nexperia host.",
+      "locator": "Table 3 Pinning, PDF index 2, printed 2",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bcm857bs-115-limits",
+      "record_id": "rec-bcm857bs-115",
+      "source_id": "src-bcm857bs-115-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": {
+        "VCEO_V": -45,
+        "VEBO_V": -5,
+        "IC_mA": -100,
+        "Ptot_per_device_mW": 300,
+        "Tj_C": 150
+      },
+      "unit": "V / mA / mW / C",
+      "conditions": "Tamb 25 C. LCSC copy of the Nexperia data sheet; not read on a Nexperia host.",
+      "locator": "Table 6 Limiting values, PDF index 3, printed 3",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bcm857bs-115-matching",
+      "record_id": "rec-bcm857bs-115",
+      "source_id": "src-bcm857bs-115-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "VBE_difference_max_mV": 2,
+        "hFE_ratio_min": 0.9
+      },
+      "unit": "mV / 1",
+      "conditions": "VCE -5 V, IC -2 mA, 25 C. 2 mV changes the current ratio of the pair by 8 %. The sheet guarantees the matching at 2 mA only, not at smaller currents. LCSC copy of the Nexperia data sheet; not read on a Nexperia host.",
+      "locator": "Table 2 Quick reference data, hFE1/hFE2 and VBE1-VBE2 rows, PDF index 2, printed 2",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bcm857bs-115-gain",
+      "record_id": "rec-bcm857bs-115",
+      "source_id": "src-bcm857bs-115-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "hFE_typ_10uA": 250,
+        "hFE_min_2mA": 200,
+        "hFE_typ_2mA": 290,
+        "hFE_max_2mA": 450
+      },
+      "unit": "1",
+      "conditions": "VCE -5 V, 25 C. LCSC copy of the Nexperia data sheet; not read on a Nexperia host.",
+      "locator": "Table 8 Characteristics, hFE rows, PDF index 4, printed 4",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bcm857bs-115-leakage",
+      "record_id": "rec-bcm857bs-115",
+      "source_id": "src-bcm857bs-115-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "ICBO_max_nA": -15
+      },
+      "unit": "nA",
+      "conditions": "VCB -30 V, 25 C. At a lower collector-base voltage the leakage is smaller. LCSC copy of the Nexperia data sheet; not read on a Nexperia host.",
+      "locator": "Table 8 Characteristics, ICBO row, PDF index 4, printed 4",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bcm857bs-115-base-emitter-curve",
+      "record_id": "rec-bcm857bs-115",
+      "source_id": "src-bcm857bs-115-ds",
+      "class": "TYPICAL_CURVE",
+      "value": {
+        "VBE_V_at_0.1mA": 0.577,
+        "VBE_V_at_1mA": 0.637
+      },
+      "unit": "V",
+      "conditions": "Read visually at 25 C: 60 mV for ten times the current. The simulation models in the modules are fitted to these points. LCSC copy of the Nexperia data sheet; not read on a Nexperia host.",
+      "locator": "Figure 5 Base-emitter voltage as a function of collector current",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bcm857bs-115-lcsc-identity",
+      "record_id": "rec-bcm857bs-115",
+      "source_id": "src-bcm857bs-115-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C105887",
+        "manufacturer": "Nexperia",
+        "mpn": "BCM857BS,115",
+        "variant": "listed model BCM857BS,115, brand Nexperia, package TSSOP-6; JLCPCB library Extended; stock 662 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C105887",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bcm857bs-115-application",
+      "record_id": "rec-bcm857bs-115",
+      "source_id": "src-bcm857bs-115-project",
+      "class": "PROJECT_STATE",
+      "value": "Q1. The first transistor carries the reference current of 0.7 mA. The second gives half 1 of U6 its bias current, which falls by the same factor for every step of the slider. Placed as tzdm-sh: Q1.",
+      "unit": "NONE",
+      "conditions": "Design choice. The calculated and simulated results are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section SHEETS: every part of this line",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bcm857bs-115-procurement",
+      "record_id": "rec-bcm857bs-115",
+      "source_id": "src-bcm857bs-115-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C105887: 1 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bcm857bs-115-mechanical-fit",
+      "record_id": "rec-bcm857bs-115",
+      "source_id": "src-bcm857bs-115-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

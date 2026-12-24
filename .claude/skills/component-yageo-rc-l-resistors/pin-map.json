@@ -35,14 +35,14 @@
           "name": "1",
           "footprint_pad": "1",
           "function": "terminal, no polarity",
-          "net": "R4: IN_BUF"
+          "net": "R4: IN_BUF, R19: MOVE_R"
         },
         {
           "symbol_pin": "2",
           "name": "2",
           "footprint_pad": "2",
           "function": "terminal, no polarity",
-          "net": "R4: SW_IN"
+          "net": "R4: SW_IN, R19: SLEW"
         }
       ],
       "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with a kicad-cli netlist export"
@@ -58,14 +58,14 @@
           "name": "1",
           "footprint_pad": "1",
           "function": "terminal, no polarity",
-          "net": "R5: HELD, R14: BTN_C"
+          "net": "R5: MOVE, R14: BTN_C, R27: LAMP_P"
         },
         {
           "symbol_pin": "2",
           "name": "2",
           "footprint_pad": "2",
           "function": "terminal, no polarity",
-          "net": "R5: SLEW_A, R14: BTN"
+          "net": "R5: MOVE_R, R14: BTN, R27: GND"
         }
       ],
       "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with a kicad-cli netlist export"
@@ -104,14 +104,14 @@
           "name": "1",
           "footprint_pad": "1",
           "function": "terminal, no polarity",
-          "net": "R7: OUT, R13: CREF, R18: SAMPLE"
+          "net": "R7: OUT, R13: CREF, R18: SAMPLE, R24: SLOW"
         },
         {
           "symbol_pin": "2",
           "name": "2",
           "footprint_pad": "2",
           "function": "terminal, no polarity",
-          "net": "R7: FB, R13/R18: GND"
+          "net": "R7: FB, R13: GND, R18: GND, R24: FAST"
         }
       ],
       "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with a kicad-cli netlist export"
@@ -127,14 +127,14 @@
           "name": "1",
           "footprint_pad": "1",
           "function": "terminal, no polarity",
-          "net": "R12: +5V"
+          "net": "R12: +5V, R28: VCC"
         },
         {
           "symbol_pin": "2",
           "name": "2",
           "footprint_pad": "2",
           "function": "terminal, no polarity",
-          "net": "R12: CREF"
+          "net": "R12: CREF, R28: LAMP_I"
         }
       ],
       "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with a kicad-cli netlist export"
@@ -150,7 +150,7 @@
           "name": "1",
           "footprint_pad": "1",
           "function": "terminal, no polarity",
-          "net": "R16/R17: +5V"
+          "net": "R16: +5V, R17: +5V"
         },
         {
           "symbol_pin": "2",
@@ -173,14 +173,14 @@
           "name": "1",
           "footprint_pad": "1",
           "function": "terminal, no polarity",
-          "net": "R8/R9: TRIG_TIP, R15: BTN"
+          "net": "R8: TRIG_TIP, R9: TRIG_TIP, R15: BTN, R26: OUT"
         },
         {
           "symbol_pin": "2",
           "name": "2",
           "footprint_pad": "2",
           "function": "terminal, no polarity",
-          "net": "R8/R15: GND, R9: TRIG_P"
+          "net": "R8: GND, R9: TRIG_P, R15: GND, R26: LAMP_P"
         }
       ],
       "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with a kicad-cli netlist export"
@@ -227,6 +227,98 @@
           "footprint_pad": "2",
           "function": "terminal, no polarity",
           "net": "R6: OUT"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with a kicad-cli netlist export"
+    },
+    {
+      "pin_map_id": "pinmap-rc0603fr-07470rl",
+      "record_id": "rec-rc0603fr-07470rl",
+      "symbol": "R",
+      "footprint": "R_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "terminal, no polarity",
+          "net": "R21: STEER_P, R22: STEER_N"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "terminal, no polarity",
+          "net": "R21: GND, R22: GND"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with a kicad-cli netlist export"
+    },
+    {
+      "pin_map_id": "pinmap-rc0603fr-075k6l",
+      "record_id": "rec-rc0603fr-075k6l",
+      "symbol": "R",
+      "footprint": "R_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "terminal, no polarity",
+          "net": "R23: FAST"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "terminal, no polarity",
+          "net": "R23: GND"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with a kicad-cli netlist export"
+    },
+    {
+      "pin_map_id": "pinmap-rc0603fr-0712k1l",
+      "record_id": "rec-rc0603fr-0712k1l",
+      "symbol": "R",
+      "footprint": "R_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "terminal, no polarity",
+          "net": "R25: +5V"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "terminal, no polarity",
+          "net": "R25: SLOW"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with a kicad-cli netlist export"
+    },
+    {
+      "pin_map_id": "pinmap-rc0603fr-07130kl",
+      "record_id": "rec-rc0603fr-07130kl",
+      "symbol": "R",
+      "footprint": "R_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "terminal, no polarity",
+          "net": "R20: STEER"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "terminal, no polarity",
+          "net": "R20: STEER_P"
         }
       ],
       "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with a kicad-cli netlist export"

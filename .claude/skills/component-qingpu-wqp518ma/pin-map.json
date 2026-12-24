@@ -19,14 +19,14 @@
           "name": "Sleeve",
           "footprint_pad": "S",
           "function": "sleeve/bushing terminal (drawing pin 1)",
-          "net": "J1/J2/J3: GND"
+          "net": "J1: GND, J2: GND, J3: GND"
         },
         {
           "symbol_pin": "TN",
           "name": "Tip-normal",
           "footprint_pad": "TN",
           "function": "tip normalling switch (drawing pin 2), to GND on the inputs",
-          "net": "J1/J2: GND, J3: no connection"
+          "net": "J1: GND, J2: GND, J3: unconnected"
         }
       ],
       "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with a kicad-cli netlist export"

@@ -15,8 +15,10 @@ The [holds of all modules](https://tzdm.zudolab.dev/docs/verification/holds/) ar
 | Hold | Settled by |
 | --- | --- |
 | Jack pad drills are held: the drawing callouts are not proven terminal sizes | Measure jacks from the fitted lot on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
-| The small pot is known from its drawing only: slots for its lugs, direction, white line | Buy one and try it in the holes |
-| No data sheet for the exact 1 MΩ audio version was found, only for the linear one | Measure one pot from end to end and in the middle |
+| **The data sheet of the slider does not say which lamp pin is the anode.** The board takes L. A wrong reading keeps the lamp dark | Measure the lamp of one slider |
+| The holes for the slider and its slot in the panel come from drawings | Try one slider in the board and the panel |
+| The power header is held by its ten surface joints only, and the data sheet gives no strength for them | Pull a power cable on a real board. Until then hold the header while you unplug it |
+| JLCPCB has not confirmed the slider, and small parts stand 0.5 mm from its pads. Its guide for wave soldering advises 2.5 mm | Solder the slider by hand, as planned here |
 | Jack nut, washer, plug and screw head sizes have no source; the checks use trial values | Measure the supplied hardware |
 | WQP518MA has no adopted order code | Choose a supplier and an exact orderable string |
 | The drawing of the shrouded header does not show on which side of pin 1 the key slot is | Check a real header before soldering it |
@@ -24,7 +26,7 @@ The [holds of all modules](https://tzdm.zudolab.dev/docs/verification/holds/) ar
 | Real leakage of the board sets the droop | Measure the drift of a cleaned board |
 | The BAV199 data sheets do not print pin numbers | Check one part with a meter |
 | The data sheet of the one-shot does not name the curves of its timing figure | Measure the pulse on a real chip |
-| The data sheets of the fuse, the BAV70 and the slew capacitor were read from distributor copies only | Read the originals |
+| The data sheets of the fuse, the BAV70, the BAV99, the BCM857BS, the header and the slew capacitor were read from distributor copies only | Read the originals |
 
 The [first power-up](/docs/project/how-to-use/#test-a-new-board-outside-the-case-first) lists the bench tests.
 

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "skill": "component-xfcn-bh254vs-10p",
+  "records": [
+    {
+      "record_id": "rec-bh254vs-10p",
+      "line_id": "line-bh254vs-10p",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "BH254VS-10P",
+      "manufacturer": "XFCN",
+      "lcsc": "C492446",
+      "package": "2x5 2.54 mm shrouded box header, surface mount, vertical",
+      "source_ids": [
+        "src-bh254vs-10p-drawing",
+        "src-bh254vs-10p-primary-unavailable",
+        "src-bh254vs-10p-lcsc",
+        "src-bh254vs-10p-doepfer-bus",
+        "src-bh254vs-10p-project"
+      ],
+      "fact_ids": [
+        "fact-bh254vs-10p-manufacturer",
+        "fact-bh254vs-10p-exact-identity",
+        "fact-bh254vs-10p-lcsc-identity",
+        "fact-bh254vs-10p-ratings",
+        "fact-bh254vs-10p-body",
+        "fact-bh254vs-10p-land",
+        "fact-bh254vs-10p-pinout",
+        "fact-bh254vs-10p-cable",
+        "fact-bh254vs-10p-application",
+        "fact-bh254vs-10p-procurement",
+        "fact-bh254vs-10p-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-bh254vs-10p-polarity",
+        "int-bh254vs-10p-pull"
+      ],
+      "open_domains": [
+        "exact orderable identity",
+        "electrical limits",
+        "package and land",
+        "harness",
+        "pinout",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

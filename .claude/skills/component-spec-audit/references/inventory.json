@@ -2,10 +2,10 @@
   "schema_version": 1,
   "generator_specs": [],
   "assertions": {
-    "orderable_lines": 30,
-    "fitted_lines": 30,
+    "orderable_lines": 37,
+    "fitted_lines": 37,
     "dnp_or_hand_fit_lines": 0,
-    "fitted_placements": 56,
+    "fitted_placements": 69,
     "dnp_placements": 0
   },
   "exclusions": [],
@@ -40,16 +40,16 @@
       ]
     },
     {
-      "line_id": "line-rv09af-40-25k-a1m",
-      "mpn": "RV09AF-40-25K-A1M",
-      "manufacturer": "Alpha",
-      "lcsc": "",
-      "package": "9 mm potentiometer, rear mount, 25 mm knurled shaft with a white line (THT)",
+      "line_id": "line-ptl30-10r0-103b2",
+      "mpn": "PTL30-10R0-103B2",
+      "manufacturer": "Bourns",
+      "lcsc": "C17590043",
+      "package": "30 mm slide potentiometer, 45 x 9 mm body, 10 mm lever (THT)",
       "dnp": false,
-      "owner_skill": "component-alpha-rv09af-40-25k-a1m",
-      "identity_state": "UNRESOLVED",
+      "owner_skill": "component-bourns-ptl30-10r0-103b2",
+      "identity_state": "VERIFIED",
       "source_state": "AVAILABLE",
-      "function": "small 1 M audio panel potentiometer without a knob",
+      "function": "10 k linear 30 mm slide potentiometer with a red lamp in the lever",
       "placements": [
         {
           "board": "tzdm-sh",
@@ -111,6 +111,44 @@
         {
           "board": "tzdm-sh",
           "refdes": "U3",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-bcm857bs-115",
+      "mpn": "BCM857BS,115",
+      "manufacturer": "Nexperia",
+      "lcsc": "C105887",
+      "package": "SOT-363 (SC-88)",
+      "dnp": false,
+      "owner_skill": "component-nexperia-bcm857bs-115",
+      "identity_state": "UNRESOLVED",
+      "source_state": "SOURCE UNAVAILABLE",
+      "function": "matched PNP pair",
+      "placements": [
+        {
+          "board": "tzdm-sh",
+          "refdes": "Q1",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-lm13700mx-nopb",
+      "mpn": "LM13700MX/NOPB",
+      "manufacturer": "Texas Instruments",
+      "lcsc": "C174050",
+      "package": "SOIC-16 (D)",
+      "dnp": false,
+      "owner_skill": "component-ti-lm13700mx-nopb",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "dual transconductance amplifier",
+      "placements": [
+        {
+          "board": "tzdm-sh",
+          "refdes": "U6",
           "dnp": false
         }
       ]
@@ -230,6 +268,25 @@
       ]
     },
     {
+      "line_id": "line-bav99-215",
+      "mpn": "BAV99,215",
+      "manufacturer": "Nexperia",
+      "lcsc": "C2500",
+      "package": "SOT23",
+      "dnp": false,
+      "owner_skill": "component-nexperia-bav99-215",
+      "identity_state": "UNRESOLVED",
+      "source_state": "AVAILABLE",
+      "function": "series diode pair",
+      "placements": [
+        {
+          "board": "tzdm-sh",
+          "refdes": "D6",
+          "dnp": false
+        }
+      ]
+    },
+    {
       "line_id": "line-ss14-e3-61t",
       "mpn": "SS14-E3/61T",
       "manufacturer": "Vishay",
@@ -278,21 +335,31 @@
       ]
     },
     {
-      "line_id": "line-idc2-54-01-05pzs",
-      "mpn": "IDC2.54-01-05PZS",
-      "manufacturer": "XUNPU",
-      "lcsc": "C7501626",
-      "package": "2x5 shrouded header, 2.54 mm (THT)",
+      "line_id": "line-bh254vs-10p",
+      "mpn": "BH254VS-10P",
+      "manufacturer": "XFCN",
+      "lcsc": "C492446",
+      "package": "2x5 2.54 mm shrouded box header, surface mount, vertical",
       "dnp": false,
-      "owner_skill": "component-xunpu-idc2-54-01-05pzs",
+      "owner_skill": "component-xfcn-bh254vs-10p",
       "identity_state": "UNRESOLVED",
       "source_state": "SOURCE UNAVAILABLE",
-      "function": "shrouded Eurorack 10-pin power header",
+      "function": "Eurorack 10-pin power header, shrouded (keyed box header, SMD)",
       "placements": [
         {
           "board": "tzdm-sh",
           "refdes": "P1",
           "dnp": false
+        }
+      ],
+      "suppliers": [
+        {
+          "supplier": "LCSC",
+          "order_code": "C492446"
+        },
+        {
+          "supplier": "JLCPCB",
+          "order_code": "C492446"
         }
       ]
     },
@@ -331,6 +398,11 @@
           "board": "tzdm-sh",
           "refdes": "R4",
           "dnp": false
+        },
+        {
+          "board": "tzdm-sh",
+          "refdes": "R19",
+          "dnp": false
         }
       ]
     },
@@ -354,6 +426,11 @@
         {
           "board": "tzdm-sh",
           "refdes": "R14",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-sh",
+          "refdes": "R27",
           "dnp": false
         }
       ]
@@ -408,6 +485,92 @@
           "board": "tzdm-sh",
           "refdes": "R18",
           "dnp": false
+        },
+        {
+          "board": "tzdm-sh",
+          "refdes": "R24",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc0603fr-07130kl",
+      "mpn": "RC0603FR-07130KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C163432",
+      "package": "0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "130 k 1 % resistor",
+      "placements": [
+        {
+          "board": "tzdm-sh",
+          "refdes": "R20",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc0603fr-0712k1l",
+      "mpn": "RC0603FR-0712K1L",
+      "manufacturer": "YAGEO",
+      "lcsc": "C123417",
+      "package": "0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "12.1 k 1 % resistor",
+      "placements": [
+        {
+          "board": "tzdm-sh",
+          "refdes": "R25",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc0603fr-075k6l",
+      "mpn": "RC0603FR-075K6L",
+      "manufacturer": "YAGEO",
+      "lcsc": "C114627",
+      "package": "0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "5.6 k 1 % resistor",
+      "placements": [
+        {
+          "board": "tzdm-sh",
+          "refdes": "R23",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc0603fr-07470rl",
+      "mpn": "RC0603FR-07470RL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C114669",
+      "package": "0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "470 ohm 1 % resistor",
+      "placements": [
+        {
+          "board": "tzdm-sh",
+          "refdes": "R21",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-sh",
+          "refdes": "R22",
+          "dnp": false
         }
       ]
     },
@@ -426,6 +589,11 @@
         {
           "board": "tzdm-sh",
           "refdes": "R12",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-sh",
+          "refdes": "R28",
           "dnp": false
         }
       ]
@@ -479,6 +647,11 @@
         {
           "board": "tzdm-sh",
           "refdes": "R15",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-sh",
+          "refdes": "R26",
           "dnp": false
         }
       ]
@@ -556,6 +729,16 @@
         {
           "board": "tzdm-sh",
           "refdes": "C8",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-sh",
+          "refdes": "C12",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-sh",
+          "refdes": "C13",
           "dnp": false
         },
         {
@@ -696,16 +879,6 @@
         {
           "board": "tzdm-sh",
           "refdes": "C11",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-sh",
-          "refdes": "C12",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-sh",
-          "refdes": "C13",
           "dnp": false
         }
       ]

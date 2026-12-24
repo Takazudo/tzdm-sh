@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "skill": "component-bourns-ptl30-10r0-103b2",
+  "records": [
+    {
+      "record_id": "rec-ptl30-10r0-103b2",
+      "line_id": "line-ptl30-10r0-103b2",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "PTL30-10R0-103B2",
+      "manufacturer": "Bourns",
+      "lcsc": "C17590043",
+      "package": "30 mm slide potentiometer, 45 x 9 mm body, 10 mm lever (THT)",
+      "source_ids": [
+        "src-ptl30-10r0-103b2-ds",
+        "src-ptl30-10r0-103b2-jlcpcb",
+        "src-ptl30-10r0-103b2-project"
+      ],
+      "fact_ids": [
+        "fact-ptl30-10r0-103b2-manufacturer",
+        "fact-ptl30-10r0-103b2-orderable-identity",
+        "fact-ptl30-10r0-103b2-ratings",
+        "fact-ptl30-10r0-103b2-end-resistance",
+        "fact-ptl30-10r0-103b2-pinout",
+        "fact-ptl30-10r0-103b2-lamp-pins",
+        "fact-ptl30-10r0-103b2-lamp",
+        "fact-ptl30-10r0-103b2-body",
+        "fact-ptl30-10r0-103b2-pcb-layout",
+        "fact-ptl30-10r0-103b2-washing",
+        "fact-ptl30-10r0-103b2-assembly",
+        "fact-ptl30-10r0-103b2-lcsc-identity",
+        "fact-ptl30-10r0-103b2-application",
+        "fact-ptl30-10r0-103b2-procurement",
+        "fact-ptl30-10r0-103b2-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-ptl30-10r0-103b2-lamp",
+        "int-ptl30-10r0-103b2-panel"
+      ],
+      "open_domains": [
+        "pinout",
+        "package and land",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

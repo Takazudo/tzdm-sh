@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-bcm857bs-115-matching",
+      "record_ids": [
+        "rec-bcm857bs-115"
+      ],
+      "fact_ids": [
+        "fact-bcm857bs-115-matching"
+      ],
+      "conditions": "2 mV of mismatch changes the slew times by 8 %. There is no trimmer, because SLEW has no calibrated scale.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

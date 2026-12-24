@@ -89,7 +89,7 @@
           "name": "NC",
           "footprint_pad": "12",
           "function": "no internal connection",
-          "net": "U3: no connection"
+          "net": "U3: unconnected"
         },
         {
           "symbol_pin": "13",

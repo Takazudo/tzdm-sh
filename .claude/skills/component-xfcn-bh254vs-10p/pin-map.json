@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-bh254vs-10p",
+      "record_id": "rec-bh254vs-10p",
+      "symbol": "Conn_02x05_Odd_Even",
+      "footprint": "IDC-Header_2x05_P2.54mm_Vertical_SMD_XFCN_BH254VS-10P",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "Pin_1",
+          "footprint_pad": "1",
+          "function": "-12V bus row",
+          "net": "P1: NEG_RAW"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "Pin_2",
+          "footprint_pad": "2",
+          "function": "-12V bus row",
+          "net": "P1: NEG_RAW"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "Pin_3",
+          "footprint_pad": "3",
+          "function": "GND bus row",
+          "net": "P1: GND"
+        },
+        {
+          "symbol_pin": "4",
+          "name": "Pin_4",
+          "footprint_pad": "4",
+          "function": "GND bus row",
+          "net": "P1: GND"
+        },
+        {
+          "symbol_pin": "5",
+          "name": "Pin_5",
+          "footprint_pad": "5",
+          "function": "GND bus row",
+          "net": "P1: GND"
+        },
+        {
+          "symbol_pin": "6",
+          "name": "Pin_6",
+          "footprint_pad": "6",
+          "function": "GND bus row",
+          "net": "P1: GND"
+        },
+        {
+          "symbol_pin": "7",
+          "name": "Pin_7",
+          "footprint_pad": "7",
+          "function": "GND bus row",
+          "net": "P1: GND"
+        },
+        {
+          "symbol_pin": "8",
+          "name": "Pin_8",
+          "footprint_pad": "8",
+          "function": "GND bus row",
+          "net": "P1: GND"
+        },
+        {
+          "symbol_pin": "9",
+          "name": "Pin_9",
+          "footprint_pad": "9",
+          "function": "+12V bus row",
+          "net": "P1: POS_RAW"
+        },
+        {
+          "symbol_pin": "10",
+          "name": "Pin_10",
+          "footprint_pad": "10",
+          "function": "+12V bus row",
+          "net": "P1: POS_RAW"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with a kicad-cli netlist export"
+    }
+  ]
+}

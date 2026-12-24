@@ -9,7 +9,6 @@ Sample and hold with slew for Eurorack 3U. J1 is TRIG, SW1 SAMPLE, J2 IN, RV1 SL
 | `cad/build.py` | Writes the board, the panel, `drawings/`, `fab/` and `assembly/` |
 | `cad/tzdm-sh.kicad_sch`, `.kicad_pro` | Come from `hardware/shared/gen/` |
 | `cad/width_study.py` | Why the module is 3HP wide |
-| `cad/route/` | The autorouter session that the routing started from |
 | `test/` | Copper, guard ring and fit checks |
 
 ```sh

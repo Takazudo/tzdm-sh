@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-lm13700mx-nopb-exact-orderable-identity",
+      "record_id": "rec-lm13700mx-nopb",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "The manufacturer document states these facts for the exact part.",
+      "fact_ids": [
+        "fact-lm13700mx-nopb-manufacturer",
+        "fact-lm13700mx-nopb-orderable-identity",
+        "fact-lm13700mx-nopb-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-lm13700mx-nopb-pinout",
+      "record_id": "rec-lm13700mx-nopb",
+      "domain": "pinout",
+      "status": "COVERED",
+      "reason": "The manufacturer document states these facts for the exact part.",
+      "fact_ids": [
+        "fact-lm13700mx-nopb-pinout"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-lm13700mx-nopb-electrical-limits",
+      "record_id": "rec-lm13700mx-nopb",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "The manufacturer document states these facts for the exact part.",
+      "fact_ids": [
+        "fact-lm13700mx-nopb-absolute-maximum",
+        "fact-lm13700mx-nopb-recommended-supply",
+        "fact-lm13700mx-nopb-thermal",
+        "fact-lm13700mx-nopb-transconductance",
+        "fact-lm13700mx-nopb-offset",
+        "fact-lm13700mx-nopb-input-currents",
+        "fact-lm13700mx-nopb-output",
+        "fact-lm13700mx-nopb-supply-current",
+        "fact-lm13700mx-nopb-bandwidth",
+        "fact-lm13700mx-nopb-noise"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-lm13700mx-nopb-project-operating-point",
+      "record_id": "rec-lm13700mx-nopb",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "The values are calculated or simulated. No board of this design has been built or measured.",
+      "fact_ids": [
+        "fact-lm13700mx-nopb-application"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-lm13700mx-nopb-procurement",
+      "record_id": "rec-lm13700mx-nopb",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Nothing is ordered or allocated. Stock is a dated observation.",
+      "fact_ids": [
+        "fact-lm13700mx-nopb-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-lm13700mx-nopb-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-lm13700mx-nopb-mechanical-fit",
+      "record_id": "rec-lm13700mx-nopb",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No assembled board exists.",
+      "fact_ids": [
+        "fact-lm13700mx-nopb-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-lm13700mx-nopb-mechanical-fit"
+      ]
+    }
+  ]
+}
