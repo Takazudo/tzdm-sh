@@ -10,7 +10,7 @@ T1C3.200
 ; #@! TA.AperFunction,NonPlated,NPTH,ComponentDrill
 T2C4.300
 ; #@! TA.AperFunction,NonPlated,NPTH,ComponentDrill
-T3C6.600
+T3C7.000
 %
 G90
 G05

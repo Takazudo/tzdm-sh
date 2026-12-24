@@ -29,7 +29,7 @@
   },
   "fidelity": {
     "class": "derived",
-    "reason": "Primitives from the dimensions under derivation.parameters. Features marked envelope are labelled bounding volumes. Trial parameters without a supplier source: washer_h, nut_h, nut_d.",
+    "reason": "Primitives from the dimensions under derivation.parameters. Features marked envelope are labelled bounding volumes. Trial parameters without a supplier source: nut_h, nut_d.",
     "evidence": [
       "Qingpu drawing WQP-WQP518MA VER 1 (LCSC mirror): PDF index 0, PAGE 1 OF 1: front view, side view, PCB LAYOUT (TOP VIEW); title block TOLERANCE +/-0.15"
     ]
@@ -66,12 +66,22 @@
       "collar_h": {
         "value": 1.0,
         "status": "dimensioned",
-        "locator": "side view, 1.00 collar"
+        "locator": "side view, 1.00 step in front of the body; the panel lies on it"
+      },
+      "step_w": {
+        "value": 8.0,
+        "status": "dimensioned",
+        "locator": "front view, step 8 wide"
+      },
+      "step_l": {
+        "value": 6.0,
+        "status": "dimensioned",
+        "locator": "front view, step 6 along the terminals"
       },
       "bushing_h": {
         "value": 5.5,
         "status": "dimensioned",
-        "locator": "side view, 5.5 bushing including the collar"
+        "locator": "side view, 5.5 from the body to the end of the thread"
       },
       "thread_d": {
         "value": 6.0,
@@ -98,10 +108,15 @@
         "status": "dimensioned",
         "locator": "title block TOLERANCE +/-0.15"
       },
+      "washer_d": {
+        "value": 9.0,
+        "status": "dimensioned",
+        "locator": "seller table: outer 8.91 to 8.96, inner 6.03 to 6.15; chosen by the owner, https://ja.aliexpress.com/item/32918722399.html, 6x9x0.5"
+      },
       "washer_h": {
-        "value": 0.3,
-        "status": "trial",
-        "locator": "UNSOURCED, project trial"
+        "value": 0.5,
+        "status": "dimensioned",
+        "locator": "seller table, 0.45 to 0.5"
       },
       "nut_h": {
         "value": 1.8,
@@ -115,8 +130,8 @@
       }
     },
     "output_sha256": {
-      "hardware/shared/lib/tzdm-sh.3dshapes/Jack_3.5mm_QingPu_WQP518MA.wrl": "3175bc64aadd7ba5edb0d4dccf5c01e939f84abcef75c90c3e545caf4c93cfde",
-      "features (canonical JSON)": "5fb71ba7f67c39ced2c2a282650c3825cca01ce62ba409e891e0e487139d393d"
+      "hardware/shared/lib/tzdm-sh.3dshapes/Jack_3.5mm_QingPu_WQP518MA.wrl": "efa0553ed190ae68a7569a9b7a22410fc3c1272a6b01404acc505b47a265ae58",
+      "features (canonical JSON)": "1ab2ab1be5d77be87af15d46b428fdec12f1c3265447f87021a0dce2e03643e1"
     }
   },
   "cad_use": {
@@ -140,7 +155,7 @@
         "1"
       ]
     },
-    "seating_plane": "h = 0 is the board front face; the body front at 9.0 seats on the panel rear"
+    "seating_plane": "h = 0 is the board front face; the panel lies on the step of the body at 10.0"
   },
   "checks": {
     "performed": [

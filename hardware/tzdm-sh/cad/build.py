@@ -134,7 +134,7 @@ def export() -> None:
     X.layer_svg(PCB, drawings / 'board-in2-copper.svg', 'In2.Cu,Edge.Cuts')
     X.layer_svg(PCB, drawings / 'board-rear-copper.svg', 'B.Cu,Edge.Cuts', mirror=True)
     (drawings / 'panel-front.svg').write_text(A.svg(FACE))
-    G.write_glb(PCB, A.meshes(FACE, L.BOARD_T + G.P['body_depth']), CAD / f'assembly/{L.VARIANT}-assembly.glb', X.parts(PCB), L.BOARD_T, L.PANEL_T,
+    G.write_glb(PCB, A.meshes(FACE, L.BOARD_T + G.FRONT_Z), CAD / f'assembly/{L.VARIANT}-assembly.glb', X.parts(PCB), L.BOARD_T, L.PANEL_T,
                 nuts=A.nut_colours(FACE))
 
 

@@ -10,12 +10,12 @@ One board behind a 3HP panel carries the whole module: a trigger input, a button
 
 | Item | Value |
 | --- | --- |
-| Panel | 14.90 × 128.50 mm (3HP), 2.0 mm black anodised aluminium, white print |
+| Panel | 14.90 × 128.50 mm (3HP), 1.5 mm black anodised aluminium, white print |
 | Board | 14.5 × 109.8 mm, 4 layers, 1.6 mm |
 | Parts | 69: 3 jacks, the button and the slider on the front, everything else on the rear |
-| Depth behind the panel | 29.9 mm to the top of the plugged cable socket, about 40 mm with a cable bend |
-| Button | 2.0 mm out of the panel |
-| Slider lever | 6.0 mm out of the panel, 30 mm of travel, with a red lamp in it |
+| Depth behind the panel | 30.9 mm to the top of the plugged cable socket, about 41 mm with a cable bend |
+| Button | 1.5 mm out of the panel |
+| Slider lever | 5.5 mm out of the panel, 30 mm of travel, with a red lamp in it |
 | Slot for the lever | 3.0 × 38.0 mm |
 | Fixing | Two slots for M3, 5.2 × 3.2 mm: top right and bottom left |
 
@@ -41,7 +41,7 @@ The hold node is `/signal/HOLD` on the rear. It has only four connections: the s
 
 - The ring closes up to the pads of U2 pin 4 and U3 pins 1 and 3. Those neighbours sit in the pin rows of the chips, where no track fits between the pads.
 - An inner copper plane at the same voltage lies behind the node.
-- The solder mask is open over the ring and the node, so this area must be clean. [Clean it before the button is fitted](#solder-the-button-after-cleaning).
+- The solder mask is open over the ring and the node, so this area must be clean. [Clean it before the button is fitted](#jlcpcb-assembles-the-board-the-panel-comes-last).
 
 ## The pulse stays away from the hold capacitors
 
@@ -94,20 +94,22 @@ All parts fit and route at 3HP, so 4HP is not needed. Two layers would connect e
 | 100 nF capacitors | Within 3 mm of the supply pins, pad to pad |
 | Pressed button | 1.7 mm above the panel, with a trial travel of 0.3 mm |
 | Lever to the side and the end of its slot | 0.475 mm and 0.70 mm; 0.175 and 0.15 mm left after tolerances |
-| Thread in front of the nut | 1.4 mm |
+| Thread in front of the nut | 0.7 mm |
 | Button to an Ø10 mm plug at TRIG or IN | 4.0 mm |
 | Lever to an Ø10 mm plug at IN or OUT | 6.3 mm |
 | Ø10 mm plugs of two modules side by side | 5.2 mm |
 
 The checks also reject 46 deliberate faults, such as a gap in the guard ring, a small button hole or a part under the jack terminals.
 
-## Solder the button after cleaning
+## JLCPCB assembles the board, the panel comes last
 
-1. Fit the surface-mount parts on the rear, the power header too. Look at its ten joints with a magnifier: they carry the force of the cable.
-2. Clean the board, above all the hold node and the guard ring, and dry it. The button and the slider must not be washed, so they are not on the board yet.
-3. Solder the button on the front with little flux.
-4. Put the jacks, the slider and the panel on together. The end of the slider with four pins points down. Tighten the jack nuts, move the lever through its slot, then solder the jacks and the slider from the rear, the slider for 3 seconds per pin at 300 °C. Use a fine tip: small parts stand 0.5 mm from these pads. Keep flux and fingers away from the ring.
-5. Clean any new flux near the ring with a swab only, then do the [first test](/docs/project/how-to-use/#test-a-new-board-outside-the-case-first).
+Goal: [JLCPCB assembles everything](https://tzdm.zudolab.dev/docs/architecture/rules/#jlcpcb-assembles-everything). Parts that it cannot get are on the [list in tzdm-central](https://tzdm.zudolab.dev/docs/project/hand-parts/#parts-that-do-not-fit-the-rule-yet).
+1. Look along the board: every front part must lie flat on it. Correct one that does not.
+2. Look at the ten joints of the power header with a magnifier: they carry the force of the cable.
+3. The hold node and the guard ring must be free of flux. **Do not wash the board** once the button and the slider are on it. JLCPCB must know this before an order. Clean near the ring with a swab only, and keep fingers away from it.
+4. For a slider that you solder yourself: its end with four pins points down, 3 seconds per pin at 300 °C. Small parts stand 0.5 mm from its pads.
+5. Put the panel over the threads. It lies on the steps of the jacks, 10.0 mm in front of the board. Centre the jacks in their holes, put the [washers](https://tzdm.zudolab.dev/docs/architecture/panels/#jack-holes-and-washers) on, and tighten the jack nuts.
+6. Check that the slider lever runs freely in its slot, then do the [first test](/docs/project/how-to-use/#test-a-new-board-outside-the-case-first).
 
 ## Holds
 
