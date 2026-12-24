@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-ptl30-10r0-103b2-lamp",
+      "record_ids": [
+        "rec-ptl30-10r0-103b2"
+      ],
+      "fact_ids": [
+        "fact-ptl30-10r0-103b2-lamp-pins",
+        "fact-ptl30-10r0-103b2-lamp"
+      ],
+      "conditions": "By simulation 0.21 mA at 1 V, 0.82 mA at 5 V and 1.06 mA at 10 V at OUT, dark at 0 V and below, if L is the anode. If E is the anode, the lamp stays dark. Measure one real part before the board is ordered, then judge the brightness.",
+      "verdict": "NEEDS BENCH"
+    },
+    {
+      "interaction_id": "int-ptl30-10r0-103b2-panel",
+      "record_ids": [
+        "rec-ptl30-10r0-103b2"
+      ],
+      "fact_ids": [
+        "fact-ptl30-10r0-103b2-body"
+      ],
+      "conditions": "The lever runs in a slot of the panel and stands 6 mm out. The slider has no nut: its six solder joints take the force of the hand, and the jacks hold the board.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

@@ -12,14 +12,14 @@
           "name": "1",
           "footprint_pad": "1",
           "function": "terminal, no polarity",
-          "net": "VCC: C5/C7/C17; GND: C6/C8; CREF: C18; BTN: C19; +5V: C20"
+          "net": "C5: VCC, C6: GND, C7: VCC, C8: GND, C12: VCC, C13: GND, C17: VCC, C18: CREF, C19: BTN, C20: +5V"
         },
         {
           "symbol_pin": "2",
           "name": "2",
           "footprint_pad": "2",
           "function": "terminal, no polarity",
-          "net": "C5/C7/C17/C18/C19/C20: GND, C6/C8: VEE"
+          "net": "C5: GND, C6: VEE, C7: GND, C8: VEE, C12: GND, C13: VEE, C17: GND, C18: GND, C19: GND, C20: GND"
         }
       ],
       "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with a kicad-cli netlist export"

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-bav99-215-exact-orderable-identity",
+      "record_id": "rec-bav99-215",
+      "domain": "exact orderable identity",
+      "status": "OPEN",
+      "reason": "Some of these facts rest on a copy that is not hosted by the manufacturer, on a typical curve, or on a missing document.",
+      "fact_ids": [
+        "fact-bav99-215-manufacturer",
+        "fact-bav99-215-type-identity",
+        "fact-bav99-215-lcsc-identity"
+      ],
+      "blocking_fact_ids": [
+        "fact-bav99-215-manufacturer",
+        "fact-bav99-215-type-identity"
+      ]
+    },
+    {
+      "coverage_id": "cov-bav99-215-pinout",
+      "record_id": "rec-bav99-215",
+      "domain": "pinout",
+      "status": "OPEN",
+      "reason": "Some of these facts rest on a copy that is not hosted by the manufacturer, on a typical curve, or on a missing document.",
+      "fact_ids": [
+        "fact-bav99-215-pinout"
+      ],
+      "blocking_fact_ids": [
+        "fact-bav99-215-pinout"
+      ]
+    },
+    {
+      "coverage_id": "cov-bav99-215-electrical-limits",
+      "record_id": "rec-bav99-215",
+      "domain": "electrical limits",
+      "status": "OPEN",
+      "reason": "Some of these facts rest on a copy that is not hosted by the manufacturer, on a typical curve, or on a missing document.",
+      "fact_ids": [
+        "fact-bav99-215-limits",
+        "fact-bav99-215-forward-voltage",
+        "fact-bav99-215-forward-curve",
+        "fact-bav99-215-reverse"
+      ],
+      "blocking_fact_ids": [
+        "fact-bav99-215-limits",
+        "fact-bav99-215-forward-voltage",
+        "fact-bav99-215-forward-curve",
+        "fact-bav99-215-reverse"
+      ]
+    },
+    {
+      "coverage_id": "cov-bav99-215-project-operating-point",
+      "record_id": "rec-bav99-215",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "The values are calculated or simulated. No board of this design has been built or measured.",
+      "fact_ids": [
+        "fact-bav99-215-application"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-bav99-215-procurement",
+      "record_id": "rec-bav99-215",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Nothing is ordered or allocated. Stock is a dated observation.",
+      "fact_ids": [
+        "fact-bav99-215-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-bav99-215-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-bav99-215-mechanical-fit",
+      "record_id": "rec-bav99-215",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No assembled board exists.",
+      "fact_ids": [
+        "fact-bav99-215-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-bav99-215-mechanical-fit"
+      ]
+    }
+  ]
+}

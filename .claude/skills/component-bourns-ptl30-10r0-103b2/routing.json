@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-ptl30-10r0-103b2",
+      "record_id": "rec-ptl30-10r0-103b2",
+      "aliases": {
+        "mpn": [
+          "PTL30-10R0-103B2"
+        ],
+        "lcsc": [
+          "C17590043"
+        ],
+        "manufacturer": [
+          "Bourns"
+        ],
+        "function": [
+          "10 k linear 30 mm slide potentiometer with a red lamp in the lever"
+        ]
+      },
+      "positive": [
+        "check PTL30-10R0-103B2 pinout",
+        "10 k linear 30 mm slide potentiometer with a red lamp in the lever PTL30-10R0-103B2",
+        "audit C17590043"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

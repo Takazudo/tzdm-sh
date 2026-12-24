@@ -2,7 +2,6 @@
   "schema_version": 1,
   "recordIds": [
     "rec-wqp518ma",
-    "rec-rv09af-40-25k-a1m",
     "rec-pts645sm13smtr92",
     "rec-opa4197ipwr",
     "rec-tmux6112pwr",
@@ -14,7 +13,7 @@
     "rec-bav70-215",
     "rec-ss14-e3-61t",
     "rec-littelfuse-1206l016wr",
-    "rec-idc2-54-01-05pzs",
+    "rec-bh254vs-10p",
     "rec-rc0603fr-07100rl",
     "rec-rc0603fr-07750rl",
     "rec-rc0603fr-071kl",
@@ -30,7 +29,15 @@
     "rec-cl10a105kb8nnnc",
     "rec-cl31a106kbhnnne",
     "rec-grm1885c1h103ja01d",
-    "rec-cga5l2c0g1h104jt0y0n"
+    "rec-cga5l2c0g1h104jt0y0n",
+    "rec-ptl30-10r0-103b2",
+    "rec-lm13700mx-nopb",
+    "rec-bcm857bs-115",
+    "rec-bav99-215",
+    "rec-rc0603fr-07470rl",
+    "rec-rc0603fr-075k6l",
+    "rec-rc0603fr-0712k1l",
+    "rec-rc0603fr-07130kl"
   ],
   "sourceIds": [
     "src-bat54s-215-ds",
@@ -66,11 +73,11 @@
     "src-grm1885c1h103ja01d-datasheet",
     "src-grm1885c1h103ja01d-jlcpcb",
     "src-grm1885c1h103ja01d-project",
-    "src-idc2-54-01-05pzs-doepfer-bus",
-    "src-idc2-54-01-05pzs-drawing",
-    "src-idc2-54-01-05pzs-jlcpcb",
-    "src-idc2-54-01-05pzs-primary-unavailable",
-    "src-idc2-54-01-05pzs-project",
+    "src-bh254vs-10p-drawing",
+    "src-bh254vs-10p-primary-unavailable",
+    "src-bh254vs-10p-lcsc",
+    "src-bh254vs-10p-doepfer-bus",
+    "src-bh254vs-10p-project",
     "src-littelfuse-1206l016wr-ds",
     "src-littelfuse-1206l016wr-jlcpcb",
     "src-littelfuse-1206l016wr-primary-unavailable",
@@ -85,8 +92,6 @@
     "src-pts645sm13smtr92-ds",
     "src-pts645sm13smtr92-jlcpcb",
     "src-pts645sm13smtr92-project",
-    "src-rv09af-40-25k-a1m-ds",
-    "src-rv09af-40-25k-a1m-project",
     "src-rc0603fr-07100kl-ds",
     "src-rc0603fr-07100kl-jlcpcb",
     "src-rc0603fr-07100kl-project",
@@ -128,7 +133,32 @@
     "src-ua78l05acdr-project",
     "src-wqp518ma-drawing",
     "src-wqp518ma-primary-unavailable",
-    "src-wqp518ma-project"
+    "src-wqp518ma-project",
+    "src-ptl30-10r0-103b2-ds",
+    "src-ptl30-10r0-103b2-jlcpcb",
+    "src-ptl30-10r0-103b2-project",
+    "src-lm13700mx-nopb-ds",
+    "src-lm13700mx-nopb-jlcpcb",
+    "src-lm13700mx-nopb-project",
+    "src-bcm857bs-115-ds",
+    "src-bcm857bs-115-primary-unavailable",
+    "src-bcm857bs-115-jlcpcb",
+    "src-bcm857bs-115-project",
+    "src-bav99-215-ds",
+    "src-bav99-215-jlcpcb",
+    "src-bav99-215-project",
+    "src-rc0603fr-07470rl-ds",
+    "src-rc0603fr-07470rl-jlcpcb",
+    "src-rc0603fr-07470rl-project",
+    "src-rc0603fr-075k6l-ds",
+    "src-rc0603fr-075k6l-jlcpcb",
+    "src-rc0603fr-075k6l-project",
+    "src-rc0603fr-0712k1l-ds",
+    "src-rc0603fr-0712k1l-jlcpcb",
+    "src-rc0603fr-0712k1l-project",
+    "src-rc0603fr-07130kl-ds",
+    "src-rc0603fr-07130kl-jlcpcb",
+    "src-rc0603fr-07130kl-project"
   ],
   "linkableSourceIds": [
     "src-bat54s-215-ds",
@@ -164,10 +194,10 @@
     "src-grm1885c1h103ja01d-datasheet",
     "src-grm1885c1h103ja01d-jlcpcb",
     "src-grm1885c1h103ja01d-project",
-    "src-idc2-54-01-05pzs-doepfer-bus",
-    "src-idc2-54-01-05pzs-drawing",
-    "src-idc2-54-01-05pzs-jlcpcb",
-    "src-idc2-54-01-05pzs-project",
+    "src-bh254vs-10p-drawing",
+    "src-bh254vs-10p-lcsc",
+    "src-bh254vs-10p-doepfer-bus",
+    "src-bh254vs-10p-project",
     "src-littelfuse-1206l016wr-ds",
     "src-littelfuse-1206l016wr-jlcpcb",
     "src-littelfuse-1206l016wr-project",
@@ -181,8 +211,6 @@
     "src-pts645sm13smtr92-ds",
     "src-pts645sm13smtr92-jlcpcb",
     "src-pts645sm13smtr92-project",
-    "src-rv09af-40-25k-a1m-ds",
-    "src-rv09af-40-25k-a1m-project",
     "src-rc0603fr-07100kl-ds",
     "src-rc0603fr-07100kl-jlcpcb",
     "src-rc0603fr-07100kl-project",
@@ -223,18 +251,38 @@
     "src-ua78l05acdr-jlcpcb",
     "src-ua78l05acdr-project",
     "src-wqp518ma-drawing",
-    "src-wqp518ma-project"
+    "src-wqp518ma-project",
+    "src-ptl30-10r0-103b2-ds",
+    "src-ptl30-10r0-103b2-jlcpcb",
+    "src-ptl30-10r0-103b2-project",
+    "src-lm13700mx-nopb-ds",
+    "src-lm13700mx-nopb-jlcpcb",
+    "src-lm13700mx-nopb-project",
+    "src-bcm857bs-115-ds",
+    "src-bcm857bs-115-primary-unavailable",
+    "src-bcm857bs-115-jlcpcb",
+    "src-bcm857bs-115-project",
+    "src-bav99-215-ds",
+    "src-bav99-215-jlcpcb",
+    "src-bav99-215-project",
+    "src-rc0603fr-07470rl-ds",
+    "src-rc0603fr-07470rl-jlcpcb",
+    "src-rc0603fr-07470rl-project",
+    "src-rc0603fr-075k6l-ds",
+    "src-rc0603fr-075k6l-jlcpcb",
+    "src-rc0603fr-075k6l-project",
+    "src-rc0603fr-0712k1l-ds",
+    "src-rc0603fr-0712k1l-jlcpcb",
+    "src-rc0603fr-0712k1l-project",
+    "src-rc0603fr-07130kl-ds",
+    "src-rc0603fr-07130kl-jlcpcb",
+    "src-rc0603fr-07130kl-project"
   ],
   "documentSelections": [
     {
       "recordId": "rec-wqp518ma",
       "sourceId": "src-wqp518ma-drawing",
       "documentKind": "drawing"
-    },
-    {
-      "recordId": "rec-rv09af-40-25k-a1m",
-      "sourceId": "src-rv09af-40-25k-a1m-ds",
-      "documentKind": "datasheet"
     },
     {
       "recordId": "rec-pts645sm13smtr92",
@@ -290,11 +338,6 @@
       "recordId": "rec-littelfuse-1206l016wr",
       "sourceId": "src-littelfuse-1206l016wr-ds",
       "documentKind": "datasheet"
-    },
-    {
-      "recordId": "rec-idc2-54-01-05pzs",
-      "sourceId": "src-idc2-54-01-05pzs-drawing",
-      "documentKind": "drawing"
     },
     {
       "recordId": "rec-rc0603fr-07100rl",
@@ -375,12 +418,57 @@
       "recordId": "rec-cga5l2c0g1h104jt0y0n",
       "sourceId": "src-cga5l2c0g1h104jt0y0n-ds",
       "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-ptl30-10r0-103b2",
+      "sourceId": "src-ptl30-10r0-103b2-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-bh254vs-10p",
+      "sourceId": "src-bh254vs-10p-drawing",
+      "documentKind": "drawing"
+    },
+    {
+      "recordId": "rec-lm13700mx-nopb",
+      "sourceId": "src-lm13700mx-nopb-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-bcm857bs-115",
+      "sourceId": "src-bcm857bs-115-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-bav99-215",
+      "sourceId": "src-bav99-215-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-rc0603fr-07470rl",
+      "sourceId": "src-rc0603fr-07470rl-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-rc0603fr-075k6l",
+      "sourceId": "src-rc0603fr-075k6l-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-rc0603fr-0712k1l",
+      "sourceId": "src-rc0603fr-0712k1l-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-rc0603fr-07130kl",
+      "sourceId": "src-rc0603fr-07130kl-ds",
+      "documentKind": "datasheet"
     }
   ],
   "documentExceptions": [],
   "expect": {
-    "records": 30,
-    "sources": 96,
+    "records": 37,
+    "sources": 119,
     "integrationRules": 0,
     "packages": 0
   }

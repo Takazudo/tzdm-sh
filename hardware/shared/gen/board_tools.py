@@ -27,7 +27,7 @@ ORIGIN = (100.0, 100.0)
 # Keep one plugin alive: pcbnew.FootprintLoad drops its plugin between calls.
 _IO = pcbnew.PCB_IO_KICAD_SEXPR()
 
-# JLCPCB two-layer capabilities as used by tzdm-ao (capabilities page fetched 2026-12-17); project minima at or above them.
+# JLCPCB two- and four-layer capabilities as used by tzdm-ao (capabilities page fetched 2026-12-17); project minima at or above them.
 RULES = '''(version 1)
 (rule "track width" (constraint track_width (min 0.20mm)))
 (rule "clearance" (constraint clearance (min 0.15mm)))
@@ -61,9 +61,9 @@ def kicad(*args) -> str:
     return r.stdout
 
 
-def new_board(thickness: float, title: str, revision: str):
+def new_board(thickness: float, title: str, revision: str, layers: int = 2):
     board = pcbnew.BOARD()
-    board.SetCopperLayerCount(2)
+    board.SetCopperLayerCount(layers)
     board.GetDesignSettings().SetBoardThickness(mm(thickness))
     block = board.GetTitleBlock()
     block.SetTitle(title)
@@ -95,7 +95,7 @@ def _schematic(variant: str):
 def place_parts(board, variant: str, positions: dict[str, tuple[float, float, float]]) -> None:
     """positions: {ref: (x, y, KiCad rotation)}; every part of the variant must be given.
 
-    Jacks, pot and button go on the front. Everything else goes on the rear: seen from the front, its local y is mirrored before it
+    Jacks, slider and button go on the front. Everything else goes on the rear: seen from the front, its local y is mirrored before it
     turns, exactly as KiCad stores it (model_geometry.xform)."""
     comps, nets = _schematic(variant)
     if set(comps) != set(positions):
@@ -195,9 +195,9 @@ def pour(board, net, x0, y0, x1, y1, layers, clearance=0.25, thermal_gap=0.3, sp
     return z
 
 
-def gnd_pour(board, x0, y0, x1, y1):
-    """GND on both layers."""
-    pour(board, spec.GND, x0, y0, x1, y1, (pcbnew.F_Cu, pcbnew.B_Cu))
+def gnd_pour(board, x0, y0, x1, y1, layers=(pcbnew.F_Cu, pcbnew.B_Cu)):
+    """GND on the given layers."""
+    pour(board, spec.GND, x0, y0, x1, y1, layers)
 
 
 def text(board, value, x, y, layer=pcbnew.B_SilkS, size=1.0, thickness=0.15, angle=0):

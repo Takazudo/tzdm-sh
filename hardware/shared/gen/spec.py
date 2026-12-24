@@ -9,10 +9,11 @@ from core import Instance, Part, Sheet, designator
 
 LIB = 'tzdm-sh'
 VARIANT = 'tzdm-sh'
-JACK_FP, POT_FP, BUTTON_FP = 'Jack_3.5mm_QingPu_WQP518MA', 'Potentiometer_Alpha_RV09AF-40', 'SW_CK_PTS645_SMTR92'
-HEADER_FP = 'IDC-Header_2x05_XUNPU_Vertical'
-FRONT = (JACK_FP, POT_FP, BUTTON_FP)                   # on the front of the board; every other part is on the rear
-HAND_SOLDERED = (*FRONT, HEADER_FP)                    # not in the placement file
+JACK_FP, SLIDER_FP, BUTTON_FP = 'Jack_3.5mm_QingPu_WQP518MA', 'Slider_Bourns_PTL30', 'SW_CK_PTS645_SMTR92'
+HEADER_FP = 'IDC-Header_2x05_P2.54mm_Vertical_SMD_XFCN_BH254VS-10P'
+FRONT = (JACK_FP, SLIDER_FP, BUTTON_FP)                 # on the front of the board; every other part is on the rear
+HAND_SOLDERED = FRONT                                   # not in the placement file
+DRAWN = (*FRONT, HEADER_FP)                             # models from model_geometry.py, not KiCad package models
 GND, VCC, VEE, P5V = 'GND', 'VCC', 'VEE', '+5V'
 GLOBAL = (GND, VCC, VEE, P5V)
 JACKS = {'J1': 'TRIG', 'J2': 'IN', 'J3': 'OUT'}
@@ -21,9 +22,11 @@ FRONT_NAMES = {**JACKS, 'SW1': 'SAMPLE', 'RV1': 'SLEW'}
 # kind: (symbol, prefix, value, footprint, MPN, manufacturer, LCSC code; empty = none)
 LINES = {
     'jack': ('WQP518MA', 'J', 'WQP518MA', JACK_FP, 'WQP518MA', 'Qingpu', ''),
-    'pot': ('RV09AF', 'RV', '1M audio', POT_FP, 'RV09AF-40-25K-A1M', 'Alpha', ''),
+    'slider': ('PTL30', 'RV', '10k linear, red lamp', SLIDER_FP, 'PTL30-10R0-103B2', 'Bourns', 'C17590043'),
     'button': ('PTS645_SMT', 'SW', 'PTS645SM13SMTR92', BUTTON_FP, 'PTS645SM13SMTR92 LFS', 'C&K', 'C285488'),
     'opamp': ('OPA4197IPWR', 'U', 'OPA4197IPWR', 'TSSOP-14_4.4x5mm_P0.65mm', 'OPA4197IPWR', 'Texas Instruments', 'C2057327'),
+    'ota': ('LM13700', 'U', 'LM13700MX/NOPB', 'SOIC-16_3.9x9.9mm_P1.27mm', 'LM13700MX/NOPB', 'Texas Instruments', 'C174050'),
+    'pair': ('BCM857BS', 'Q', 'BCM857BS,115', 'SOT-363_SC-70-6', 'BCM857BS,115', 'Nexperia', 'C105887'),
     'switch': ('TMUX6112PWR', 'U', 'TMUX6112PWR', 'TSSOP-16_4.4x5mm_P0.65mm', 'TMUX6112PWR', 'Texas Instruments', 'C2673384'),
     'comparator': ('LM393BIPWR', 'U', 'LM393BIPWR', 'TSSOP-8_4.4x3mm_P0.65mm', 'LM393BIPWR', 'Texas Instruments', 'C2869777'),
     'oneshot': ('CD74HC221', 'U', 'CD74HC221M96', 'SOIC-16_3.9x9.9mm_P1.27mm', 'CD74HC221M96', 'Texas Instruments', 'C133954'),
@@ -31,17 +34,22 @@ LINES = {
     'clamp': ('BAV199-7-F', 'D', 'BAV199', 'SOT-23', 'BAV199-7-F', 'Diodes Incorporated', 'C155248'),
     'clamp-schottky': ('BAT54S', 'D', 'BAT54S', 'SOT-23', 'BAT54S,215', 'Nexperia', 'C47546'),
     'join': ('BAV70', 'D', 'BAV70', 'SOT-23', 'BAV70,215', 'Nexperia', 'C2501'),
+    'lamp-diode': ('BAV99', 'D', 'BAV99', 'SOT-23', 'BAV99,215', 'Nexperia', 'C2500'),
     'schottky': ('D_Schottky', 'D', 'SS14', 'D_SMA', 'SS14-E3/61T', 'Vishay', 'C47460'),
     'fuse': ('Polyfuse', 'F', '160mA 30V PTC', 'R_1206_3216Metric', '1206L016WR', 'Littelfuse', 'C151161'),
-    'header': ('Conn_02x05_Odd_Even', 'P', 'IDC2.54-01-05PZS', HEADER_FP, 'IDC2.54-01-05PZS', 'XUNPU', 'C7501626'),
+    'header': ('Conn_02x05_Odd_Even', 'P', 'BH254VS-10P', HEADER_FP, 'BH254VS-10P', 'XFCN', 'C492446'),
     '100': ('R', 'R', '100 1%', 'R_0603_1608Metric', 'RC0603FR-07100RL', 'YAGEO', 'C105588'),
+    '470': ('R', 'R', '470 1%', 'R_0603_1608Metric', 'RC0603FR-07470RL', 'YAGEO', 'C114669'),
     '750': ('R', 'R', '750 1%', 'R_0603_1608Metric', 'RC0603FR-07750RL', 'YAGEO', 'C114635'),
     '1k': ('R', 'R', '1k 1%', 'R_0603_1608Metric', 'RC0603FR-071KL', 'YAGEO', 'C22548'),
     '4.7k': ('R', 'R', '4.7k 1%', 'R_0603_1608Metric', 'RC0603FR-074K7L', 'YAGEO', 'C99782'),
+    '5.6k': ('R', 'R', '5.6k 1%', 'R_0603_1608Metric', 'RC0603FR-075K6L', 'YAGEO', 'C114627'),
     '10k': ('R', 'R', '10k 1%', 'R_0603_1608Metric', 'RC0603FR-0710KL', 'YAGEO', 'C98220'),
+    '12.1k': ('R', 'R', '12.1k 1%', 'R_0603_1608Metric', 'RC0603FR-0712K1L', 'YAGEO', 'C123417'),
     '20k': ('R', 'R', '20k 1%', 'R_0603_1608Metric', 'RC0603FR-0720KL', 'YAGEO', 'C105575'),
     '37.4k': ('R', 'R', '37.4k 1%', 'R_0603_1608Metric', 'RC0603FR-0737K4L', 'YAGEO', 'C163425'),
     '100k': ('R', 'R', '100k 1%', 'R_0603_1608Metric', 'RC0603FR-07100KL', 'YAGEO', 'C14675'),
+    '130k': ('R', 'R', '130k 1%', 'R_0603_1608Metric', 'RC0603FR-07130KL', 'YAGEO', 'C163432'),
     '1M': ('R', 'R', '1M 1%', 'R_0603_1608Metric', 'RC0603FR-071ML', 'YAGEO', 'C105578'),
     '1k-1206': ('R', 'R', '1k 1%', 'R_1206_3216Metric', 'RC1206FR-071KL', 'YAGEO', 'C131398'),
     '1n': ('C', 'C', '1n 50V C0G', 'C_0603_1608Metric', 'CL10C102JB8NNNC', 'Samsung Electro-Mechanics', 'C163508'),
@@ -127,6 +135,10 @@ def _control() -> Sheet:
 
 # OPA4197 TSSOP-14 sections: (output, inverting, non-inverting)
 SECTIONS = {1: ('1', '2', '3'), 2: ('7', '6', '5'), 3: ('8', '9', '10'), 4: ('14', '13', '12')}
+# LM13700 halves: (bias, diode bias, non-inverting, inverting, output, buffer in, buffer out); section 3 is the supply pair 11 and 6.
+OTA = {1: ('1', '2', '3', '4', '5', '7', '8'), 2: ('16', '15', '14', '13', '12', '10', '9')}
+# BCM857BS transistors: (base, emitter, collector)
+PAIR = {1: ('2', '1', '6'), 2: ('5', '4', '3')}
 # TMUX6112 channels: (source, select, drain)
 CHANNELS = {1: ('3', '1', '2'), 2: ('14', '16', '15'), 3: ('11', '9', '10'), 4: ('6', '8', '7')}
 
@@ -134,11 +146,17 @@ CHANNELS = {1: ('3', '1', '2'), 2: ('14', '16', '15'), 3: ('11', '9', '10'), 4: 
 def _signal() -> Sheet:
     def amp(unit, column, row, out, inv, non):
         o, i, p = SECTIONS[unit]
-        return _part('opamp', 2, column, row, {o: out, i: inv, p: non}, 'input, hold and output amplifiers', unit)
+        return _part('opamp', 2, column, row, {o: out, i: inv, p: non}, 'input, hold, steering and output amplifiers', unit)
 
     def channel(unit, column, row, source, select, drain):
         s, sel, d = CHANNELS[unit]
         return _part('switch', 3, column, row, {s: source, sel: select, d: drain}, 'sampling switch, channel 1', unit)
+
+    def half(unit, column, row, nets, role):
+        return _part('ota', 6, column, row, dict(zip(OTA[unit], nets)), role, unit)
+
+    def transistor(unit, column, row, base, emitter, collector, role):
+        return _part('pair', 1, column, row, dict(zip(PAIR[unit], (base, emitter, collector))), role, unit)
     return Sheet('signal', 'Sample, hold and slew', (
         _part('jack', 2, 0, 0, {'T': 'IN_TIP', 'S': GND, 'TN': GND}, 'IN'),
         _two('1M', 2, 0.8, 0, 'IN_TIP', GND, 'IN load, on the jack side'),
@@ -151,16 +169,38 @@ def _signal() -> Sheet:
         _two('10n', 9, 0, 1, 'HOLD', GND, 'hold'),
         _two('10n', 10, 0.5, 1, 'HOLD', GND, 'hold'),
         amp(2, 1.5, 1, 'HELD', 'HELD', 'HOLD'),
-        _two('1k', 5, 2.4, 1, 'HELD', 'SLEW_A', 'slew minimum'),
-        _part('pot', 1, 3.4, 1, {'1': 'SLEW_A', '2': 'SLEW', '3': 'SLEW', '4': GND, '5': GND}, 'SLEW'),
-        *(_two('100n-c0g', 11 + n, 4.2 + 0.5 * n, 1, 'SLEW', GND, 'slew') for n in range(3)),
+        # SLEW: the amplifier steers the current of the transconductance amplifier until its output equals the held value, so OUT moves at a
+        # constant speed. R5 and R19 in series with C11 keep this loop stable at every speed.
+        amp(4, 2.7, 1, 'STEER', 'MOVE', 'HELD'),
+        _two('130k', 20, 3.6, 1, 'STEER', 'STEER_P', 'SLEW steering'),
+        _two('470', 21, 4.1, 1, 'STEER_P', GND, 'SLEW steering'),
+        _two('470', 22, 4.6, 1, 'STEER_N', GND, 'SLEW steering, bias current balance'),
+        half(1, 5.7, 1, ('SPEED', None, 'STEER_P', 'STEER_N', 'MOVE', None, None), 'SLEW current'),
+        _two('1k', 5, 6.8, 1, 'MOVE', 'MOVE_R', 'SLEW loop stability'),
+        _two('750', 19, 7.3, 1, 'MOVE_R', 'SLEW', 'SLEW loop stability'),
+        _two('100n-c0g', 11, 7.8, 1, 'SLEW', GND, 'slew'),
+        # Speed: the matched pair makes the current fall by the same factor for every step of the slider.
+        transistor(1, 0.3, 4, 'FAST', P5V, 'FAST', 'SLEW speed, reference'),
+        _two('5.6k', 23, 1.1, 4, 'FAST', GND, 'SLEW speed, reference current'),
+        _part('slider', 1, 2.1, 4, {'1': 'FAST', '2': 'SPEED_B', '3': 'SLOW', 'L': 'LAMP', 'E': GND, 'B': None}, 'SLEW'),
+        _two('10k', 24, 3.1, 4, 'SLOW', 'FAST', 'SLEW range'),
+        _two('12.1k', 25, 3.6, 4, P5V, 'SLOW', 'SLEW range'),
+        transistor(2, 4.5, 4, 'SPEED_B', P5V, 'SPEED', 'SLEW speed, output'),
+        # The lamp in the slider follows OUT.
+        _two('100k', 26, 0.2, 5, 'OUT', 'LAMP_P', 'lamp level'),
+        _two('1k', 27, 0.7, 5, 'LAMP_P', GND, 'lamp level'),
+        half(2, 1.8, 5, ('LAMP_I', None, 'LAMP_P', GND, 'LAMP', None, None), 'lamp current'),
+        _two('20k', 28, 2.9, 5, VCC, 'LAMP_I', 'lamp current limit'),
+        _part('lamp-diode', 6, 3.8, 5, {'1': GND, '2': 'LAMP', '3': 'LAMP'}, 'reverse current past the lamp'),
+        _part('ota', 6, 4.9, 5, {'11': VCC, '6': VEE}, 'SLEW and lamp currents', 3),
+        _two('100n', 12, 5.6, 5, VCC, GND, 'VCC decoupling of U6'),
+        _two('100n', 13, 6.1, 5, GND, VEE, 'VEE decoupling of U6'),
         amp(3, 0.3, 2, 'DRV', 'FB', 'SLEW'),
         _two('1n', 16, 1.3, 2, 'DRV', 'FB', 'OUT loop compensation'),
         _two('1k-1206', 6, 1.9, 2, 'DRV', 'OUT', 'OUT short protection'),
         _two('10k', 7, 2.5, 2, 'OUT', 'FB', 'OUT feedback from the jack'),
         _part('jack', 3, 3.4, 2, {'T': 'OUT', 'S': GND, 'TN': None}, 'OUT'),
-        amp(4, 0.3, 3, 'PARK', 'PARK', GND),
-        _part('opamp', 2, 1.3, 3, {'4': VCC, '11': VEE}, 'input, hold and output amplifiers', 5),
+        _part('opamp', 2, 1.3, 3, {'4': VCC, '11': VEE}, 'input, hold, steering and output amplifiers', 5),
         _two('100n', 5, 1.8, 3, VCC, GND, 'VCC decoupling of U2'),
         _two('100n', 6, 2.3, 3, GND, VEE, 'VEE decoupling of U2'),
         *(channel(n, 1.2 + n, 3, GND, GND, GND) for n in (2, 3, 4)),

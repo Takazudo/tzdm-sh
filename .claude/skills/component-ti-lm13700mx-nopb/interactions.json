@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-lm13700mx-nopb-leakage",
+      "record_ids": [
+        "rec-lm13700mx-nopb"
+      ],
+      "fact_ids": [
+        "fact-lm13700mx-nopb-output"
+      ],
+      "conditions": "At the slowest setting half 1 gives 522 nA. The data sheet states 0.2 nA of output leakage typically and 100 nA at most; the most would make one direction 19 % faster.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

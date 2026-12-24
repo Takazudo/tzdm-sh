@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-bav99-215",
+      "record_id": "rec-bav99-215",
+      "symbol": "BAV99",
+      "footprint": "SOT-23",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "A1",
+          "footprint_pad": "1",
+          "function": "anode of diode 1",
+          "net": "D6: GND"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "K2",
+          "footprint_pad": "2",
+          "function": "cathode of diode 2",
+          "net": "D6: LAMP"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "K1/A2",
+          "footprint_pad": "3",
+          "function": "common of both diodes",
+          "net": "D6: LAMP"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with a kicad-cli netlist export"
+    }
+  ]
+}

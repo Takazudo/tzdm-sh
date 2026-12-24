@@ -2,7 +2,7 @@
 
 **Look at [tzdm-central](https://github.com/Takazudo/tzdm-central#readme) first.** It has the index of all tzdm modules, the shared parts and circuits, the common dimensions and rules, and the combined holds. This repository holds only what belongs to tzdm-sh.
 
-Sample and hold with slew for Takazudo Modular (tzdm), Eurorack 3U. A trigger or a button press samples the input for about a quarter of a millisecond, and the output holds that voltage until the next one. SLEW makes the output glide to each new value.
+Sample and hold with slew for Takazudo Modular (tzdm), Eurorack 3U. A trigger or a button press samples the input for about a quarter of a millisecond, and the output holds that voltage until the next one. SLEW, a slider with a lamp in the lever, makes the output glide to each new value.
 
 Circuit, board and panel are drawn and checked, and the circuit is simulated. Nothing is ordered, built or measured.
 

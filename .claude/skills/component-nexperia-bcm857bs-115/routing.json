@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-bcm857bs-115",
+      "record_id": "rec-bcm857bs-115",
+      "aliases": {
+        "mpn": [
+          "BCM857BS,115"
+        ],
+        "lcsc": [
+          "C105887"
+        ],
+        "manufacturer": [
+          "Nexperia"
+        ],
+        "function": [
+          "matched PNP pair"
+        ]
+      },
+      "positive": [
+        "check BCM857BS,115 pinout",
+        "matched PNP pair BCM857BS,115",
+        "audit C105887"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

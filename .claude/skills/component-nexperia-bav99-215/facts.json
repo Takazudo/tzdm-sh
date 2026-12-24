@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-bav99-215-manufacturer",
+      "record_id": "rec-bav99-215",
+      "source_id": "src-bav99-215-ds",
+      "class": "PROJECT_STATE",
+      "value": "Nexperia",
+      "unit": "NONE",
+      "conditions": "Copy served by the JLCPCB listing; Nexperia answered HTTP 403 to a direct request.",
+      "locator": "Page 1 (index 0), title block and Section 1",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bav99-215-type-identity",
+      "record_id": "rec-bav99-215",
+      "source_id": "src-bav99-215-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "type_number": "BAV99",
+        "package": "SOT23",
+        "marking": "A7%"
+      },
+      "unit": "NONE",
+      "conditions": "The data sheet lists the type number only; the \",215\" packing suffix is named by the listing alone.",
+      "locator": "Sections Ordering information and Marking, tables, physical PDF index 1",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bav99-215-pinout",
+      "record_id": "rec-bav99-215",
+      "source_id": "src-bav99-215-ds",
+      "class": "PROJECT_STATE",
+      "value": "pin 1 A1 (anode of diode 1); pin 2 K2 (cathode of diode 2); pin 3 K1/A2 (common)",
+      "unit": "NONE",
+      "conditions": "SOT23. With pins 1 and 2 on GND the part is one diode each way from pin 3 to GND.",
+      "locator": "Table 2 Pinning information, physical PDF index 0",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bav99-215-limits",
+      "record_id": "rec-bav99-215",
+      "source_id": "src-bav99-215-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": {
+        "VR_V": 100,
+        "IF_single_mA": 215,
+        "IF_double_mA": 125,
+        "IFRM_mA": 500,
+        "Ptot_mW": 250,
+        "Tj_C": 150
+      },
+      "unit": "V / mA / mW / C",
+      "conditions": "Tamb = 25 C.",
+      "locator": "Section Limiting values table, physical PDF index 1",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bav99-215-forward-voltage",
+      "record_id": "rec-bav99-215",
+      "source_id": "src-bav99-215-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "max_mV_at_1mA": 715,
+        "max_mV_at_10mA": 855,
+        "max_mV_at_50mA": 1000,
+        "max_mV_at_150mA": 1250
+      },
+      "unit": "mV",
+      "conditions": "Pulsed, Tamb = 25 C.",
+      "locator": "Section Characteristics table, VF rows, physical PDF index 2",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bav99-215-forward-curve",
+      "record_id": "rec-bav99-215",
+      "source_id": "src-bav99-215-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "25C_0.1mA": 0.496,
+        "25C_1mA": 0.612,
+        "25C_10mA": 0.743,
+        "85C_0.1mA": 0.351,
+        "85C_1mA": 0.486,
+        "-40C_0.1mA": 0.654,
+        "-40C_1mA": 0.745
+      },
+      "unit": "V",
+      "conditions": "Typical curve, read from the vector drawing.",
+      "locator": "Figure 1, physical PDF index 3",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bav99-215-reverse",
+      "record_id": "rec-bav99-215",
+      "source_id": "src-bav99-215-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "IR_max_nA_at_25V": 30,
+        "IR_max_uA_at_80V": 0.5,
+        "Cd_max_pF": 1.5,
+        "trr_max_ns": 4
+      },
+      "unit": "nA / uA / pF / ns",
+      "conditions": "Tamb = 25 C.",
+      "locator": "Section Characteristics table, IR, Cd and trr rows, physical PDF index 2",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bav99-215-lcsc-identity",
+      "record_id": "rec-bav99-215",
+      "source_id": "src-bav99-215-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C2500",
+        "manufacturer": "Nexperia",
+        "mpn": "BAV99,215",
+        "variant": "listed model BAV99,215, brand Nexperia, package SOT-23; JLCPCB library Basic. Stock and price change and are not part of this fact."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: own record of C2500 in the part detail page",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bav99-215-application",
+      "record_id": "rec-bav99-215",
+      "source_id": "src-bav99-215-project",
+      "class": "PROJECT_STATE",
+      "value": "D6 carries the reverse current of half 2 of U6 past the lamp when OUT is negative, so the lamp sees less than 1 V in reverse. Placed as tzdm-sh: D6.",
+      "unit": "NONE",
+      "conditions": "Design choice. The calculated and simulated results are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section SHEETS: every part of this line",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bav99-215-procurement",
+      "record_id": "rec-bav99-215",
+      "source_id": "src-bav99-215-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C2500: 1 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bav99-215-mechanical-fit",
+      "record_id": "rec-bav99-215",
+      "source_id": "src-bav99-215-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

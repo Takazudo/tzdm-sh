@@ -1,5 +1,5 @@
 {
-  "circuit_sha256": "bc9385829d4ada853618595fe687bd8b3ce1b02594a2728743b6b97c2c89ebf2",
+  "circuit_sha256": "a52a004fdc180339589a13561fb26dbceab11449c0b5249fdf736c3bf06fcf20",
   "ngspice": "42",
   "model": {
     "part": "OPA4197IPWR (the model covers OPAx197)",
@@ -26,13 +26,13 @@
     },
     "DC error IN to OUT, calculated, 25 C, from a 0 ohm source": {
       "limit": "0.5 mV or less without charge injection",
-      "result": "0.38 mV",
+      "result": "0.47 mV",
       "status": "PASS",
       "parts": {
-        "op amp offsets, three": "300.0 uV",
-        "common-mode rejection, three amplifiers over 10 V": "30.0 uV",
+        "op amp offsets, four": "400.0 uV",
+        "common-mode rejection, four amplifiers over 10 V": "40.0 uV",
         "clamp leakage in the 4.7 k": "23.5 uV",
-        "bias current in the SLEW pot at maximum": "26.0 uV",
+        "offset and bias current of the LM13700 behind the steering amplifier": "1.8 uV",
         "bias current in the 4.7 k and the 10 k": "0.3 uV"
       }
     },
@@ -58,7 +58,7 @@
       "limit": "within 0.5 mV when the switch opens",
       "result": "0.47 mV",
       "status": "PASS",
-      "worst": "0 to 10 V, 203 us, 211 ohm, resistor +1 %, capacitors +5 %"
+      "worst": "5 to -5 V, 203 us, 211 ohm, resistor +1 %, capacitors +5 %"
     },
     "Peak switch current, 20 V step": {
       "limit": "25 mA or less",
@@ -67,29 +67,42 @@
       "note": "75 ohm: the lowest reading, at -40 C."
     },
     "Feedthrough of a 10 V, 1 kHz sine at IN while holding": {
-      "limit": "1 mV or less at OUT",
-      "result": "0.08 mV peak",
+      "limit": "1 mV or less on the hold capacitors",
+      "result": "0.18 mV peak",
       "status": "PASS",
-      "note": "0.18 mV on the hold capacitors, before the slew filter. Coupling inside the switch only; the board can add to it."
+      "note": "Before SLEW, which cannot make it larger. Coupling inside the switch only; the board can add to it."
     },
-    "SLEW 10 to 90 %, nominal pot": {
-      "limit": "1.5 ms or less at minimum, 0.5 to 0.8 s at maximum",
-      "result": "0.66 ms and 0.66 s",
+    "SLEW 10 to 90 % of a 10 V step, vendor model of the LM13700": {
+      "limit": "1.5 ms or less at minimum, 1 to 3 s at maximum, overshoot 1 mV or less",
+      "result": "1.35 ms, 44 ms in the middle and 1.53 s; overshoot 0.21 mV",
       "status": "PASS",
-      "at maximum with the pot 30 % high": "0.86 s",
-      "pot tolerance": "the 30 % of the pot moves the maximum by the same share"
+      "speed": "OUT moves at a constant speed, so a step of 1 V takes a tenth of the time: 192 ms from end to end at maximum",
+      "at maximum with the slider 20 % high and low": "2.40 s and 0.86 s",
+      "spread of the LM13700": "its output current of 0.7 to 1.3 times the typical value divides every time by the same factor",
+      "leakage": "The current at maximum is 522 nA. The LM13700 leaks 0.2 nA typically; its limit of 100 nA would make one direction 19 % faster and the other slower"
+    },
+    "SLEW between -10 and +10 V at 11.4 V rails": {
+      "limit": "ends within 1 mV",
+      "result": "0.01 mV",
+      "status": "PASS",
+      "note": "The data sheet guarantees +/-12 V of output at +/-15 V supplies only; at the lower supplies here it is a result of the vendor model."
+    },
+    "Lamp in the slider": {
+      "limit": "0.5 to 1.5 mA at +5 V, more at +10 V, dark at 0 V and below",
+      "result": "-10 V: 0.00 mA, 0 V: 0.00 mA, 1 V: 0.21 mA, 5 V: 0.82 mA, 10 V: 1.06 mA",
+      "status": "PASS"
     },
     "Loop phase margin, each amplifier, OUT with 0 to 10 nF": {
       "limit": "45 degrees or more",
-      "result": "63.9 degrees",
+      "result": "47.8 degrees",
       "status": "PASS",
-      "worst": "IN, switch closed, crossover 8.71 MHz"
+      "worst": "SLEW, slider at minimum, crossover 1.05 MHz"
     },
     "OUT shorted to GND": {
       "limit": "held value moves by 0.1 mV or less; 1 k below 0.25 W",
-      "result": "0.0085 mV; 138 mW",
+      "result": "0.0158 mV; 138 mW",
       "status": "PASS",
-      "note": "The slew capacitors move by 0.11 mV during the short, through the input current of the overdriven output amplifier."
+      "note": "The slew capacitor moves by 0.19 mV during the short, through the input current of the overdriven output amplifier."
     },
     "Range, +/-10 V at 11.4 V rails": {
       "limit": "sampling error 1 mV or less",
@@ -98,10 +111,10 @@
     },
     "+5 V at its calculated load and an 11.4 V bus": {
       "limit": "regulator input 7 V or more",
-      "result": "10.31 V",
+      "result": "10.09 V",
       "status": "PASS",
-      "load": "2.2 mA, both pulses at once and both contacts closed",
-      "note": "At a 12.6 V bus the regulator turns 84 mW into heat, 10 K above the air."
+      "load": "4.4 mA, both pulses at once and both contacts closed",
+      "note": "At a 12.6 V bus the regulator turns 95 mW into heat, 11 K above the air."
     }
   },
   "report": {
@@ -126,9 +139,7 @@
         "switch open": 63.9
       },
       "HOLD": {
-        "SLEW at minimum": 66.9,
-        "SLEW at maximum": 63.9,
-        "SLEW at maximum, pot +30 %": 63.9
+        "switch closed": 64.4
       },
       "OUT": {
         "0 nF at OUT": 64.0,
@@ -137,13 +148,20 @@
         "1 nF at OUT": 67.3,
         "3.3 nF at OUT": 67.3,
         "10 nF at OUT": 67.3
+      },
+      "SLEW": {
+        "slider at minimum": 47.8,
+        "slider at middle": 87.0,
+        "slider at maximum": 53.6,
+        "slider at a quarter": 81.3,
+        "slider at three quarters": 81.0
       }
     },
     "supply current at 12 V (mA)": {
-      "+12 V, op amp model typical, with the +5 V budget": 12.2,
-      "-12 V, op amp model typical": 4.0,
-      "+12 V, budget: data sheet maxima": 15.1,
-      "-12 V, budget": 6.1
+      "+12 V, op amp model typical, with the +5 V budget": 15.5,
+      "-12 V, op amp model typical": 6.0,
+      "+12 V, budget: data sheet maxima": 21.2,
+      "-12 V, budget": 12.7
     }
   }
 }

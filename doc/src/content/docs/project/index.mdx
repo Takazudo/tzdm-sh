@@ -4,20 +4,20 @@ description: "A trigger or a button takes one sample of the input voltage and ho
 sidebar_position: 1
 ---
 
-Takazudo Modular (tzdm) sample and hold for Eurorack 3U. Each trigger takes one sample of the voltage at IN, and OUT keeps it until the next trigger. SLEW makes OUT glide to the new value.
+Takazudo Modular (tzdm) sample and hold for Eurorack 3U. Each trigger takes one sample of the voltage at IN, and OUT keeps it until the next trigger. SLEW makes OUT glide to the new value, and the lamp in its lever shows the voltage at OUT.
 
 **The [tzdm hub](https://tzdm.zudolab.dev/docs/project/) comes first:** it has all modules, their [shared parts](https://tzdm.zudolab.dev/docs/project/catalog/), [shared circuits](https://tzdm.zudolab.dev/docs/architecture/shared-circuits/) and [common rules](https://tzdm.zudolab.dev/docs/architecture/rules/). This site covers only tzdm-sh.
 
 **Physical hold:** nothing is ordered, built or measured. Circuit, board and panel are drawn and checked. The [board page](/docs/project/tzdm-sh/) shows them.
 
-## Three jacks, one button, one small pot
+## Three jacks, one button, one slider
 
 | From the top | What it does |
 | --- | --- |
 | TRIG (J1) | A rising edge above about 1.8 V takes one sample |
 | SAMPLE (SW1) | Each press takes one sample, also while TRIG is high |
 | IN (J2) | The voltage to sample, −10 to +10 V. Without a cable it is 0 V |
-| SLEW (RV1) | Fully left: OUT moves in less than 1 ms. Fully right: about 0.7 s, between 0.5 and 0.9 s with the tolerance of the pot |
+| SLEW (RV1) | Down: OUT moves 10 V in under 2 ms. Up: slowest, about 2 seconds for 10 V. OUT moves at a constant speed, so a step of 1 V takes a tenth of that. The lamp in the lever gets brighter with a positive voltage at OUT |
 | OUT (J3) | The held voltage, after the slew |
 
 Changing the voltage at IN does nothing on its own, and neither does a falling edge at TRIG.
@@ -28,10 +28,11 @@ Changing the voltage at IN does nothing on its own, and neither does a falling e
 | --- | --- |
 | Range | ±10 V at IN and OUT |
 | Sample time | About 0.26 ms; 0.20 to 0.35 ms over all tolerances |
-| Error of a sample | 0.4 mV worst case at 25 °C, and 0.5 mV after a 10 V step |
+| Error of a sample | 0.5 mV worst case at 25 °C, and another 0.5 mV after a 10 V step |
+| SLEW, 10 to 90 % of a 10 V step | 1.35 ms down, 44 ms in the middle, 1.5 s up. The top end lies between 0.7 and 3.4 s with the tolerances of the parts |
 | Droop of the held voltage | 0.5 mV per second typical at 25 °C, plus what the real board leaks |
-| Supply budget | 15 mA at +12 V, 6 mA at −12 V |
+| Supply budget | 21 mA at +12 V, 13 mA at −12 V |
 | Power header | 10-pin, with a shroud |
-| Size | 3HP, 29 mm deep with the power cable plugged in, about 39 mm with a cable bend |
+| Size | 3HP, 30 mm deep with the power cable plugged in, about 40 mm with a cable bend |
 
 The [verification](/docs/verification/) page has all results and says what they do not cover. Read [how to use it](/docs/project/how-to-use/) before you connect power, and [next actions](/docs/project/next-actions/) before you order.

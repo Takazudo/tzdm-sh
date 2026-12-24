@@ -3,9 +3,15 @@
     "repository": "https://github.com/Takazudo/tzdm-osc",
     "commit": "87f8784da3b4b57fe1f4a2c9a7a963c74fe0aa1e"
   },
-  "pot_source": {
-    "repository": "https://github.com/Takazudo/tzdm-scopes",
-    "commit": "726d8d6a9d676d1aa53a7fc83476d1d98c22b80e"
+  "other_sources": {
+    "tzdm-ar": {
+      "repository": "https://github.com/Takazudo/tzdm-ar",
+      "commit": "97358e107aa8164d04c2de6faa7d92f36cef7ff5"
+    },
+    "tzdm-fold": {
+      "repository": "https://github.com/Takazudo/tzdm-fold",
+      "commit": "02cf27f460a49e0f0f934b142dc9784971832e57"
+    }
   },
   "files": {
     "packages/C_0603_1608Metric.glb": {
@@ -88,6 +94,17 @@
       "step": "kicad-packages3D 10.0.9 Package_TO_SOT_SMD.3dshapes/SOT-23.step",
       "step_sha256": "dd5d1711204e1d8d26cd11490923bd84340820baa69538c385a4300ec2539bc0"
     },
+    "packages/SOT-363_SC-70-6.glb": {
+      "sha256": "1a919546a175ed91249f21f6b8ba6c4744f9b0b0da9330d24515a15191dd4812",
+      "from": "hardware/shared/lib/packages/SOT-363_SC-70-6.glb",
+      "source_sha256": "1a919546a175ed91249f21f6b8ba6c4744f9b0b0da9330d24515a15191dd4812",
+      "change": "none",
+      "repository": "https://github.com/Takazudo/tzdm-ar",
+      "fidelity": "family: generic SOT-363; display only, not proven for the fitted part",
+      "licence": "KiCad libraries licence: https://www.kicad.org/libraries/license/",
+      "step": "kicad-packages3D 10.0.9 Package_TO_SOT_SMD.3dshapes/SOT-363_SC-70-6.step",
+      "step_sha256": "045cc95e18ee7a13d1623c3ce6604fc833049bdb4f952f68c26e3c5767d122e4"
+    },
     "packages/TSSOP-14_4.4x5mm_P0.65mm.glb": {
       "sha256": "6aeb5ac1b339896b922264176ecea8392c61854344505c6361243ac7667ec669",
       "from": "hardware/shared/lib/packages/TSSOP-14_4.4x5mm_P0.65mm.glb",
@@ -136,6 +153,13 @@
       "source_sha256": "e89e53b2806fb56bbfab3fa26b373a8549c58b6d48f63f6687dd83de90bf7fe4",
       "change": "none"
     },
+    "tzdm-sh.3dshapes/IC_SOT-363_SC-70-6.wrl": {
+      "sha256": "7874d2fe7c54a83fec433683ad5b1718482fc6640b54e2b1d0cd775eece47c4f",
+      "from": "hardware/shared/lib/tzdm-ar.3dshapes/IC_SOT-363_SC-70-6.wrl",
+      "source_sha256": "7874d2fe7c54a83fec433683ad5b1718482fc6640b54e2b1d0cd775eece47c4f",
+      "change": "none",
+      "repository": "https://github.com/Takazudo/tzdm-ar"
+    },
     "tzdm-sh.3dshapes/IC_TSSOP-14_4.4x5.0.wrl": {
       "sha256": "099f76e52198655010867ac38b604f41bcb2cff53ea5bd7e440b8b93b2b92d32",
       "from": "hardware/shared/lib/tzdm-osc.3dshapes/IC_TSSOP-14_4.4x5.0.wrl",
@@ -148,32 +172,44 @@
       "source_sha256": "dac91472f7dfe969cd28ec89ebcbf62a62f4f176fdc5e68d133a20b247915a2c",
       "change": "none"
     },
-    "tzdm-sh.3dshapes/IDC-Header_2x05_XUNPU_Vertical.wrl": {
-      "sha256": "40c266c39b18cb47b6c90a71e8337a636fad67e87665ba85df1dcfb8b4234edc",
-      "from": "hardware/shared/lib/tzdm-osc.3dshapes/IDC-Header_2x05_XUNPU_Vertical.wrl",
-      "source_sha256": "40c266c39b18cb47b6c90a71e8337a636fad67e87665ba85df1dcfb8b4234edc",
-      "change": "none"
+    "tzdm-sh.3dshapes/IDC-Header_2x05_P2.54mm_Vertical_SMD_XFCN_BH254VS-10P.wrl": {
+      "sha256": "5efb94e2162e564a45b873a7b953837d44471c6aa129b9e35711fbf5ad2dbcdf",
+      "generated_by": "hardware/shared/gen/model_geometry.py"
     },
     "tzdm-sh.3dshapes/Jack_3.5mm_QingPu_WQP518MA.wrl": {
       "sha256": "3175bc64aadd7ba5edb0d4dccf5c01e939f84abcef75c90c3e545caf4c93cfde",
-      "generated_by": "hardware/shared/gen/model_geometry.py"
-    },
-    "tzdm-sh.3dshapes/Potentiometer_Alpha_RV09AF-40.wrl": {
-      "sha256": "57b6923daad2efde4554823c5b156179009a5a49e68f0e7d8f9cff4aba3cd9d2",
       "generated_by": "hardware/shared/gen/model_geometry.py"
     },
     "tzdm-sh.3dshapes/SW_CK_PTS645_SMTR92.wrl": {
       "sha256": "da228943627fe7445c83c830372a5e3c4b2032cfe47437366c50131995ae7c2f",
       "generated_by": "hardware/shared/gen/model_geometry.py"
     },
+    "tzdm-sh.3dshapes/Slider_Bourns_PTL30.wrl": {
+      "sha256": "f82fa264942fa56c89e5ea47977fd11b679fe8d8b332e37986b3e9bcd6f8f4a1",
+      "generated_by": "hardware/shared/gen/model_geometry.py"
+    },
     "tzdm-sh.kicad_sym": {
-      "sha256": "9b3097b33756383e9a38a1c98b3e477314542c56decf29bbd9620dfb3cde9a68",
+      "sha256": "46fe4b5b322c4b8afe91c264f120a2b4e6dc3c4f9c8ba4f719cc5479a495beb2",
       "from": "hardware/shared/lib/tzdm-osc.kicad_sym",
       "source_sha256": "54b14166dc2f4b27cac79dc7a37c57f27c691c01e1b40bde446fda3f0e7d4fb4",
       "change": "selected symbols, library name; regulator, one-shot, double diode and button symbols drawn by library.py",
-      "pot_symbol": {
-        "from": "hardware/shared/lib/tzdm-scopes.kicad_sym",
-        "source_sha256": "0cf9823e970cd1b08525956f82442df23aab8a7f0967d28c477d671d63d670f2"
+      "other_symbols": {
+        "tzdm-ar": {
+          "symbols": [
+            "LM13700",
+            "BCM857BS",
+            "PTL30"
+          ],
+          "from": "hardware/shared/lib/tzdm-ar.kicad_sym",
+          "source_sha256": "3cc2d73f18602e0ce48a28d519a5c0a8991a3a13a4f9f9cb7c95b1e329a061f2"
+        },
+        "tzdm-fold": {
+          "symbols": [
+            "BAV99"
+          ],
+          "from": "hardware/shared/lib/tzdm-fold.kicad_sym",
+          "source_sha256": "09261a07296fc98de7861b73989de18a8984d270f2a59d1a0fc58382b1190246"
+        }
       }
     },
     "tzdm-sh.pretty/C_0603_1608Metric.kicad_mod": {
@@ -194,24 +230,15 @@
       "source_sha256": "e38127b390506ddb3100d421258126fb2d9695c9b04b113fb991391159f6094c",
       "change": "none"
     },
-    "tzdm-sh.pretty/IDC-Header_2x05_XUNPU_Vertical.kicad_mod": {
-      "sha256": "f0fa4189a6c5cea89c0cb2e1056dcc4beaae7fcf7de52369c89c755c7fe2308f",
-      "from": "hardware/shared/lib/tzdm-osc.pretty/IDC-Header_2x05_XUNPU_Vertical.kicad_mod",
-      "source_sha256": "31e89293955a79d2f8daed87bd4b6e3bc1f880f8b85807124df7347990efe405",
-      "change": "library name only"
+    "tzdm-sh.pretty/IDC-Header_2x05_P2.54mm_Vertical_SMD_XFCN_BH254VS-10P.kicad_mod": {
+      "sha256": "f4014e4634d3f63c7c87ebd253150c66666024ee5978ddf2050a7057e800681c",
+      "generated_by": "hardware/shared/gen/library.py"
     },
     "tzdm-sh.pretty/Jack_3.5mm_QingPu_WQP518MA.kicad_mod": {
       "sha256": "dadce1db5bea4813f591af62e0b08e65352234dd0e0a60d1dd3fef179db1a30a",
       "from": "hardware/shared/lib/tzdm-osc.pretty/Jack_3.5mm_QingPu_WQP518MA.kicad_mod",
       "source_sha256": "c1be6dbc50b93a563e72c93702b9e8fa9f8c4e79a4a4127b004f21c2d41262fd",
       "change": "library name only"
-    },
-    "tzdm-sh.pretty/Potentiometer_Alpha_RV09AF-40.kicad_mod": {
-      "sha256": "b03cdc2cf4cfc1f59d42e065d9f678d44c6ad46328095ec2fd5a560669cd58e4",
-      "from": "hardware/shared/lib/tzdm-scopes.pretty/Potentiometer_Alpha_RV09AF-40.kicad_mod",
-      "source_sha256": "17e89c0b754e4005d2646518f010be8e9b5716042525d7c0817bce1216d5d9ef",
-      "change": "library name only",
-      "repository": "https://github.com/Takazudo/tzdm-scopes"
     },
     "tzdm-sh.pretty/R_0603_1608Metric.kicad_mod": {
       "sha256": "9acc5538673e3ac852bfe5f2efde728fc10f86c75c942187e18ef2d09bda20f8",
@@ -243,9 +270,23 @@
       "source_sha256": "5c50dcd28e0b0edb897c0a51c52baebad94478e8aba827bf6e32d2df11aa2148",
       "change": "library name only"
     },
+    "tzdm-sh.pretty/SOT-363_SC-70-6.kicad_mod": {
+      "sha256": "ba774725a5be5f88d2f967e026feefcf9fde270845e8a79577a98299b72e82b4",
+      "from": "hardware/shared/lib/tzdm-ar.pretty/SOT-363_SC-70-6.kicad_mod",
+      "source_sha256": "b0776937e4298c1c987dc8c01dd1cfdef2a9e92d8eb32b0b6b3394fd729759bf",
+      "change": "library name only",
+      "repository": "https://github.com/Takazudo/tzdm-ar"
+    },
     "tzdm-sh.pretty/SW_CK_PTS645_SMTR92.kicad_mod": {
       "sha256": "42f2108e976e66b4c59d1d183aa688eefc1dc0b3484b788101396babe419b609",
       "generated_by": "hardware/shared/gen/library.py"
+    },
+    "tzdm-sh.pretty/Slider_Bourns_PTL30.kicad_mod": {
+      "sha256": "748f0809c41aed2035e5196b199ca4d5e988773ff2fdb796e2415512153b9756",
+      "from": "hardware/shared/lib/tzdm-ar.pretty/Slider_Bourns_PTL30.kicad_mod",
+      "source_sha256": "58e8c2a17af27ac6381054342b5e49b5f24b854655c040f3ae4a4ff57fbb428d",
+      "change": "library name only",
+      "repository": "https://github.com/Takazudo/tzdm-ar"
     },
     "tzdm-sh.pretty/TSSOP-14_4.4x5mm_P0.65mm.kicad_mod": {
       "sha256": "2cd0e89b4ac2921b9848543797dfa53abeac7d0c906b0651479d4864874a4e2c",

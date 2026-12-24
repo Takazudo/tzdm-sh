@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-ptl30-10r0-103b2-exact-orderable-identity",
+      "record_id": "rec-ptl30-10r0-103b2",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "The manufacturer document states these facts for the exact part.",
+      "fact_ids": [
+        "fact-ptl30-10r0-103b2-manufacturer",
+        "fact-ptl30-10r0-103b2-orderable-identity",
+        "fact-ptl30-10r0-103b2-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ptl30-10r0-103b2-electrical-limits",
+      "record_id": "rec-ptl30-10r0-103b2",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "The manufacturer document states these facts for the exact part.",
+      "fact_ids": [
+        "fact-ptl30-10r0-103b2-ratings",
+        "fact-ptl30-10r0-103b2-end-resistance",
+        "fact-ptl30-10r0-103b2-lamp"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ptl30-10r0-103b2-pinout",
+      "record_id": "rec-ptl30-10r0-103b2",
+      "domain": "pinout",
+      "status": "OPEN",
+      "reason": "The data sheet prints no polarity for the lamp and nothing about terminal B.",
+      "fact_ids": [
+        "fact-ptl30-10r0-103b2-pinout",
+        "fact-ptl30-10r0-103b2-lamp-pins"
+      ],
+      "blocking_fact_ids": [
+        "fact-ptl30-10r0-103b2-lamp-pins"
+      ]
+    },
+    {
+      "coverage_id": "cov-ptl30-10r0-103b2-package-and-land",
+      "record_id": "rec-ptl30-10r0-103b2",
+      "domain": "package and land",
+      "status": "OPEN",
+      "reason": "The hole pattern is read from the drawing. Try a real part in the holes before boards are ordered.",
+      "fact_ids": [
+        "fact-ptl30-10r0-103b2-body",
+        "fact-ptl30-10r0-103b2-pcb-layout",
+        "fact-ptl30-10r0-103b2-washing"
+      ],
+      "blocking_fact_ids": [
+        "fact-ptl30-10r0-103b2-pcb-layout"
+      ]
+    },
+    {
+      "coverage_id": "cov-ptl30-10r0-103b2-project-operating-point",
+      "record_id": "rec-ptl30-10r0-103b2",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "The values are calculated or simulated. No board of this design has been built or measured.",
+      "fact_ids": [
+        "fact-ptl30-10r0-103b2-application"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ptl30-10r0-103b2-procurement",
+      "record_id": "rec-ptl30-10r0-103b2",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Nothing is ordered or allocated. Stock is a dated observation.",
+      "fact_ids": [
+        "fact-ptl30-10r0-103b2-procurement",
+        "fact-ptl30-10r0-103b2-assembly"
+      ],
+      "blocking_fact_ids": [
+        "fact-ptl30-10r0-103b2-procurement",
+        "fact-ptl30-10r0-103b2-assembly"
+      ]
+    },
+    {
+      "coverage_id": "cov-ptl30-10r0-103b2-mechanical-fit",
+      "record_id": "rec-ptl30-10r0-103b2",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No assembled board exists.",
+      "fact_ids": [
+        "fact-ptl30-10r0-103b2-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-ptl30-10r0-103b2-mechanical-fit"
+      ]
+    }
+  ]
+}

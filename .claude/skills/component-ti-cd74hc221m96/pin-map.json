@@ -33,7 +33,7 @@
           "name": "1Q inverted",
           "footprint_pad": "4",
           "function": "inverted output 1, open",
-          "net": "U5: no connection"
+          "net": "U5: unconnected"
         },
         {
           "symbol_pin": "5",
@@ -89,7 +89,7 @@
           "name": "2Q inverted",
           "footprint_pad": "12",
           "function": "inverted output 2, open",
-          "net": "U5: no connection"
+          "net": "U5: unconnected"
         },
         {
           "symbol_pin": "13",

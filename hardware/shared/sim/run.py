@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Simulate and calculate the sample and hold, and write results.json.
 
-    python3 hardware/shared/sim/run.py            # fetch the TI model if needed, run every gate, write results.json
+    python3 hardware/shared/sim/run.py            # fetch the vendor models if needed, run every gate, write results.json
     python3 hardware/shared/sim/run.py --check    # offline: the recorded results belong to the current circuit
 
 ngspice runs two decks that are built from gen/spec.py: the signal path with the TI op amp model and a simple switch model,
-and the control path up to the inputs of the one-shot. The one-shot is a rule in Python with the thresholds and the pulse
-width of its data sheet. TI's licence does not allow redistribution, so the op amp model stays in the git-ignored cache and
-only its URL and hashes are recorded here. Needs ngspice 42.
+and the control path up to the inputs of the one-shot. The speed and the reach of SLEW use the vendor model of the LM13700 with a simple op amp; every
+other run uses the law of its data sheet, I = IABC x tanh(V / 51.4 mV), which converges far better. The one-shot is a rule in Python with the thresholds and the pulse
+width of its data sheet. The vendor licences do not allow redistribution, so the models stay in the git-ignored cache and
+only their URLs and hashes are recorded here. Needs ngspice 42.
 """
 from __future__ import annotations
 
@@ -32,17 +33,38 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path[:0] = [str(HERE.parent / 'gen'), str(HERE)]
 import spec  # noqa: E402
-from verify import BUTTON, COMPARATOR, ONESHOT, OPA, OPA_VM, OPA_VP, REG, SERIES, SWITCH  # noqa: E402
+from verify import BUTTON, COMPARATOR, ONESHOT, OPA, OPA_VM, OPA_VP, OTA, PAIR, REG, SERIES, SLIDER, SWITCH  # noqa: E402
 
 RESULTS = HERE / 'results.json'
 CACHE = ROOT / '.circuit-cache/models/SBOMA34'
+OTA_CACHE = ROOT / '.circuit-cache/models/LM13700'
 MODEL = {'part': 'OPA4197IPWR (the model covers OPAx197)', 'title': 'TI OPAx197 PSpice Model (Rev. D), Final 1.3',
          'url': 'https://www.ti.com/lit/zip/SBOMA34',
          'zip_sha256': '9e55fcaa23d54cee025dda3fa9872b11c41c531f82e0802c2b93d51e943666e5',
          'file': 'OPAx197.LIB', 'file_sha256': 'fc5b020e63346e511bd808bf41c856b0150b000bcf8a41fe00eeececb1f422a5'}
+OTA_MODEL = {'part': 'LM13700MX/NOPB', 'title': 'National Semiconductor LM13700 model, copy in Takazudo/zudo-osc-hole-field',
+             'url': 'https://raw.githubusercontent.com/Takazudo/zudo-osc-hole-field/f0d2a768dd39ee04a81b7d758b6b84bf25c6390f/design/spec/modules/spice/filter-model/LM13700.MOD',
+             'sha256': '666df501773da5e65f7fd3b3c806b2c1ae7770784685dd8191a9df33b382f390'}
 # The model's noise generators have zero DC, AC and transient output but stall ngspice's operating point search.
 NOISE = re.compile(r'(?s)\.SUBCKT VNSE_OPAx197 1 2 PARAMS: FLW=0\.1 GLF=0\.1352 RNV=35\.8\n.*?\.ENDS  VNSE_OPAx197')
 NOISELESS = '.SUBCKT VNSE_OPAx197 1 2 PARAMS: FLW=0.1 GLF=0.1352 RNV=35.8\nVNOISELESS 1 2 0\n.ENDS  VNSE_OPAx197'
+
+# OPA4197 data sheet: 10 MHz, 120 dB, 20 V/us, output to 0.2 V from the rails, 65 mA, 1.6 pF differential and 6.4 pF common-mode input capacitance.
+SIMPLE = '''.subckt SIMPLE p n vp vm o
+CD p n 1.6p
+CP p 0 6.4p
+CN n 0 6.4p
+G1 0 x value={limit(1e-3*(v(p)-v(n))*62.83, 1.99e-2, -1.99e-2)}
+R1 x 0 15.9Meg
+C1 x 0 1n
+D1 x hi DCL
+D2 lo x DCL
+BH hi 0 V=max(v(vp)-0.9,(v(vp)+v(vm))/2)
+BL lo 0 V=min(v(vm)+0.9,(v(vp)+v(vm))/2)
+.model DCL D (IS=1e-14 N=1)
+B2 y 0 V=v(x)
+R2 y o 50
+.ends'''
 
 # OPA4197 limits at 25 C (SBOS737C). IB_TYP and IB_MAX are the PW package row.
 VOS_MAX, IB_TYP, IB_MAX, CMRR_MIN = 100e-6, 5e-12, 20e-12, 1e-6
@@ -67,8 +89,14 @@ VOH_DROP = 0.1 + 0.855                    # VOH at light load and the BAV70 forw
 REG_A, REG_MIN_IN, REG_THETA = 6e-3, 7.0, 115          # UA78L05: bias current maximum, recommended minimum input, SOIC-8 K/W
 BAT54_A, LM393_LOW = 200e-3, -0.3         # clamp rating; lowest allowed comparator input
 CABLES = (0, 100e-12, 330e-12, 1e-9, 3.3e-9, 10e-9)
-POT, POT_TOL = 1e6, 0.3                   # Alpha RV09AF 1 Mohm: +/-30 %, 5 ohm or less left at the end stop
-SETTINGS = {'minimum': 0.0, 'maximum': POT, 'maximum, pot +30 %': POT * (1 + POT_TOL)}
+SLIDER_TOL, SLIDER_END = 0.2, 20.0        # Bourns PTL: +/-20 %, 20 ohm at most left at the end stop
+SETTINGS = {'minimum': 0.0, 'middle': 0.5, 'maximum': 1.0}
+# LM13700 (SNOSBW2F), 25 C: peak output current 350 to 650 uA at a bias of 500 uA; input offset; input bias current; open loop bandwidth
+OTA_PEAK, OTA_VOS, OTA_IB, OTA_POLE = (0.7, 1.3), 4e-3, 5e-6, 2e6
+OTA_LEAK = {'typical': 0.2e-9, 'data sheet limit': 100e-9}
+THERMAL = 0.0514                          # 2 kT/q
+OPA_GAIN = 1e6                            # 120 dB minimum at the outputs used here
+HFE = 200                                 # BCM857BS minimum
 PULSE_AT = 1e-3
 MODELS = ('diodes.lib', 'run.py')
 
@@ -81,7 +109,7 @@ def circuit_digest() -> str:
     """Hash of everything the results are built from: values, nets, models and this script."""
     parts = {r: p['value'] for r, p in spec.placed().items()}
     nets = sorted((r, p, n or '') for (r, p), n in spec.nets().items())
-    return sha(json.dumps([parts, nets, MODEL['file_sha256'], *(sha((HERE / f).read_bytes()) for f in MODELS)]).encode())
+    return sha(json.dumps([parts, nets, MODEL['file_sha256'], OTA_MODEL['sha256'], *(sha((HERE / f).read_bytes()) for f in MODELS)]).encode())
 
 
 def model() -> Path:
@@ -107,6 +135,19 @@ def model() -> Path:
     return out
 
 
+def ota_model() -> Path:
+    path = OTA_CACHE / 'LM13700.MOD'
+    if not path.exists():
+        OTA_CACHE.mkdir(parents=True, exist_ok=True)
+        data = urllib.request.urlopen(urllib.request.Request(OTA_MODEL['url'], headers={'User-Agent': 'Mozilla/5.0'}), timeout=60).read()
+        if sha(data) == OTA_MODEL['sha256']:
+            path.write_bytes(data.replace(b'\r\n', b'\n'))
+            (OTA_CACHE / 'original').write_bytes(data)
+    if sha((OTA_CACHE / 'original').read_bytes()) != OTA_MODEL['sha256']:
+        raise SystemExit('NOT RUN: the LM13700 model differs from the recorded hash')
+    return path
+
+
 def node(net: str | None) -> str:
     return '0' if net == spec.GND else re.sub(r'\W+', '_', net or 'nc').strip('_').lower()
 
@@ -118,21 +159,29 @@ def value(text: str) -> float:
 
 VALUES = {ref: value(p['value']) for ref, p in spec.placed().items() if ref[0] in 'RC' and ref[1].isdigit()}
 AT = {pin: node(net) for pin, net in spec.nets().items()}
-IN, IN_BUF, HOLD, HELD, SLEW, OUT = AT['J2', 'T'], AT['U2', '1'], AT['U3', '2'], AT['U2', '7'], AT['RV1', '2'], AT['J3', 'T']
-DRIVES = {'IN': ('1', IN_BUF), 'HOLD': ('7', HELD), 'OUT': ('8', AT['U2', '8'])}
+IN, IN_BUF, HOLD, HELD, SLEW, OUT = AT['J2', 'T'], AT['U2', '1'], AT['U3', '2'], AT['U2', '7'], AT['C11', '1'], AT['J3', 'T']
+BEFORE = {IN, AT['U2', '3'], AT['U3', '3'], HOLD}      # nets before the held value
+DRIVES = {'IN': ('1', IN_BUF), 'HOLD': ('7', HELD), 'OUT': ('8', AT['U2', '8']), 'SLEW': ('14', AT['U2', '14'])}
 
 
-def signal_deck(library: Path, control: str, vin='DC 0', gate='DC 0', rail=12.0, ron=RON_MAX, pot=0.0, load=(100e3, 0), loop=None, extra=()) -> str:
-    """The signal and power sheets. gate: voltage at SEL1; load: (ohm, farad) at OUT; loop: amplifier that gets the loop-gain injection sources."""
+def signal_deck(library: Path, control: str, vin='DC 0', gate='DC 0', rail=12.0, ron=RON_MAX, travel=0.0, load=(100e3, 0), loop=None, vendor=False, sampling=False,
+                slider=1.0, extra=()) -> str:
+    """The signal and power sheets. gate: voltage at SEL1; travel: 0 with the slider down, the fastest, to 1; load: (ohm, farad) at OUT; loop:
+    amplifier that gets the loop-gain injection sources; vendor: the vendor model of the LM13700 half that makes the slew current; slider: factor
+    on the resistance of the slider. With the vendor model vin is the held value itself, the parts before it are left out,
+    and the op amps are SIMPLE: together with TI's model ngspice finds no starting point.
+    sampling: only the parts up to the held value, for the runs that do not look further."""
     lines = ['* tzdm-sh signal path', f'.include "{library}"', f'.include "{HERE / "diodes.lib"}"',
              # Gear: trapezoidal integration collapses on the model's 1 F internal nodes (found in tzdm-ao).
              '.options method=gear abstol=1e-12', f'.model S_TMUX SW (VT={SEL_HIGH / 2:g} VH=0.1 RON={ron:g} ROFF=1e15)',
-             f'VIN {IN} 0 {vin}', f'VSEL {AT["U3", "1"]} 0 {gate}', f'RLOAD {OUT} 0 {load[0]:g}', *extra]
+             f'.param HFE={HFE}', '.model D_BIAS D (IS=1e-14 N=1 CJO=5p)', f'V5 {node(spec.P5V)} 0 DC 5', *([f'.include "{ota_model()}"', SIMPLE, '.options cshunt=1e-15 rshunt=1e13'] if vendor else []),
+             f'VIN {HELD if vendor else IN} 0 {vin}', f'VSEL {AT["U3", "1"]} 0 {gate}', f'RLOAD {OUT} 0 {load[0]:g}', *extra]
     if load[1]:
         lines.append(f'CLOAD {OUT} 0 {load[1]:g}')
     for ref, p in spec.placed().items():
         kind, at = p['MPN'], lambda pin: AT[ref, pin]
-        if p['sheet'] not in ('signal', 'power') or kind == 'WQP518MA':
+        near = BEFORE & {n for (r, _), n in AT.items() if r == ref}
+        if p['sheet'] not in ('signal', 'power') or kind == 'WQP518MA' or (p['sheet'] == 'signal' and ref != 'U2' and (near if vendor else sampling and not near and ref != 'R4')):
             continue
         if ref == 'P1':
             lines += [f'VRAIL{pin} {at(pin)} 0 DC {dc}' for pin, dc in (('9', rail), ('1', -rail))]
@@ -141,9 +190,11 @@ def signal_deck(library: Path, control: str, vin='DC 0', gate='DC 0', rail=12.0,
             lines += [f'S1 {s} {d} {sel} 0 S_TMUX', f'CDS {s} {d} {CDS_OFF:g}']
         elif kind == 'OPA4197IPWR':
             for s, (o, i, q) in OPA.items():
+                if (vendor or sampling) and (at(o) in (IN_BUF, HELD)) == vendor:
+                    continue
                 own = f'{at(o)}_amp' if loop and o == DRIVES[loop][0] else None
                 # Seen from the output, the follower's own feedback must also start behind the injection point.
-                lines.append(f'X{s} {at(q)} {at(i)} {at(OPA_VP)} {at(OPA_VM)} {own or at(o)} OPAx197')
+                lines.append(f'X{s} {at(q)} {at(i)} {at(OPA_VP)} {at(OPA_VM)} {own or at(o)} {"SIMPLE" if vendor else "OPAx197"}')
                 if own:
                     lines += [f'VINJ {own} {at(o)} DC 0 AC 1', f'IINJ 0 {at(o)} DC 0 AC 0']
         elif kind == 'BAV199-7-F':
@@ -154,7 +205,23 @@ def signal_deck(library: Path, control: str, vin='DC 0', gate='DC 0', rail=12.0,
         elif kind == '1206L016WR':
             lines.append(f'R{ref} {at("1")} {at("2")} {FUSE_R}')
         elif ref == 'RV1':
-            lines += [f'RV1A {at("1")} {at("2")} {max(pot, 0.01):g}', f'RV1B {at("2")} {at("3")} 0.01']
+            total = value(p['value'].split()[0]) * slider
+            low, wiper, high = (at(SLIDER[k]) for k in ('low', 'wiper', 'high'))
+            lines += [f'RV1A {low} {wiper} {max(total * travel, SLIDER_END):g}', f'RV1B {wiper} {high} {max(total * (1 - travel), SLIDER_END):g}',
+                      f'VLAMP {at(SLIDER["lamp-a"])} lamp DC 0', f'DRV1 lamp {at(SLIDER["lamp-k"])} D_LAMP']
+        elif kind == 'BAV99,215':
+            lines += [f'D{ref}A {at("1")} {at("3")} D_BAV99_TYP', f'D{ref}B {at("3")} {at("2")} D_BAV99_TYP']
+        elif kind == 'BCM857BS,115':
+            lines += [f'Q{ref}{n} {at(c)} {at(b)} {at(e)} Q_BCM857BS' for n, (b, e, c) in PAIR.items()]
+        elif kind == 'LM13700MX/NOPB':
+            for n, h in OTA.items():
+                bias, plus, minus, out = (at(h[k]) for k in ('bias', 'plus', 'minus', 'out'))
+                if vendor and n == 1:
+                    lines += [f'X{ref} {bias} nd {plus} {minus} {out} {node(spec.VEE)} nb ne {node(spec.VCC)} LM13700/NS', *(f'RN{x} {x} 0 1G' for x in ('nd', 'nb', 'ne'))]
+                    continue
+                lines += [f'VB{n} {bias} b{n} DC 0', f'DB{n}A b{n} c{n} D_BIAS', f'DB{n}B c{n} {node(spec.VEE)} D_BIAS',
+                          f'ED{n} d{n} 0 {plus} {minus} 1', f'RD{n} d{n} f{n} 1k', f'CD{n} f{n} 0 {1 / (2 * math.pi * OTA_POLE * 1e3):g}',
+                          f'BO{n} 0 {out} I=i(VB{n})*tanh(v(f{n})/{THERMAL})', f'CO{n} {out} 0 8p', f'DO{n}A {out} {node(spec.VCC)} D_BIAS', f'DO{n}B {node(spec.VEE)} {out} D_BIAS']
         else:
             lines.append(f'{ref} {at("1")} {at("2")} {VALUES[ref]:g}')
     return '\n'.join([*lines, '.control', 'set numdgt=12', control, '.endc', '.end']) + '\n'
@@ -242,28 +309,36 @@ def sampled(library, before: float, after: float, width: float, **kw):
     """Hold a first value, change IN, then take one sample: (error when the switch opens, peak switch current, OUT long after it)."""
     start, second = 0.2e-3, 1.2e-3
     rows = transient(lambda control, **k: signal_deck(library, control, vin=pwl((0, before), (0.9e-3, before), (0.901e-3, after)),
-                                                      gate=sel((start, 0.4e-3), (second, width)), **k),
+                                                      gate=sel((start, 0.4e-3), (second, width)), sampling=True, **k),
                      second + width + 0.1e-3, (IN_BUF, HOLD, AT['U3', '3']), 1e-6, **kw)
     buffered, hold, source = when(rows, second + width)[1:]
     current = max(abs(r[3] - r[1]) for r in rows if r[0] > 1e-6) / VALUES['R4']
     return hold - buffered, current
 
 
-def slew_time(library, pot: float) -> float:
-    """10 to 90 % time at OUT after the held value steps by 10 V."""
-    tau = (VALUES['R5'] + pot) * sum(VALUES[f'C{n}'] for n in range(11, 14))
-    stop = 2e-3 + 6 * tau
-    rows = transient(lambda control, **k: signal_deck(library, control, vin=pwl((0, 0), (1e-3, 0), (1.001e-3, 10)), gate='DC 4', **k),
-                     stop, (OUT,), max(2e-6, tau / 200), pot=pot)
-    cross = lambda level: next(b[0] - (b[1] - level) / (b[1] - a[1]) * (b[0] - a[0]) for a, b in zip(rows, rows[1:]) if b[1] >= level)
-    return cross(9) - cross(1)
+def slew(library, travel: float, before=0.0, after=10.0, **kw):
+    """(10 to 90 % time at OUT, overshoot, error at the end) after the held value steps, with the vendor model of the LM13700."""
+    expected = 1.2e-3 * 1300 ** travel * abs(after - before) / 10      # only to choose the length of the run
+    start, sign = 1e-3, 1 if after > before else -1
+    stop = start + 4 * expected + 1e-3
+    rows = transient(lambda control, **k: signal_deck(library, control, vin=pwl((0, before), (start, before), (start + 1e-6, after)), gate='DC 4', vendor=True, **k),
+                     stop, (OUT,), stop / 1500, travel=travel, **kw)
+    cross = lambda share: next(b[0] - (b[1] - before - share * (after - before)) / (b[1] - a[1]) * (b[0] - a[0]) for a, b in zip(rows, rows[1:])
+                               if sign * (b[1] - before - share * (after - before)) >= 0)
+    return cross(0.9) - cross(0.1), max(sign * (r[1] - after) for r in rows), abs(rows[-1][1] - after)
 
 
-def loop_gain(library, name: str, **kw):
+def lamp(library, volts: float) -> float:
+    """Current in the lamp of the slider, with a steady value at IN."""
+    build = lambda control, **k: signal_deck(library, control, vin=f'DC {volts:g}', gate='DC 4', **k)
+    return transient(build, 60e-3, ('i(vlamp)',), 50e-6)[-1][1]
+
+
+def loop_gain(library, name: str, start=100, **kw):
     """(phase margin, crossover) by Middlebrook's double injection at the amplifier output."""
     d = DRIVES[name][1]
-    control = (f'ac dec 100 100 100meg\nlet tv=-v({d}_amp)/v({d})\nwrdata out1 tv\n'
-               f'alter vinj ac=0\nalter iinj ac=1\nac dec 100 100 100meg\nlet ti=-i(vinj)/(i(vinj)+1)\nwrdata out2 ti')
+    control = (f'ac dec 100 {start} 100meg\nlet tv=-v({d}_amp)/v({d})\nwrdata out1 tv\n'
+               f'alter vinj ac=0\nalter iinj ac=1\nac dec 100 {start} 100meg\nlet ti=-i(vinj)/(i(vinj)+1)\nwrdata out2 ti')
     v, i = spice(signal_deck(library, control, loop=name, **kw))
     phase, last = 0.0, None
     for (f, a, b), (_, c, e) in zip(v, i):
@@ -276,10 +351,10 @@ def loop_gain(library, name: str, **kw):
     raise RuntimeError('no crossover')
 
 
-def feedthrough(library) -> list[float]:
-    """Hold capacitors and OUT for a 10 V, 1 kHz sine at IN with the switch open and SLEW at its fastest."""
-    rows = spice(signal_deck(library, f'ac lin 1 1k 1k\nwrdata out v({HOLD}) v({OUT})', vin='DC 0 AC 10', extra=(f'RHOLD {HOLD} 0 1e13',)))[0]
-    return [abs(complex(*rows[0][i:i + 2])) for i in (1, 4)]
+def feedthrough(library) -> float:
+    """Hold capacitors for a 10 V, 1 kHz sine at IN with the switch open."""
+    rows = spice(signal_deck(library, f'ac lin 1 1k 1k\nwrdata out v({HOLD})', vin='DC 0 AC 10', sampling=True, extra=(f'RHOLD {HOLD} 0 1e13',)))[0]
+    return abs(complex(*rows[0][1:3]))
 
 
 def shorted(library, volts: float):
@@ -364,8 +439,8 @@ def gates(library: Path | None) -> dict:
          note='K of 0.64 to 0.795 covers all four curves of the data sheet figure, which do not name their capacitors; the 10 % of the table is added to both ends.')
     level = 4.4 - VOH_DROP + 0.1
     gate('Level at SEL1 during the pulse, calculated', f'{SEL_HIGH:g} V or more', f'{level:.2f} V', level >= SEL_HIGH, note='At a 4.5 V supply.')
-    errors = {'op amp offsets, three': 3 * VOS_MAX, 'common-mode rejection, three amplifiers over 10 V': 3 * 10 * CMRR_MIN,
-              'clamp leakage in the 4.7 k': CLAMP_LEAK * VALUES['R3'], 'bias current in the SLEW pot at maximum': IB_MAX * (POT * (1 + POT_TOL) + VALUES['R5']),
+    errors = {'op amp offsets, four': 4 * VOS_MAX, 'common-mode rejection, four amplifiers over 10 V': 4 * 10 * CMRR_MIN,
+              'clamp leakage in the 4.7 k': CLAMP_LEAK * VALUES['R3'], 'offset and bias current of the LM13700 behind the steering amplifier': (OTA_VOS + OTA_IB * VALUES['R21']) * (VALUES['R20'] / VALUES['R21'] + 1) / OPA_GAIN,
               'bias current in the 4.7 k and the 10 k': IB_MAX * (VALUES['R3'] + VALUES['R7'])}
     total = sum(errors.values())
     hold = VALUES['C9'] + VALUES['C10']
@@ -386,13 +461,16 @@ def gates(library: Path | None) -> dict:
             'capacitor insulation limit, 25 C, 10 V held': round(2 * volts / CAP_OHM / hold * 1e3)}}
     report |= control_gates(gate)
     load_5v = {'one-shot, 85 C limit': 80e-6, 'comparator pull-up': 5.25 / VALUES['R11'], 'threshold divider': 5.25 / (VALUES['R12'] + VALUES['R13']),
-               'timing resistors': 2 * 5.25 / VALUES['R16'], 'switch pull-down': 5.25 / VALUES['R18'], 'button': 5.25 / (VALUES['R14'] + VALUES['R15'])}
+               'timing resistors': 2 * 5.25 / VALUES['R16'], 'switch pull-down': 5.25 / VALUES['R18'], 'button': 5.25 / (VALUES['R14'] + VALUES['R15']),
+               'SLEW speed at its fastest': 2 * 1.3 * 4.6 / VALUES['R23']}
     load = sum(load_5v.values())
     spice_gates = {
         'step': ('Sampling a 10 V step, shortest pulse, highest switch resistance at 25 C', 'within 0.5 mV when the switch opens'),
         'current': ('Peak switch current, 20 V step', '25 mA or less'),
-        'feed': ('Feedthrough of a 10 V, 1 kHz sine at IN while holding', '1 mV or less at OUT'),
-        'slew': ('SLEW 10 to 90 %, nominal pot', '1.5 ms or less at minimum, 0.5 to 0.8 s at maximum'),
+        'feed': ('Feedthrough of a 10 V, 1 kHz sine at IN while holding', '1 mV or less on the hold capacitors'),
+        'slew': ('SLEW 10 to 90 % of a 10 V step, vendor model of the LM13700', '1.5 ms or less at minimum, 1 to 3 s at maximum, overshoot 1 mV or less'),
+        'reach': ('SLEW between -10 and +10 V at 11.4 V rails', 'ends within 1 mV'),
+        'lamp': ('Lamp in the slider', '0.5 to 1.5 mA at +5 V, more at +10 V, dark at 0 V and below'),
         'loop': ('Loop phase margin, each amplifier, OUT with 0 to 10 nF', '45 degrees or more'),
         'short': ('OUT shorted to GND', f'held value moves by 0.1 mV or less; 1 k below {R_1206_W} W'),
         'range': ('Range, +/-10 V at 11.4 V rails', 'sampling error 1 mV or less'),
@@ -412,14 +490,21 @@ def gates(library: Path | None) -> dict:
         jobs['range', b] = pool.submit(sampled, library, 0, b, pulse_width(K_NOMINAL), rail=11.4)
         jobs['short', b] = pool.submit(shorted, library, b)
     jobs['feed'] = pool.submit(feedthrough, library)
-    for name, pot in SETTINGS.items():
-        jobs['slew', name] = pool.submit(slew_time, library, pot)
+    for name, travel in SETTINGS.items():
+        jobs['slew', name] = pool.submit(slew, library, travel)
+    for name, factor in (('slider +20 %', 1 + SLIDER_TOL), ('slider -20 %', 1 - SLIDER_TOL)):
+        jobs['slider', name] = pool.submit(slew, library, 1.0, slider=factor)
+    for a, b in ((-10, 10), (10, -10)):
+        jobs['reach', b] = pool.submit(slew, library, 0.5, a, b, rail=11.4)
+    for volts in (-10, 0, 1, 5, 10):
+        jobs['lamp', volts] = pool.submit(lamp, library, volts)
     for cable in CABLES:
         jobs['loop', 'OUT', f'{cable * 1e9:g} nF at OUT'] = pool.submit(loop_gain, library, 'OUT', gate='DC 4', load=(100e3, cable))
     for state, level_ in (('switch closed', 'DC 4'), ('switch open', 'DC 0')):
-        jobs['loop', 'IN', state] = pool.submit(loop_gain, library, 'IN', gate=level_, ron=RON_MIN, extra=(f'RHOLD {HOLD} 0 1e13',))
-    for name, pot in SETTINGS.items():
-        jobs['loop', 'HOLD', f'SLEW at {name}'] = pool.submit(loop_gain, library, 'HOLD', gate='DC 4', pot=pot)
+        jobs['loop', 'IN', state] = pool.submit(loop_gain, library, 'IN', gate=level_, ron=RON_MIN, sampling=True, extra=(f'RHOLD {HOLD} 0 1e13',))
+    for name, travel in (*SETTINGS.items(), ('a quarter', 0.25), ('three quarters', 0.75)):
+        jobs['loop', 'SLEW', f'slider at {name}'] = pool.submit(loop_gain, library, 'SLEW', gate='DC 4', travel=travel, start=10)
+    jobs['loop', 'HOLD', 'switch closed'] = pool.submit(loop_gain, library, 'HOLD', gate='DC 4')
     for rail in (11.4, 12.0, 12.6):
         jobs['supplies', rail] = pool.submit(supplies, library, rail)
     r = {k if isinstance(k, tuple) else (k,): j.result() for k, j in jobs.items()}
@@ -431,17 +516,29 @@ def gates(library: Path | None) -> dict:
     add('step', f'{abs(error) * 1e3:.2f} mV', abs(error) <= 0.5e-3, worst=f'{a:g} to {b:g} V, {widths[0] * 1e6:.0f} us, {RON_MAX:g} ohm, resistor +1 %, capacitors +5 %')
     peak = max(i for _, i in pick('current').values())
     add('current', f'{peak * 1e3:.1f} mA', peak <= SWITCH_A, note=f'{RON_MIN:g} ohm: the lowest reading, at -40 C.')
-    held, out = r['feed',]
-    add('feed', f'{out * 1e3:.2f} mV peak', out <= 1e-3, note=f'{held * 1e3:.2f} mV on the hold capacitors, before the slew filter. Coupling inside the switch only; the board can add to it.')
-    times = pick('slew')
-    add('slew', f'{times["minimum",] * 1e3:.2f} ms and {times["maximum",]:.2f} s', times['minimum',] <= 1.5e-3 and 0.5 <= times['maximum',] <= 0.8,
-        **{'at maximum with the pot 30 % high': f'{times["maximum, pot +30 %",]:.2f} s', 'pot tolerance': 'the 30 % of the pot moves the maximum by the same share'})
+    held = r['feed',]
+    add('feed', f'{held * 1e3:.2f} mV peak', held <= 1e-3, note='Before SLEW, which cannot make it larger. Coupling inside the switch only; the board can add to it.')
+    times, shifted = pick('slew'), pick('slider')
+    fast, middle, slow = (times[k,][0] for k in SETTINGS)
+    over = max(v[1] for v in times.values())
+    charge = VALUES['C11'] * 10 / slow * 0.8
+    add('slew', f'{fast * 1e3:.2f} ms, {middle * 1e3:.0f} ms in the middle and {slow:.2f} s; overshoot {over * 1e3:.2f} mV',
+        fast <= 1.5e-3 and 1 <= slow <= 3 and over <= 1e-3,
+        speed=f'OUT moves at a constant speed, so a step of 1 V takes a tenth of the time: {slow / 0.8 * 0.1 * 1e3:.0f} ms from end to end at maximum',
+        **{'at maximum with the slider 20 % high and low': ' and '.join(f'{v[0]:.2f} s' for v in shifted.values()),
+           'spread of the LM13700': f'its output current of {OTA_PEAK[0]:g} to {OTA_PEAK[1]:g} times the typical value divides every time by the same factor',
+           'leakage': f'The current at maximum is {charge * 1e9:.0f} nA. The LM13700 leaks {OTA_LEAK["typical"] * 1e9:g} nA typically; its limit of {OTA_LEAK["data sheet limit"] * 1e9:g} nA would make one direction '
+                      f'{100 * OTA_LEAK["data sheet limit"] / charge:.0f} % faster and the other slower'})
+    reach = max(v[2] for v in pick('reach').values())
+    add('reach', f'{reach * 1e3:.2f} mV', reach <= 1e-3, note='The data sheet guarantees +/-12 V of output at +/-15 V supplies only; at the lower supplies here it is a result of the vendor model.')
+    glow = {k[0]: v * 1e3 for k, v in pick('lamp').items()}
+    add('lamp', ', '.join(f'{v:g} V: {abs(i):.2f} mA' for v, i in glow.items()), 0.5 <= glow[5] <= 1.5 and glow[10] > glow[5] and max(glow[0], glow[-10]) < 0.02)
     margins = pick('loop')
     (name, state), (pm, fc) = min(margins.items(), key=lambda kv: kv[1][0])
     add('loop', f'{pm:.1f} degrees', pm >= 45, worst=f'{name}, {state}, crossover {fc / 1e6:.2f} MHz')
     moved, slewed, watts = (max(v) for v in zip(*pick('short').values()))
     add('short', f'{moved * 1e3:.4f} mV; {watts * 1e3:.0f} mW', moved <= 1e-4 and watts <= R_1206_W,
-        note=f'The slew capacitors move by {slewed * 1e3:.2f} mV during the short, through the input current of the overdriven output amplifier.')
+        note=f'The slew capacitor moves by {slewed * 1e3:.2f} mV during the short, through the input current of the overdriven output amplifier.')
     error = max(abs(e) for e, _ in pick('range').values())
     add('range', f'{error * 1e3:.2f} mV', error <= 1e-3)
     low, high, nominal = (r['supplies', v] for v in (11.4, 12.6, 12.0))
@@ -452,7 +549,7 @@ def gates(library: Path | None) -> dict:
     report |= {'phase margin (degrees)': {n: {s: round(v[0], 1) for (m, s), v in margins.items() if m == n} for n in DRIVES},
                'supply current at 12 V (mA)': {
                    '+12 V, op amp model typical, with the +5 V budget': round((abs(nominal['i+12']) + REG_A + load) * 1e3, 1), '-12 V, op amp model typical': round(abs(nominal['i-12']) * 1e3, 1),
-                   '+12 V, budget: data sheet maxima': round((IQ_MAX + REG_A + load + 0.8e-3 + 0.1e-3) * 1e3, 1), '-12 V, budget': round((IQ_MAX + 0.1e-3) * 1e3, 1)}}
+                   '+12 V, budget: data sheet maxima': round((IQ_MAX + REG_A + load + 0.8e-3 + 0.1e-3 + 2.6e-3 + 1.3e-3) * 1e3, 1), '-12 V, budget': round((IQ_MAX + 0.1e-3 + 2.6e-3 + 4e-3) * 1e3, 1)}}
     return {'gates': table, 'report': report}
 
 

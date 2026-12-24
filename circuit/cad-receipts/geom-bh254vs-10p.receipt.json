@@ -1,0 +1,163 @@
+{
+  "receipt_version": 1,
+  "identity": {
+    "asset_id": "geom-bh254vs-10p",
+    "record_id": "rec-bh254vs-10p",
+    "manufacturer": "XFCN",
+    "mpn": "BH254VS-10P",
+    "package": "IDC-Header_2x05_P2.54mm_Vertical_SMD_XFCN_BH254VS-10P",
+    "variant_notes": "Shrouded surface-mount header with the envelope of a mated Wurth 61201023021 cable socket; not vendor CAD"
+  },
+  "acquisition": {
+    "provider": "project-generated (hardware/shared/gen/model_geometry.py)",
+    "library_release_tag": null,
+    "source_url": null,
+    "acquired_on": null,
+    "original_filenames": [],
+    "sha256": {}
+  },
+  "representation": {
+    "files": [],
+    "formats": [
+      "features written into the variant assembly GLBs"
+    ],
+    "units": "mm (footprint frame: x right, y down; h above the mounting face)",
+    "original_paths": []
+  },
+  "fidelity": {
+    "class": "derived",
+    "reason": "Primitives from the dimensions under derivation.parameters. Features marked envelope are labelled bounding volumes. Not printed on a drawing: socket_h, bend.",
+    "evidence": [
+      "XFCN drawing BH254VS-xxP rev A1 (LCSC mirror): SHEET 1/1",
+      "Wurth Elektronik 61201023021 rev 001.001: page 1/6. The socket is a fit reference, not a fitted part."
+    ]
+  },
+  "derivation": {
+    "derived": true,
+    "input_sha256": {
+      "src-bh254vs-10p-drawing": "cf4aa8dbfa2503fd0d3f6083424dbe6158d3943d310c444a6870c591e03a82bb",
+      "src-61201023021-ds": "261f22de9c40c0fbcee220d51adb132114c6bc2d45d9c75bbb358244b5105cde",
+      "hardware/shared/lib/tzdm-sh.pretty/IDC-Header_2x05_P2.54mm_Vertical_SMD_XFCN_BH254VS-10P.kicad_mod": "f4014e4634d3f63c7c87ebd253150c66666024ee5978ddf2050a7057e800681c"
+    },
+    "tool": "hardware/shared/gen/model_geometry.py",
+    "tool_version": "committed with this receipt",
+    "parameters": {
+      "length": {
+        "value": 20.35,
+        "status": "dimensioned",
+        "locator": "XFCN top view and table, 2x05: B = 20.35 +/-0.40"
+      },
+      "width": {
+        "value": 8.9,
+        "status": "dimensioned",
+        "locator": "XFCN top view, 8.9 +/-0.15"
+      },
+      "body_h": {
+        "value": 9.05,
+        "status": "dimensioned",
+        "locator": "XFCN front view, 9.05 +/-0.15 with the stand-off dots"
+      },
+      "total_h": {
+        "value": 10.5,
+        "status": "dimensioned",
+        "locator": "XFCN end view, 10.5 +/-0.25 from the board to the rim"
+      },
+      "cavity": {
+        "value": 6.9,
+        "status": "dimensioned",
+        "locator": "XFCN front view, 6.9 +/-0.2 from the rim to the floor"
+      },
+      "lead_span": {
+        "value": 9.5,
+        "status": "dimensioned",
+        "locator": "XFCN end view, 9.5 +/-0.25 over the leads"
+      },
+      "contact": {
+        "value": 0.64,
+        "status": "dimensioned",
+        "locator": "XFCN front view, 0.64 x 0.64"
+      },
+      "pad_l": {
+        "value": 4.0,
+        "status": "dimensioned",
+        "locator": "XFCN P.C.B layout, 4.0"
+      },
+      "pad_w": {
+        "value": 1.1,
+        "status": "dimensioned",
+        "locator": "XFCN P.C.B layout, 1.1 +/-0.05"
+      },
+      "pad_span": {
+        "value": 10.5,
+        "status": "dimensioned",
+        "locator": "XFCN P.C.B layout, 10.5 over both rows"
+      },
+      "pitch": {
+        "value": 2.54,
+        "status": "dimensioned",
+        "locator": "XFCN front view and P.C.B layout, 2.54 +/-0.05"
+      },
+      "socket_length": {
+        "value": 17.38,
+        "status": "dimensioned",
+        "locator": "Wurth Open view L +/-0.15"
+      },
+      "socket_width": {
+        "value": 6.0,
+        "status": "dimensioned",
+        "locator": "Wurth bottom view 6.0 body width"
+      },
+      "socket_h": {
+        "value": 15.7,
+        "status": "scaled",
+        "locator": "Wurth Close view: body 6.9 plus strain relief 8.8 from the line work; hold +/-0.9"
+      },
+      "bend": {
+        "value": 10.0,
+        "status": "trial",
+        "locator": "UNSOURCED, project trial cable bend above the strain relief (12 worst)"
+      }
+    },
+    "output_sha256": {
+      "features (canonical JSON)": "93251be10165f0e62e1fc8ecbe9dcc3121c70dcc7237d6cd7882d9de0c126d36"
+    }
+  },
+  "cad_use": {
+    "symbol": null,
+    "footprint": "tzdm-sh:IDC-Header_2x05_P2.54mm_Vertical_SMD_XFCN_BH254VS-10P",
+    "model_path": "${KIPRJMOD}/../../shared/lib/tzdm-sh.3dshapes/IDC-Header_2x05_P2.54mm_Vertical_SMD_XFCN_BH254VS-10P.wrl",
+    "transform": {
+      "offset": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotation": [
+        "0",
+        "0",
+        "0"
+      ],
+      "scale": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "seating_plane": "h = 0 is the face of the board that the part sits on"
+  },
+  "checks": {
+    "performed": [
+      "pad positions against the footprint"
+    ],
+    "remaining_physical_checks": [
+      "side of the key slot against pin 1",
+      "height of a mated cable",
+      "force that the ten solder joints stand when the cable is pulled"
+    ]
+  },
+  "publication": {
+    "preview_selected": false,
+    "download_published": false,
+    "permitted_scope": "project-authored geometry; no vendor file copied"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-bh254vs-10p",
+      "record_id": "rec-bh254vs-10p",
+      "aliases": {
+        "mpn": [
+          "BH254VS-10P"
+        ],
+        "lcsc": [
+          "C492446"
+        ],
+        "manufacturer": [
+          "XFCN"
+        ],
+        "function": [
+          "Eurorack 10-pin power header"
+        ]
+      },
+      "positive": [
+        "check BH254VS-10P pinout",
+        "Eurorack power header BH254VS-10P",
+        "audit C492446"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

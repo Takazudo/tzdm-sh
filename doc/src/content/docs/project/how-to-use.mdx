@@ -9,17 +9,19 @@ sidebar_position: 2
 - **Random steps:** noise into IN, a clock into TRIG, OUT to the pitch of an oscillator. Use a quantizer if the notes should be in tune.
 - **A new melody from an old one:** a sequencer into IN and a slower or uneven clock into TRIG. OUT keeps some notes and skips others.
 - **Staircases:** a slow ramp or triangle into IN, a faster clock into TRIG.
-- **Glide:** turn SLEW up and the steps become slopes. With a slow clock and full SLEW, noise becomes a slowly wandering voltage.
+- **Glide:** push SLEW up and the steps become straight slopes. With a slow clock and SLEW at the top, noise becomes a slowly wandering voltage.
 - **By hand:** press SAMPLE to catch the present voltage. Without a cable in IN, a press sets OUT to 0 V.
 
-SLEW needs time to arrive: after a step, OUT is within 1 % of the new value after about two times the slew time.
+SLEW sets a speed, not a time. A step of 5 V takes five times as long as a step of 1 V, and OUT then stops exactly at the new voltage. If the next sample comes first, OUT turns and moves to that one.
+
+The lamp in the lever shows OUT: dark at 0 V and below, brighter towards +10 V.
 
 ## Audio-rate triggers make a rough, dark tone
 
 Put an oscillator into TRIG and another sound into IN. OUT becomes a staircase copy of the sound with new, often clashing overtones.
 
 - The module follows triggers up to about 3 kHz. Each sample takes up to 0.35 ms, and edges that arrive during a sample are ignored. A faster oscillator therefore gives every second or third edge.
-- SLEW fully left still smooths the steps: tones above roughly 500 Hz get quieter.
+- SLEW at the bottom still limits the speed to about 6 V per millisecond: large steps get rounded, small ones do not.
 - During each sample OUT follows IN, so a little of the original sound comes through.
 
 ## The first sample decides the output after power-on
@@ -49,13 +51,14 @@ Use a bench supply with a current limit. Stop at the first step that fails.
 | 1. Clean | Look at the hold parts and the guard ring with a magnifier | No flux and no fingerprints |
 | 2. Shorts, no power | Measure P1 pins 1 and 9 to ground, and VCC, VEE and +5 V to ground at their 10 µF capacitors | No short |
 | 3. Rails | Set ±12 V, limit 50 mA. Measure VCC and VEE at the 10 µF capacitors, and +5 V at C4 | At least 11.4 V each way, and 4.75 to 5.25 V |
-| 4. Current | Read both rails | 15 mA or less at +12 V, 6 mA or less at −12 V |
+| 4. Current | Read both rails | 21 mA or less at +12 V, 13 mA or less at −12 V |
 | 5. Pulse | Put a clock into TRIG and look at the pad marked PULSE with an oscilloscope, then press SAMPLE | One pulse of 0.20 to 0.35 ms for each edge and each press |
 | 6. Trigger levels | Raise a slow ramp at TRIG from 0 to 5 V and lower it again | A pulse near 1.8 V on the way up, none on the way down |
 | 7. Offset | Leave IN open and press SAMPLE | OUT within 1 mV of 0 V |
 | 8. Sample | Put −10, −5, +1, +5 and +10 V into IN, one after the other, and press SAMPLE each time | OUT within 1 mV of IN |
 | 9. Hold | Sample +5 V, change IN to −5 V, wait 60 seconds | OUT stays; write down the drift. 30 mV per minute is the typical data sheet value |
 | 10. Pulse feedthrough | Look at OUT at a high gain while it samples a constant voltage | Write down the step; about 0.05 mV is expected |
-| 11. Slew | Sample steps with SLEW fully left and fully right | About 0.7 ms, and 0.46 to 0.86 s |
-| 12. Button | Press SAMPLE 50 times with noise at IN | OUT changes once for each press |
-| 13. Short | Sample +10 V, connect OUT to ground for ten seconds, then remove the short | OUT returns to the same voltage without a new sample |
+| 11. Slew | Sample 0 V and +10 V in turn, with SLEW down, in the middle and up. Look at the time from 10 to 90 % | About 1.4 ms, 44 ms and 0.7 to 3.4 s, a straight line both ways |
+| 12. Lamp | Sample 0, +1, +5 and +10 V | Dark, then brighter each time. If it stays dark, look at the [hold on the lamp pins](/docs/project/next-actions/) |
+| 13. Button | Press SAMPLE 50 times with noise at IN | OUT changes once for each press |
+| 14. Short | Sample +10 V, connect OUT to ground for ten seconds, then remove the short | OUT returns to the same voltage without a new sample |

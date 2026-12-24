@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "skill": "component-ti-lm13700mx-nopb",
+  "records": [
+    {
+      "record_id": "rec-lm13700mx-nopb",
+      "line_id": "line-lm13700mx-nopb",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "LM13700MX/NOPB",
+      "manufacturer": "Texas Instruments",
+      "lcsc": "C174050",
+      "package": "SOIC-16 (D)",
+      "source_ids": [
+        "src-lm13700mx-nopb-ds",
+        "src-lm13700mx-nopb-jlcpcb",
+        "src-lm13700mx-nopb-project"
+      ],
+      "fact_ids": [
+        "fact-lm13700mx-nopb-manufacturer",
+        "fact-lm13700mx-nopb-orderable-identity",
+        "fact-lm13700mx-nopb-pinout",
+        "fact-lm13700mx-nopb-absolute-maximum",
+        "fact-lm13700mx-nopb-recommended-supply",
+        "fact-lm13700mx-nopb-thermal",
+        "fact-lm13700mx-nopb-transconductance",
+        "fact-lm13700mx-nopb-offset",
+        "fact-lm13700mx-nopb-input-currents",
+        "fact-lm13700mx-nopb-output",
+        "fact-lm13700mx-nopb-supply-current",
+        "fact-lm13700mx-nopb-bandwidth",
+        "fact-lm13700mx-nopb-noise",
+        "fact-lm13700mx-nopb-lcsc-identity",
+        "fact-lm13700mx-nopb-application",
+        "fact-lm13700mx-nopb-procurement",
+        "fact-lm13700mx-nopb-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-lm13700mx-nopb-leakage"
+      ],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

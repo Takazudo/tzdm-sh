@@ -65,7 +65,7 @@
           "name": "2",
           "footprint_pad": "2",
           "function": "terminal, no polarity",
-          "net": "C1/C4: GND, C2: VEE"
+          "net": "C1: GND, C2: VEE, C4: GND"
         }
       ],
       "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with a kicad-cli netlist export"

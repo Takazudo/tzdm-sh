@@ -247,7 +247,7 @@
       "record_id": "rec-opa4197ipwr",
       "source_id": "src-opa4197ipwr-project",
       "class": "PROJECT_STATE",
-      "value": "U2. Section A buffers IN, B buffers the hold capacitors and drives the guard ring, C drives OUT, D is a follower at GND. Placed as U2.",
+      "value": "U2. Section A buffers IN, B buffers the hold capacitors and drives the guard ring, C drives OUT, D steers the slew current until the slew capacitor has the held voltage. Placed as tzdm-sh: U2.",
       "unit": "NONE",
       "conditions": "Design choice. The calculated and simulated results are in hardware/shared/sim/results.json. No board of this design has been built.",
       "locator": "Section SHEETS: every part of this line",

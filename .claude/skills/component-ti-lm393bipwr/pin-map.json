@@ -54,7 +54,7 @@
           "name": "2OUT",
           "footprint_pad": "7",
           "function": "comparator 2 open-collector output",
-          "net": "U4: no connection"
+          "net": "U4: unconnected"
         },
         {
           "symbol_pin": "8",

@@ -6,8 +6,9 @@
     python3 library.py --check --sources DIR   # also rebuild from the checkouts and compare
 
 Most symbols, footprints and package models are copies from tzdm-osc with only the library name changed: pads and drills are
-untouched; the symbol and footprint of the pot come from tzdm-scopes in the same way. The symbols of the regulator, the one-shot, the double diode and the button and the footprint of the button are
-drawn here, and the models of the jack, the pot and the button come from model_geometry.py.
+untouched. The slider, the LM13700 and the transistor pair come from tzdm-ar and the lamp diode from tzdm-fold in the same way. The symbols
+of the regulator, the one-shot, the double diode and the button and the footprints of the button and the power header are drawn here, and the
+models of the jack, the slider, the button and the header come from model_geometry.py.
 """
 from __future__ import annotations
 
@@ -27,20 +28,22 @@ from core import block  # noqa: E402
 
 LIBDIR = HERE.parent / 'lib'
 SOURCE = {'repository': 'https://github.com/Takazudo/tzdm-osc', 'commit': '87f8784da3b4b57fe1f4a2c9a7a963c74fe0aa1e'}
-POT_SOURCE = {'repository': 'https://github.com/Takazudo/tzdm-scopes', 'commit': '726d8d6a9d676d1aa53a7fc83476d1d98c22b80e'}
+# Symbols and files that come from another module than SOURCE.
+OTHERS = {
+    'tzdm-ar': {'commit': '97358e107aa8164d04c2de6faa7d92f36cef7ff5', 'symbols': ('LM13700', 'BCM857BS', 'PTL30'),
+                'files': (f'{spec.LIB}.pretty/{spec.SLIDER_FP}.kicad_mod', f'{spec.LIB}.pretty/SOT-363_SC-70-6.kicad_mod',
+                          f'{spec.LIB}.3dshapes/IC_SOT-363_SC-70-6.wrl', 'packages/SOT-363_SC-70-6.glb')},
+    'tzdm-fold': {'commit': '02cf27f460a49e0f0f934b142dc9784971832e57', 'symbols': ('BAV99',), 'files': ()}}
 THERE = 'hardware/shared/lib'
 SYM, RECEIPT = f'{spec.LIB}.kicad_sym', 'library-receipts.json'
 SYMBOLS = ('WQP518MA', 'OPA4197IPWR', 'TMUX6112PWR', 'LM393BIPWR', 'BAV199-7-F', 'BAT54S', 'D_Schottky', 'Polyfuse', 'Conn_02x05_Odd_Even',
            'R', 'C', 'PWR_FLAG')
-POT_SYMBOL = 'RV09AF'
-POT = f'{spec.LIB}.pretty/{spec.POT_FP}.kicad_mod'
-BUTTON = f'{spec.LIB}.pretty/{spec.BUTTON_FP}.kicad_mod'
-FOOTPRINTS = sorted({p.footprint.split(':')[1] for s in spec.SHEETS for p in s.parts if p.footprint} - {spec.BUTTON_FP})
+BUTTON, HEADER = (f'{spec.LIB}.pretty/{fp}.kicad_mod' for fp in (spec.BUTTON_FP, spec.HEADER_FP))
+FOOTPRINTS = sorted({p.footprint.split(':')[1] for s in spec.SHEETS for p in s.parts if p.footprint} - {spec.BUTTON_FP, spec.HEADER_FP})
 IC_WRLS = ('IC_TSSOP-14_4.4x5.0', 'IC_TSSOP-16_4.4x5.0', 'IC_SOIC-8_3.9x4.9', 'IC_SOIC-16_3.9x9.9', 'IC_SOT-23')
-COPIED_WRLS = (*IC_WRLS, spec.HEADER_FP)
-DRAWN_WRLS = {f'{spec.LIB}.3dshapes/{fp}.wrl': fp for fp in spec.FRONT}
+DRAWN_WRLS = {f'{spec.LIB}.3dshapes/{fp}.wrl': fp for fp in spec.DRAWN}
 # KiCad 10.0.9 package models as merged meshes for the 3D views; the front parts and the header are drawn by model_geometry.py.
-MESHES = [f for f in FOOTPRINTS if f not in spec.HAND_SOLDERED]
+MESHES = [f for f in FOOTPRINTS if f not in spec.DRAWN]
 
 _FONT = '(effects (font (size 1.27 1.27)){})'
 
@@ -93,23 +96,36 @@ SWITCH = _symbol('PTS645_SMT', 'SW', 'Push button, normally open, four pads', [(
 OWN_SYMBOLS = (REGULATOR, ONESHOT, JOIN, SWITCH)
 
 
-def button_footprint() -> bytes:
-    """C&K PTS645 page B-92, PCB layout: pads 9.5 overall and 6.4 inside in X, 5.8 overall and 3.2 inside in Y. Origin on the stem axis."""
-    x, y, w, h = (9.5 + 6.4) / 4, (5.8 + 3.2) / 4, (9.5 - 6.4) / 2, (5.8 - 3.2) / 2
-    body, edge = 3.1, (9.5 / 2 + 0.25, 3.1 + 0.25)
-
+def _drawn_footprint(name: str, about: str, body: tuple, edge: tuple, text_y: float, marks: list[str], pads: list[tuple]) -> bytes:
+    """A surface-mount footprint. body, edge: half sizes of the outline and the courtyard; pads: (number, x, y, width, height)."""
     def rect(layer, a, b, width):
         c = [(-a, -b), (a, -b), (a, b), (-a, b)]
         return [f'  (fp_line (start {p[0]:.3f} {p[1]:.3f}) (end {q[0]:.3f} {q[1]:.3f}) (stroke (width {width}) (type solid)) (layer "{layer}"))' for p, q in zip(c, c[1:] + c[:1])]
     text = lambda key, value, at, layer: f'  (property "{key}" "{value}" (at 0 {at:.3f} 0) (layer "{layer}") (effects (font (size 1 1) (thickness 0.15))))'
-    out = [f'(footprint "{spec.BUTTON_FP}"', '  (version 20260206)', '  (generator "tzdm_sh_library")', '  (generator_version "10.0")', '  (layer "F.Cu")',
-           '  (descr "C&K PTS645 surface-mount tact switch, 13 mm stem; stem-axis origin")', text('Reference', 'REF**', -4.6, 'F.SilkS'),
-           text('Value', spec.BUTTON_FP, 4.6, 'F.Fab'), '  (attr smd)', *rect('F.Fab', body, body, 0.1), *rect('F.CrtYd', *edge, 0.05),
-           '  (fp_circle (center 0 0) (end 1.75 0) (stroke (width 0.1) (type solid)) (fill none) (layer "F.Fab"))']
-    out += [f'  (pad "{n}" smd rect (at {sx * x:g} {sy * y:g}) (size {w:g} {h:g}) (layers "F.Cu" "F.Mask" "F.Paste"))'
-            for n, (sx, sy) in enumerate(((-1, -1), (1, -1), (-1, 1), (1, 1)), 1)]
-    model = f'  (model "${{KIPRJMOD}}/../../shared/lib/{spec.LIB}.3dshapes/{spec.BUTTON_FP}.wrl" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))'
+    out = [f'(footprint "{name}"', '  (version 20260206)', '  (generator "tzdm_sh_library")', '  (generator_version "10.0")', '  (layer "F.Cu")',
+           f'  (descr "{about}")', text('Reference', 'REF**', -text_y, 'F.SilkS'),
+           text('Value', name, text_y, 'F.Fab'), '  (attr smd)', *rect('F.Fab', *body, 0.1), *rect('F.CrtYd', *edge, 0.05), *marks]
+    out += [f'  (pad "{n}" smd rect (at {x:g} {y:g}) (size {w:g} {h:g}) (layers "F.Cu" "F.Mask" "F.Paste"))' for n, x, y, w, h in pads]
+    model = f'  (model "${{KIPRJMOD}}/../../shared/lib/{spec.LIB}.3dshapes/{name}.wrl" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))'
     return ('\n'.join([*out, '  (embedded_fonts no)', model, ')']) + '\n').encode()
+
+
+def button_footprint() -> bytes:
+    """C&K PTS645 page B-92, PCB layout: pads 9.5 overall and 6.4 inside in X, 5.8 overall and 3.2 inside in Y. Origin on the stem axis."""
+    x, y, w, h = (9.5 + 6.4) / 4, (5.8 + 3.2) / 4, (9.5 - 6.4) / 2, (5.8 - 3.2) / 2
+    return _drawn_footprint(spec.BUTTON_FP, 'C&K PTS645 surface-mount tact switch, 13 mm stem; stem-axis origin', (3.1, 3.1), (9.5 / 2 + 0.25, 3.1 + 0.25), 4.6,
+                            ['  (fp_circle (center 0 0) (end 1.75 0) (stroke (width 0.1) (type solid)) (fill none) (layer "F.Fab"))'],
+                            [(n, sx * x, sy * y, w, h) for n, (sx, sy) in enumerate(((-1, -1), (1, -1), (-1, 1), (1, 1)), 1)])
+
+
+def header_footprint() -> bytes:
+    """XFCN BH254VS-xxP sheet 1/1, P.C.B layout. Origin in the middle; odd pins and the key slot on the left, pin 1 at the top."""
+    h = model_geometry.HP
+    x, corner = (h['pad_span'] - h['pad_l']) / 2, (-h['width'] / 2, -h['length'] / 2)
+    mark = (f'  (fp_line (start {corner[0]:.3f} {corner[1] + 1.27:.3f}) (end {corner[0] + 1.27:.3f} {corner[1]:.3f}) (stroke (width 0.1) (type solid)) (layer "F.Fab"))')
+    return _drawn_footprint(spec.HEADER_FP, 'XFCN BH254VS-10P shrouded surface-mount 2x5 header, 2.54 mm; origin in the middle', (h['width'] / 2, h['length'] / 2),
+                            (h['pad_span'] / 2 + 0.05, h['length'] / 2 + 0.25), 11.6, [mark],
+                            [(2 * row + side + 1, x * (2 * side - 1), (row - 2) * h['pitch'], h['pad_l'], h['pad_w']) for row in range(5) for side in (0, 1)])
 
 
 def sha(data: bytes) -> str:
@@ -117,49 +133,57 @@ def sha(data: bytes) -> str:
 
 
 def drawn() -> dict[str, bytes]:
-    return {BUTTON: button_footprint()} | {k: model_geometry.wrl(fp).encode() for k, fp in DRAWN_WRLS.items()}
+    return {BUTTON: button_footprint(), HEADER: header_footprint()} | {k: model_geometry.wrl(fp).encode() for k, fp in DRAWN_WRLS.items()}
 
 
 def build(checkouts: Path) -> dict[str, bytes]:
-    def show(path, source=SOURCE):
-        repo = checkouts / source['repository'].rsplit('/', 1)[1]
-        return subprocess.run(['git', '-C', str(repo), 'show', f'{source["commit"]}:{path}'], check=True, capture_output=True).stdout
-    # file here: path there
-    sources = {SYM: f'{THERE}/tzdm-osc.kicad_sym', **{f'{spec.LIB}.pretty/{f}.kicad_mod': f'{THERE}/tzdm-osc.pretty/{f}.kicad_mod' for f in FOOTPRINTS if f != spec.POT_FP},
-               **{f'{spec.LIB}.3dshapes/{f}.wrl': f'{THERE}/tzdm-osc.3dshapes/{f}.wrl' for f in COPIED_WRLS},
-               **{f'packages/{f}.glb': f'{THERE}/packages/{f}.glb' for f in MESHES}}
-    raw = {k: show(v) for k, v in sources.items()}
-    sources[POT] = f'{THERE}/tzdm-scopes.pretty/{spec.POT_FP}.kicad_mod'
-    raw[POT] = show(sources[POT], POT_SOURCE)
-    pot_symbols = show(f'{THERE}/tzdm-scopes.kicad_sym', POT_SOURCE)
-    out = {k: v.replace(b'tzdm-osc', spec.LIB.encode()).replace(b'tzdm-scopes', spec.LIB.encode()) if k.endswith('.kicad_mod') else v for k, v in raw.items()}
-    text = raw[SYM].decode()
-    symbols = [block(text, f'(symbol "{name}"').replace('tzdm-osc', spec.LIB) for name in SYMBOLS]
-    symbols += [block(pot_symbols.decode(), f'(symbol "{POT_SYMBOL}"').replace('tzdm-scopes', spec.LIB), *OWN_SYMBOLS]
+    def show(path, repository='tzdm-osc', commit=SOURCE['commit']):
+        return subprocess.run(['git', '-C', str(checkouts / repository), 'show', f'{commit}:{path}'], check=True, capture_output=True).stdout
+    # file here: (repository, path there)
+    home = {f: name for name, other in OTHERS.items() for f in other['files']}
+    copied = [f'{spec.LIB}.pretty/{f}.kicad_mod' for f in FOOTPRINTS] + [f'{spec.LIB}.3dshapes/{f}.wrl' for f in IC_WRLS] + [f'packages/{f}.glb' for f in MESHES]
+    sources = {SYM: ('tzdm-osc', f'{THERE}/tzdm-osc.kicad_sym')}
+    for f in dict.fromkeys([*copied, *home]):
+        name = home.get(f, 'tzdm-osc')
+        sources[f] = (name, f'{THERE}/{f.replace(spec.LIB, name)}')
+    commits = {'tzdm-osc': SOURCE['commit'], **{name: other['commit'] for name, other in OTHERS.items()}}
+    raw = {k: show(path, name, commits[name]) for k, (name, path) in sources.items()}
+    out = {k: v.replace(sources[k][0].encode(), spec.LIB.encode()) if k.endswith('.kicad_mod') else v for k, v in raw.items()}
+    symbols = [block(raw[SYM].decode(), f'(symbol "{name}"').replace('tzdm-osc', spec.LIB) for name in SYMBOLS]
+    other_symbols = {}
+    for name, other in OTHERS.items():
+        path = f'{THERE}/{name}.kicad_sym'
+        library = show(path, name, other['commit'])
+        symbols += [block(library.decode(), f'(symbol "{symbol}"').replace(name, spec.LIB) for symbol in other['symbols']]
+        other_symbols[name] = {'symbols': list(other['symbols']), 'from': path, 'source_sha256': sha(library)}
+    symbols += OWN_SYMBOLS
     out[SYM] = ('(kicad_symbol_lib\n  (version 20241209)\n  (generator "tzdm_sh_library")\n  (generator_version "10.0")\n  '
                 + '\n  '.join(symbols) + '\n)\n').encode()
-    # The button footprint must exist before its model is drawn.
+    # Footprints must exist before the models are drawn from them.
     (LIBDIR / BUTTON).parent.mkdir(parents=True, exist_ok=True)
     for k, v in out.items():
         if k.endswith('.kicad_mod'):
             (LIBDIR / k).write_bytes(v)
     (LIBDIR / BUTTON).write_bytes(button_footprint())
+    (LIBDIR / HEADER).write_bytes(header_footprint())
     out |= drawn()
-    origin = json.loads(show(f'{THERE}/{RECEIPT}'))['files']
-    receipt = {'source': SOURCE, 'pot_source': POT_SOURCE, 'files': {}}
+    origin = {name: json.loads(show(f'{THERE}/{RECEIPT}', name, commit))['files'] for name, commit in commits.items()}
+    receipt = {'source': SOURCE, 'other_sources': {name: {'repository': f'https://github.com/Takazudo/{name}', 'commit': other['commit']} for name, other in OTHERS.items()},
+               'files': {}}
     for k, v in sorted(out.items()):
         entry = {'sha256': sha(v)}
         if k in sources:
             change = 'selected symbols, library name; regulator, one-shot, double diode and button symbols drawn by library.py' if k == SYM else 'library name only' if v != raw[k] else 'none'
-            entry |= {'from': sources[k], 'source_sha256': sha(raw[k]), 'change': change}
-            if k == POT:
-                entry['repository'] = POT_SOURCE['repository']
+            name, path = sources[k]
+            entry |= {'from': path, 'source_sha256': sha(raw[k]), 'change': change}
+            if name != 'tzdm-osc':
+                entry['repository'] = f'https://github.com/Takazudo/{name}'
             if k == SYM:
-                entry['pot_symbol'] = {'from': f'{THERE}/tzdm-scopes.kicad_sym', 'source_sha256': sha(pot_symbols)}
+                entry['other_symbols'] = other_symbols
         else:
-            entry['generated_by'] = f'hardware/shared/gen/{"library" if k == BUTTON else "model_geometry"}.py'
+            entry['generated_by'] = f'hardware/shared/gen/{"library" if k in (BUTTON, HEADER) else "model_geometry"}.py'
         if k.startswith('packages/'):
-            entry |= {f: origin[k][f] for f in ('fidelity', 'licence', 'step', 'step_sha256')}
+            entry |= {f: origin[sources[k][0]][k][f] for f in ('fidelity', 'licence', 'step', 'step_sha256')}
         receipt['files'][k] = entry
     return out | {RECEIPT: (json.dumps(receipt, indent=2) + '\n').encode()}
 

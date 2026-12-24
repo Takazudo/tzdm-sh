@@ -33,14 +33,14 @@
           "name": "NC",
           "footprint_pad": "4",
           "function": "no internal connection",
-          "net": "U1: no connection"
+          "net": "U1: unconnected"
         },
         {
           "symbol_pin": "5",
           "name": "NC",
           "footprint_pad": "5",
           "function": "no internal connection",
-          "net": "U1: no connection"
+          "net": "U1: unconnected"
         },
         {
           "symbol_pin": "6",

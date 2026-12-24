@@ -55,12 +55,17 @@ PARAMS = {
 }
 P = {k: v[0] for k, v in PARAMS.items()}
 HEADER_PARAMS = {
-    'length': (20.3, 'dimensioned', 'XUNPU B + 7.6 = 20.30 +/-0.3'),
-    'width': (8.9, 'dimensioned', 'XUNPU top view, 8.90 +/-0.15'),
-    'body_h': (8.9, 'dimensioned', 'XUNPU front view, 8.90 +/-0.15'),
-    'cavity': (6.5, 'dimensioned', 'XUNPU front view, 6.50 from the rim to the floor'),
-    'tail': (3.2, 'dimensioned', 'XUNPU front view, 3.20 +/-0.25'),
-    'contact': (0.64, 'dimensioned', 'XUNPU 0.64 SQ'),
+    'length': (20.35, 'dimensioned', 'XFCN top view and table, 2x05: B = 20.35 +/-0.40'),
+    'width': (8.9, 'dimensioned', 'XFCN top view, 8.9 +/-0.15'),
+    'body_h': (9.05, 'dimensioned', 'XFCN front view, 9.05 +/-0.15 with the stand-off dots'),
+    'total_h': (10.5, 'dimensioned', 'XFCN end view, 10.5 +/-0.25 from the board to the rim'),
+    'cavity': (6.9, 'dimensioned', 'XFCN front view, 6.9 +/-0.2 from the rim to the floor'),
+    'lead_span': (9.5, 'dimensioned', 'XFCN end view, 9.5 +/-0.25 over the leads'),
+    'contact': (0.64, 'dimensioned', 'XFCN front view, 0.64 x 0.64'),
+    'pad_l': (4.0, 'dimensioned', 'XFCN P.C.B layout, 4.0'),
+    'pad_w': (1.1, 'dimensioned', 'XFCN P.C.B layout, 1.1 +/-0.05'),
+    'pad_span': (10.5, 'dimensioned', 'XFCN P.C.B layout, 10.5 over both rows'),
+    'pitch': (2.54, 'dimensioned', 'XFCN front view and P.C.B layout, 2.54 +/-0.05'),
     'socket_length': (17.38, 'dimensioned', 'Wurth Open view L +/-0.15'),
     'socket_width': (6.0, 'dimensioned', 'Wurth bottom view 6.0 body width'),
     'socket_h': (15.7, 'scaled', 'Wurth Close view: body 6.9 plus strain relief 8.8 from the line work; hold +/-0.9'),
@@ -68,26 +73,23 @@ HEADER_PARAMS = {
 }
 HP = {k: v[0] for k, v in HEADER_PARAMS.items()}
 HEADER_DOCS = {
-    'src-idc2-54-01-05pzs-drawing': '6f20837d258eca403f1293ee810dce4edfd65b1278723b3ccd79851bca26cc60',
+    'src-bh254vs-10p-drawing': 'cf4aa8dbfa2503fd0d3f6083424dbe6158d3943d310c444a6870c591e03a82bb',
     'src-61201023021-ds': '261f22de9c40c0fbcee220d51adb132114c6bc2d45d9c75bbb358244b5105cde'}
-POT_PARAMS = {
-    'body_w': (9.8, 'dimensioned', 'terminal view, 9.8 body width'),
-    'axis_to_top': (5.5, 'dimensioned', 'terminal view, 5.5 shaft axis to body top'),
-    'axis_to_bottom': (5.5, 'scaled', 'terminal view line work, 5.5 below the axis'),
-    'housing_depth': (6.8, 'dimensioned', 'side view, 6.8 from the seating face to the housing front'),
-    'rivet_h': (0.8, 'dimensioned', 'side view, 0.8 rivets ahead of the housing front'),
-    'block_w': (9.0, 'scaled', 'terminal view line work, width of the terminal block'),
-    'block_out': (6.4, 'scaled', 'terminal view line work, shaft axis to the outer face of the terminal block'),
-    'block_from': (2.5, 'scaled', 'side view line work, height of the terminal block above the seating face'),
-    'block_to': (6.3, 'scaled', 'side view line work, upper end of the terminal block'),
-    'collar_d': (7.0, 'dimensioned', 'top view, dia 7.0'),
-    'collar_h': (8.2, 'dimensioned', 'side view, 8.2 from the seating face to the front of the collar'),
-    'shaft_d': (6.0, 'dimensioned', 'side view, dia 6.0 +0/-0.1; the knurled shaft is the knob'),
-    'shaft_l': (25.0, 'dimensioned', 'side view, L = 25 +/-0.5 from the seating face'),
-    'terminal_len': (3.5, 'dimensioned', 'side view, 3.5 behind the seating face; the mounting tabs reach 3.8'),
+SLIDER_PARAMS = {
+    'body_w': (9.0, 'dimensioned', 'top view, 9.0 +/-0.5'),
+    'body_l': (45.0, 'dimensioned', 'top view, 45.0 +/-0.5'),
+    'body_depth': (7.0, 'dimensioned', 'side view, 7.0 +/-0.5 from the board to the mounting surface'),
+    'travel': (30.0, 'dimensioned', 'side view, 30.0 +/-0.5'),
+    'lever_w': (2.05, 'dimensioned', 'end view, 2.05 +/-0.1'),
+    'lever_l': (6.0, 'dimensioned', 'side view, 6.0 +/-0.1'),
+    'lever_base_l': (6.6, 'dimensioned', 'side view, 6.6 at the foot of the lever'),
+    'lever_h': (10.0, 'dimensioned', 'side view and How To Order, L = 10 +/-0.5 above the mounting surface'),
+    'window_h': (3.0, 'dimensioned', 'side view, 3.0 height of the lamp window'),
+    'window_l': (2.8, 'scaled', 'side view line work, length of the lamp window'),
+    'terminal_len': (3.5, 'dimensioned', 'side view, 3.5 +/-0.5'),
 }
-RP = {k: v[0] for k, v in POT_PARAMS.items()}
-POT_DOCS = {'src-rv09af-40-25k-a1m-ds': '6324b7db30a8e96f6e3cc216f1d6f574b4736b7c8446d044fa734376a92046a4'}
+LP = {k: v[0] for k, v in SLIDER_PARAMS.items()}
+SLIDER_DOCS = {'src-ptl30-10r0-103b2-ds': '4a050208d107f7251006af682ece619a67cb0189330f0b18515828372ecb9a4a'}
 BUTTON_PARAMS = {
     'body': (6.2, 'dimensioned', '13.0 mm height drawing, 6.2 x 6.2'),
     'body_h': (3.45, 'dimensioned', '13.0 mm height drawing, 3.45'),
@@ -104,9 +106,9 @@ BP = {k: v[0] for k, v in BUTTON_PARAMS.items()}
 BUTTON_DOCS = {'src-pts645sm13smtr92-drawing': 'a99dd963d4d0f7263ac0f80cf8d4aa14d812bb206aa5061bd30bb394eaa4eb90'}
 
 # Maximum height above the board, mm, from the data sheet of each fitted part (owner bundles).
-HEIGHTS = {'OPA4197IPWR': 1.20, 'TMUX6112PWR': 1.20, 'LM393BIPWR': 1.20, 'CD74HC221M96': 1.75, 'UA78L05ACDR': 1.75,
-           'BAV199-7-F': 1.12, 'BAT54S,215': 1.12, 'BAV70,215': 1.12, 'SS14-E3/61T': 2.44, '1206L016WR': 1.45, 'RC1206FR-071KL': 0.70,
-           **{f'RC0603FR-07{v}L': 0.55 for v in ('100R', '750R', '1K', '4K7', '10K', '20K', '37K4', '100K', '1M')},
+HEIGHTS = {'OPA4197IPWR': 1.20, 'TMUX6112PWR': 1.20, 'LM393BIPWR': 1.20, 'CD74HC221M96': 1.75, 'UA78L05ACDR': 1.75, 'LM13700MX/NOPB': 1.75, 'BCM857BS,115': 1.10,
+           'BAV199-7-F': 1.12, 'BAT54S,215': 1.12, 'BAV70,215': 1.12, 'BAV99,215': 1.12, 'SS14-E3/61T': 2.44, '1206L016WR': 1.45, 'RC1206FR-071KL': 0.70,
+           **{f'RC0603FR-07{v}L': 0.55 for v in ('100R', '470R', '750R', '1K', '4K7', '5K6', '10K', '12K1', '20K', '37K4', '100K', '130K', '1M')},
            **{mpn: 0.95 for mpn in ('CL10C102JB8NNNC', 'GRM1885C1H103JA01D', 'CC0603KRX7R9BB104', 'CL10A105KB8NNNC')},
            'CGA5L2C0G1H104JT0Y0N': 1.80, 'CL31A106KBHNNNE': 1.80}
 BODY = ('rect', -P['body_w'] / 2, -P['axis_to_sleeve_side'], P['body_w'] / 2, P['axis_to_tip_side'])
@@ -167,37 +169,36 @@ def hardware(panel_t: float) -> list[dict]:
             dict(name='nut', shape=ring, h=(h0 + P['washer_h'], h0 + P['washer_h'] + P['nut_h']), fid='envelope')]
 
 
-def _middle(footprint: str):
-    xs, ys = zip(*(p['at'] for p in pads(footprint).values()))
-    return (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
-
-
 def _box(w: float, l: float, centre):
     return ('rect', centre[0] - w / 2, centre[1] - l / 2, centre[0] + w / 2, centre[1] + l / 2)
 
 
 def header_features() -> list[dict]:
-    """Shrouded power header with the mated cable socket and the room its cable needs. The key is inside the shroud."""
-    centre, floor, c = _middle(spec.HEADER_FP), HP['body_h'] - HP['cavity'], HP['contact']
+    """Shrouded surface-mount power header with the mated cable socket and the room its cable needs. The key is inside the shroud.
+
+    The body stands clear of the board on its leads."""
+    centre, top, c = (0.0, 0.0), HP['total_h'], HP['contact']
+    floor = top - HP['cavity']
     cable = _box(HP['socket_width'], HP['socket_length'], centre)
-    top = floor + HP['socket_h']
-    return [dict(name='insulator', shape=_box(HP['width'], HP['length'], centre), h=(0.0, HP['body_h']), fid='derived'),
-            *(dict(name=f'tail-{n}', shape=_box(c, c, p['at']), h=(-HP['tail'], 0.0), fid='derived') for n, p in pads(spec.HEADER_FP).items()),
-            dict(name='idc-socket', shape=cable, h=(floor, top), fid='envelope', group='harness'),
-            dict(name='cable-bend', shape=cable, h=(top, top + HP['bend']), fid='envelope', group='harness')]
+    inner = HP['pad_span'] / 2 - HP['pad_l']
+
+    def lead(x, y):
+        near, far = sorted((math.copysign(inner, x), math.copysign(HP['lead_span'] / 2, x)))
+        return ('rect', near, y - c / 2, far, y + c / 2)
+    return [dict(name='insulator', shape=_box(HP['width'], HP['length'], centre), h=(top - HP['body_h'], top), fid='derived'),
+            *(dict(name=f'lead-{n}', shape=lead(*p['at']), h=(0.0, c), fid='envelope') for n, p in pads(spec.HEADER_FP).items()),
+            dict(name='idc-socket', shape=cable, h=(floor, floor + HP['socket_h']), fid='envelope', group='harness'),
+            dict(name='cable-bend', shape=cable, h=(floor + HP['socket_h'], floor + HP['socket_h'] + HP['bend']), fid='envelope', group='harness')]
 
 
-def pot_features() -> list[dict]:
-    """SLEW: housing, terminal block, collar, shaft and the terminals behind the board face. The shaft axis is the origin."""
-    w, d, block = RP['body_w'] / 2, RP['housing_depth'], RP['block_w'] / 2
-    housing = ('rect', -w, -RP['axis_to_top'], w, RP['axis_to_bottom'])
-    own = [dict(name='housing', shape=housing, h=(0.0, d), fid='derived'),
-           dict(name='rivets', shape=housing, h=(d, d + RP['rivet_h']), fid='derived'),
-           dict(name='block', shape=('rect', -block, RP['axis_to_bottom'], block, RP['block_out']), h=(RP['block_from'], RP['block_to']), fid='derived'),
-           dict(name='collar', shape=('circle', 0.0, 0.0, RP['collar_d']), h=(d, RP['collar_h']), fid='derived'),
-           dict(name='shaft', shape=('circle', 0.0, 0.0, RP['shaft_d']), h=(RP['collar_h'], RP['shaft_l']), fid='derived')]
-    return own + [dict(name=f'terminal-{n}', shape=_box(*p['hole'], p['at']), h=(-RP['terminal_len'], 0.0), fid='envelope')
-                  for n, p in pads(spec.POT_FP).items()]
+def slider_features() -> list[dict]:
+    """SLEW: body, lever in the middle of its travel, lamp window and the terminals behind the board face. The lever axis is the origin."""
+    d, top, centre = LP['body_depth'], LP['body_depth'] + LP['lever_h'], (0.0, 0.0)
+    own = [dict(name='body', shape=_box(LP['body_w'], LP['body_l'], centre), h=(0.0, d), fid='derived'),
+           dict(name='lever', shape=_box(LP['lever_w'], LP['lever_l'], centre), h=(d, top), fid='derived'),
+           dict(name='window', shape=_box(LP['lever_w'] + 0.05, LP['window_l'], centre), h=(top - LP['window_h'], top + 0.02), fid='envelope')]
+    return own + [dict(name=f'terminal-{n}', shape=_box(*p['hole'], p['at']), h=(-LP['terminal_len'], 0.0), fid='envelope')
+                  for n, p in pads(spec.SLIDER_FP).items()]
 
 
 def button_features() -> list[dict]:
@@ -213,24 +214,24 @@ def button_features() -> list[dict]:
                   for n, (sx, sy) in enumerate(((-1, -1), (1, -1), (-1, 1), (1, 1)), 1)]
 
 
-THROUGH = {spec.HEADER_FP: header_features, spec.POT_FP: pot_features, spec.BUTTON_FP: button_features}
+DRAWN = {spec.HEADER_FP: header_features, spec.SLIDER_FP: slider_features, spec.BUTTON_FP: button_features}
 
 
 def outline(footprint: str):
     """Body outline of a part in its footprint frame, for drawings: the courtyard for surface-mount parts."""
-    return BODY if footprint == spec.JACK_FP else THROUGH[footprint]()[0]['shape'] if footprint in THROUGH else courtyard(footprint)
+    return BODY if footprint == spec.JACK_FP else DRAWN[footprint]()[0]['shape'] if footprint in DRAWN else courtyard(footprint)
 
 
 def placed_features(part: dict, board_t: float, panel_t: float | None = None) -> list[dict]:
     """Features of one entry of exports.parts() in board coordinates: name, shape, z range, group, fid.
 
-    Every body sits on its own face of the board; terminals and header tails go through it. A surface-mount part is its
+    Every body sits on its own face of the board; terminals go through it. A surface-mount part is its
     courtyard at the maximum height. panel_t adds the trial washer and nut in front of a panel of that thickness."""
     mpn, rear = part['mpn'], part['rear']
     if mpn == 'WQP518MA':
         local = features() + ([dict(f, group='hardware') for f in hardware(panel_t)] if panel_t is not None else [])
-    elif part['footprint'] in THROUGH:
-        local = THROUGH[part['footprint']]()
+    elif part['footprint'] in DRAWN:
+        local = DRAWN[part['footprint']]()
     else:
         local = [dict(name='package', shape=courtyard(part['footprint']), h=(0.0, HEIGHTS[mpn]), fid='envelope')]
     out = []
@@ -305,7 +306,7 @@ def clearance(a, b) -> float:
 # --- meshes ---------------------------------------------------------------------------------------------------
 
 COLOURS = {'body': (52, 52, 56), 'collar': (188, 190, 194), 'thread': (188, 190, 194), 'sleeve': (188, 190, 194),
-           'washer': (150, 152, 156), 'nut': (150, 152, 156), 'insulator': (30, 30, 32), 'housing': (60, 90, 80), 'plate': (188, 190, 194), 'shaft': (205, 205, 200), 'rivets': (30, 30, 32), 'stem': (30, 30, 32), 'idc': (96, 100, 108), 'cable': (150, 154, 160)}
+           'washer': (150, 152, 156), 'nut': (150, 152, 156), 'insulator': (30, 30, 32), 'lever': (188, 190, 194), 'window': (255, 70, 60), 'rivets': (30, 30, 32), 'stem': (30, 30, 32), 'idc': (96, 100, 108), 'cable': (150, 154, 160)}
 TERMINAL = (214, 168, 96)
 
 
@@ -332,7 +333,7 @@ def prism_faces(n: int):
 def wrl(footprint: str) -> str:
     """KiCad VRML model (0.1 inch units, x right, y up, z out of the board) of what a front part shows above the board."""
     k, out = 1 / 2.54, ['#VRML V2.0 utf8', '# Generated by hardware/shared/gen/model_geometry.py from the manufacturer drawing; not vendor CAD']
-    for f in jack_shell() if footprint == spec.JACK_FP else [f for f in THROUGH[footprint]() if f['h'][0] >= 0]:
+    for f in jack_shell() if footprint == spec.JACK_FP else [f for f in DRAWN[footprint]() if f['h'][0] >= 0]:
         ring = polygon(f['shape'])
         points = [(x * k, -y * k, h * k) for h in f['h'] for x, y in ring]
         rgb = ' '.join(f'{c / 255:.3f}' for c in COLOURS.get(f['name'].split('-')[0], TERMINAL))
@@ -441,7 +442,7 @@ def receipt() -> dict:
 
 
 def part_receipt(footprint: str) -> dict:
-    """Receipt of the header, the pot or the button."""
+    """Receipt of the header, the slider or the button."""
     asset, record, maker, mpn, what, params, documents, evidence, remaining = PART_RECEIPTS[footprint]
     digest = lambda b: hashlib.sha256(b).hexdigest()
     path = f'hardware/shared/lib/{spec.LIB}.pretty/{footprint}.kicad_mod'
@@ -462,7 +463,7 @@ def part_receipt(footprint: str) -> dict:
         'derivation': {'derived': True, 'input_sha256': {**documents, path: digest((ROOT / path).read_bytes())},
                        'tool': 'hardware/shared/gen/model_geometry.py', 'tool_version': 'committed with this receipt',
                        'parameters': {k: {'value': v[0], 'status': v[1], 'locator': v[2]} for k, v in params.items()},
-                       'output_sha256': {'features (canonical JSON)': digest(json.dumps(THROUGH[footprint](), sort_keys=True).encode())}},
+                       'output_sha256': {'features (canonical JSON)': digest(json.dumps(DRAWN[footprint](), sort_keys=True).encode())}},
         'cad_use': {'symbol': None, 'footprint': f'{spec.LIB}:{footprint}', 'model_path': model,
                     'transform': {'offset': ['0', '0', '0'], 'rotation': ['0', '0', '0'], 'scale': ['1', '1', '1']},
                     'seating_plane': 'h = 0 is the face of the board that the part sits on'},
@@ -474,13 +475,13 @@ def part_receipt(footprint: str) -> dict:
 
 _WURTH = 'Wurth Elektronik 61201023021 rev 001.001: page 1/6. The socket is a fit reference, not a fitted part.'
 PART_RECEIPTS = {
-    spec.HEADER_FP: ('geom-idc2-54-01-05pzs', 'rec-idc2-54-01-05pzs', 'XUNPU', 'IDC2.54-01-05PZS', 'Shrouded header with the envelope of a mated Wurth 61201023021 cable socket',
+    spec.HEADER_FP: ('geom-bh254vs-10p', 'rec-bh254vs-10p', 'XFCN', 'BH254VS-10P', 'Shrouded surface-mount header with the envelope of a mated Wurth 61201023021 cable socket',
                        HEADER_PARAMS, HEADER_DOCS,
-                       ['XUNPU drawing IDC2.54-01-NPZS rev A (LCSC mirror): SHEET 1F1', _WURTH, 'Dimensions as read for Takazudo/tzdm-osc@3aed1b9 (geom-idc2-54-01-05pzs receipt)'],
-                       ['side of the key slot against pin 1', 'height of a mated cable']),
-    spec.POT_FP: ('geom-rv09af-40-25k', 'rec-rv09af-40-25k-a1m', 'Alpha', 'RV09AF-40-25K-A1M', 'Small 9 mm pot with a 25 mm knurled shaft and no knob',
-                  POT_PARAMS, POT_DOCS, ['Alpha specification SP26010053 of the linear 1 MOhm part, drawing SLH-214-101: side view, terminal view, P.C.B. mounting hole detail'],
-                  ['fit of one real part in the drilled holes', 'shaft wobble in the panel hole']),
+                       ['XFCN drawing BH254VS-xxP rev A1 (LCSC mirror): SHEET 1/1', _WURTH],
+                       ['side of the key slot against pin 1', 'height of a mated cable', 'force that the ten solder joints stand when the cable is pulled']),
+    spec.SLIDER_FP: ('geom-ptl30-10r0-103b2', 'rec-ptl30-10r0-103b2', 'Bourns', 'PTL30-10R0-103B2', '30 mm slider with a red lamp in the lever, drawn in the middle of its travel',
+                     SLIDER_PARAMS, SLIDER_DOCS, ['Bourns PTL Series data sheet: 30 mm Length of Travel, page 2, with Mounting Hole Detail'],
+                     ['which of the pins L and E is the anode, and what B is', 'terminal fit in the drilled holes', 'lever in the panel slot', 'brightness at about 1 mA']),
     spec.BUTTON_FP: ('geom-pts645sm13smtr92', 'rec-pts645sm13smtr92', 'C&K', 'PTS645SM13SMTR92 LFS', 'Tact switch with a 13 mm stem',
                      BUTTON_PARAMS, BUTTON_DOCS, ['C&K PTS645 Series data sheet, page B-92: 13.0 MM HEIGHT ONLY and PCB LAYOUT'],
                      ['stem position in the panel hole after hand soldering', 'height above the panel at rest and pressed']),

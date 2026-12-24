@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "skill": "component-nexperia-bav99-215",
+  "records": [
+    {
+      "record_id": "rec-bav99-215",
+      "line_id": "line-bav99-215",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "BAV99,215",
+      "manufacturer": "Nexperia",
+      "lcsc": "C2500",
+      "package": "SOT23",
+      "source_ids": [
+        "src-bav99-215-ds",
+        "src-bav99-215-jlcpcb",
+        "src-bav99-215-project"
+      ],
+      "fact_ids": [
+        "fact-bav99-215-manufacturer",
+        "fact-bav99-215-type-identity",
+        "fact-bav99-215-pinout",
+        "fact-bav99-215-limits",
+        "fact-bav99-215-forward-voltage",
+        "fact-bav99-215-forward-curve",
+        "fact-bav99-215-reverse",
+        "fact-bav99-215-lcsc-identity",
+        "fact-bav99-215-application",
+        "fact-bav99-215-procurement",
+        "fact-bav99-215-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "exact orderable identity",
+        "pinout",
+        "electrical limits",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

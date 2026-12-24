@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-lm13700mx-nopb-manufacturer",
+      "record_id": "rec-lm13700mx-nopb",
+      "source_id": "src-lm13700mx-nopb-ds",
+      "class": "PROJECT_STATE",
+      "value": "Texas Instruments",
+      "unit": "NONE",
+      "conditions": "Manufacturer.",
+      "locator": "Title block, physical PDF index 0",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-lm13700mx-nopb-orderable-identity",
+      "record_id": "rec-lm13700mx-nopb",
+      "source_id": "src-lm13700mx-nopb-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "orderable": "LM13700MX/NOPB",
+        "status": "Active",
+        "package": "SOIC (D), 16 pins",
+        "carrier": "2500, large tape and reel",
+        "temperature_C": "0 to 70",
+        "marking": "LM13700M"
+      },
+      "unit": "NONE",
+      "conditions": "The M version without X is the same chip in tubes.",
+      "locator": "Package option addendum, row LM13700MX/NOPB, physical PDF index 30",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-lm13700mx-nopb-pinout",
+      "record_id": "rec-lm13700mx-nopb",
+      "source_id": "src-lm13700mx-nopb-ds",
+      "class": "PROJECT_STATE",
+      "value": "bias 1, 16; diode bias 2, 15; input+ 3, 14; input- 4, 13; output 5, 12; V- 6; V+ 11; buffer input 7, 10; buffer output 8, 9",
+      "unit": "NONE",
+      "conditions": "D package. First number half 1, second half 2.",
+      "locator": "Section 5 Pin Functions, physical PDF index 2, printed 3",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-lm13700mx-nopb-absolute-maximum",
+      "record_id": "rec-lm13700mx-nopb",
+      "source_id": "src-lm13700mx-nopb-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": {
+        "supply_V": "36 or +/-18",
+        "differential_input_V": 5,
+        "input_V": "between the supplies",
+        "bias_current_mA": 2,
+        "diode_bias_current_mA": 2
+      },
+      "unit": "V / mA",
+      "conditions": "Free-air temperature range.",
+      "locator": "Section 6.1 Absolute Maximum Ratings, physical PDF index 3, printed 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-lm13700mx-nopb-recommended-supply",
+      "record_id": "rec-lm13700mx-nopb",
+      "source_id": "src-lm13700mx-nopb-ds",
+      "class": "RECOMMENDED_OPERATION",
+      "value": {
+        "dual_V": "+/-4.75 to +/-16",
+        "temperature_C": "0 to 70"
+      },
+      "unit": "V / C",
+      "conditions": "Printed for the N version; the M version has the same range in the package addendum.",
+      "locator": "Section 6.2 Recommended Operating Conditions, physical PDF index 3, printed 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-lm13700mx-nopb-thermal",
+      "record_id": "rec-lm13700mx-nopb",
+      "source_id": "src-lm13700mx-nopb-ds",
+      "class": "THERMAL_SOA",
+      "value": 83.0,
+      "unit": "C/W",
+      "conditions": "Junction to ambient, D package.",
+      "locator": "Section 6.3 Thermal Information, physical PDF index 3, printed 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-lm13700mx-nopb-transconductance",
+      "record_id": "rec-lm13700mx-nopb",
+      "source_id": "src-lm13700mx-nopb-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "min_uS": 6700,
+        "typ_uS": 9600,
+        "max_uS": 13000,
+        "min_over_temperature_uS": 5400
+      },
+      "unit": "uS",
+      "conditions": "VS = +/-15 V, TA = 25 C, IABC = 500 uA unless stated.",
+      "locator": "Section 6.4 Electrical Characteristics, physical PDF index 4, printed 5, row forward transconductance",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-lm13700mx-nopb-offset",
+      "record_id": "rec-lm13700mx-nopb",
+      "source_id": "src-lm13700mx-nopb-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "typ_mV": 0.4,
+        "max_mV": 4,
+        "change_5_to_500uA_typ_mV": 0.1,
+        "change_5_to_500uA_max_mV": 3
+      },
+      "unit": "mV",
+      "conditions": "VS = +/-15 V, TA = 25 C, IABC = 500 uA unless stated.",
+      "locator": "Section 6.4 Electrical Characteristics, physical PDF index 4, printed 5, rows input offset voltage and input offset change",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-lm13700mx-nopb-input-currents",
+      "record_id": "rec-lm13700mx-nopb",
+      "source_id": "src-lm13700mx-nopb-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "offset_max_uA": 0.6,
+        "bias_typ_uA": 0.4,
+        "bias_max_uA": 5,
+        "input_resistance_min_kohm": 10
+      },
+      "unit": "uA / kohm",
+      "conditions": "VS = +/-15 V, TA = 25 C, IABC = 500 uA unless stated.",
+      "locator": "Section 6.4 Electrical Characteristics, physical PDF index 4, printed 5, rows input offset current, input bias current and input resistance",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-lm13700mx-nopb-output",
+      "record_id": "rec-lm13700mx-nopb",
+      "source_id": "src-lm13700mx-nopb-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "peak_current_min_uA": 350,
+        "peak_current_typ_uA": 500,
+        "peak_current_max_uA": 650,
+        "leakage_typ_nA": 0.2,
+        "leakage_max_nA": 100
+      },
+      "unit": "uA / nA",
+      "conditions": "VS = +/-15 V, TA = 25 C, IABC = 500 uA unless stated. Leakage at IABC = 0.",
+      "locator": "Section 6.4 Electrical Characteristics, physical PDF index 4, printed 5, rows peak output current and leakage current",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-lm13700mx-nopb-supply-current",
+      "record_id": "rec-lm13700mx-nopb",
+      "source_id": "src-lm13700mx-nopb-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "typ_mA": 2.6
+      },
+      "unit": "mA",
+      "conditions": "Both channels at IABC = 500 uA. No maximum is printed.",
+      "locator": "Section 6.4 Electrical Characteristics, physical PDF index 4, printed 5, row supply current",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-lm13700mx-nopb-bandwidth",
+      "record_id": "rec-lm13700mx-nopb",
+      "source_id": "src-lm13700mx-nopb-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "open_loop_typ_MHz": 2,
+        "slew_typ_V_per_us": 50
+      },
+      "unit": "MHz / V/us",
+      "conditions": "VS = +/-15 V, TA = 25 C, IABC = 500 uA unless stated. Typical only.",
+      "locator": "Section 6.4 Electrical Characteristics, physical PDF index 4, printed 5, rows open-loop bandwidth and slew rate",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-lm13700mx-nopb-noise",
+      "record_id": "rec-lm13700mx-nopb",
+      "source_id": "src-lm13700mx-nopb-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "at_1mA_10Hz": 600,
+        "at_1mA_100Hz": 300,
+        "at_1mA_1kHz": 200,
+        "at_1mA_10kHz": 160,
+        "at_100uA_10Hz": 75,
+        "at_100uA_100Hz": 42,
+        "at_100uA_1kHz": 33,
+        "at_100uA_10kHz": 28
+      },
+      "unit": "pA/rtHz",
+      "conditions": "Read by eye from a typical curve on a logarithmic scale.",
+      "locator": "Section 6.5, Figure 15 Output Noise vs Frequency, physical PDF index 8, printed 8",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-lm13700mx-nopb-lcsc-identity",
+      "record_id": "rec-lm13700mx-nopb",
+      "source_id": "src-lm13700mx-nopb-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C174050",
+        "manufacturer": "Texas Instruments",
+        "mpn": "LM13700MX/NOPB",
+        "variant": "listed model LM13700MX/NOPB, brand Texas Instruments, package SOIC-16; JLCPCB library Extended. Stock and price change and are not part of this fact."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C174050",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-lm13700mx-nopb-application",
+      "record_id": "rec-lm13700mx-nopb",
+      "source_id": "src-lm13700mx-nopb-project",
+      "class": "PROJECT_STATE",
+      "value": "U6. Half 1 charges the slew capacitor with a set current, so that OUT moves at a constant speed. Half 2 drives the lamp of the slider. The linearizing diodes and the buffers are not used. Placed as tzdm-sh: U6.",
+      "unit": "NONE",
+      "conditions": "Design choice. The calculated and simulated results are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section SHEETS: every part of this line",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-lm13700mx-nopb-procurement",
+      "record_id": "rec-lm13700mx-nopb",
+      "source_id": "src-lm13700mx-nopb-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C174050: 1 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-lm13700mx-nopb-mechanical-fit",
+      "record_id": "rec-lm13700mx-nopb",
+      "source_id": "src-lm13700mx-nopb-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

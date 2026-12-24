@@ -15,7 +15,7 @@ sys.dont_write_bytecode = True
 REPO = Path(__file__).resolve().parents[3]
 VARIANT = 'tzdm-sh'
 SOURCES = {'layout.py', 'panel.py', 'build.py', 'width_study.py', 'width-study.md', 'fp-lib-table', 'sym-lib-table',
-           f'{VARIANT}.kicad_pro', f'{VARIANT}.kicad_sch', 'route/README.md', 'route/import_session.py', 'route/start.ses'}
+           f'{VARIANT}.kicad_pro', f'{VARIANT}.kicad_sch'}
 
 
 def tree(cad: Path) -> set[str]:
@@ -52,8 +52,8 @@ def main() -> int:
         if findings:
             raise SystemExit('FAIL\n  ' + '\n  '.join(findings))
         print('PASS design rules with schematic parity: 0 violations, 0 unconnected; pad nets pass the circuit rules')
-        print(f'PASS copper traced without net names: {len(set(nets.values()) - {None})} separate nets, every open pin alone, ground poured on both sides')
-        print('PASS guard ring closed around the hold node up to three chip pads, mask open over it; ground or a rail beside the pulse track')
+        print(f'PASS copper traced without net names: {len(set(nets.values()) - {None})} separate nets, every open pin alone, ground plane on In2')
+        print('PASS guard ring closed around the hold node up to three chip pads, mask open over it; ground or a rail under or beside the pulse track')
 
         front, rear = B.LAYERS[L.F], B.LAYERS[L.B]
         pad = lambda ref, name: B.G.xform(*B.G.pads()[name]['at'], *L.JACKS[ref])
@@ -72,6 +72,9 @@ def main() -> int:
             for z in list(pcb.Zones()):
                 pcb.Delete(z)
 
+        def on_plane(pcb):
+            T.track(pcb, 'GND', [(1.0, 20.0), (1.0, 24.0)], B.LAYERS[L.IN2])
+
         def open_switch(pcb):
             (x, switch), (_, tip) = pad('J3', 'TN'), pad('J3', 'T')
             T.track(pcb, '/signal/OUT', [(x, switch), (3.0, switch + 2), (3.0, tip - 1.5), (x, tip)], front)
@@ -88,11 +91,12 @@ def main() -> int:
                   'a cut output feedback': (cut('/signal/FB', rear), '/signal/FB is not', True),
                   'chips without their 5 V': (cut('+5V', rear), '+5V is not', True),
                   'an op amp without its negative supply': (cut('VEE', front), 'VEE is not', True),
-                  'missing ground copper': (no_ground, 'ground pour on F.Cu', True),
+                  'missing ground copper': (no_ground, 'ground plane covers', True),
+                  'a track on the ground plane': (on_plane, 'a track runs on the ground plane', False),
                   'a connected switch pad': (open_switch, 'J3.TN', True),
                   'a gap in the guard ring': (ring(pcbnew.B_Cu, slice(9, 10)), 'inside the ring', False),
                   'solder mask over the guard ring': (ring(pcbnew.B_Mask, slice(3, 4)), 'solder mask covers', False),
-                  'a pulse track without ground beside it': (no_ground, 'pulse: ground or a rail', True)}
+                  'a pulse track without ground near it': (no_ground, 'pulse: ground or a rail', True)}
         for label, (change, want, both) in faults.items():
             pcb = B.draw_board()
             change(pcb)

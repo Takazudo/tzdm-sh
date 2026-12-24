@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-bav99-215",
+      "record_id": "rec-bav99-215",
+      "aliases": {
+        "mpn": [
+          "BAV99,215"
+        ],
+        "lcsc": [
+          "C2500"
+        ],
+        "manufacturer": [
+          "Nexperia"
+        ],
+        "function": [
+          "series diode pair"
+        ]
+      },
+      "positive": [
+        "check BAV99,215 pinout",
+        "review the series diode pair BAV99,215",
+        "audit C2500"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

@@ -8,21 +8,43 @@ sidebar_position: 1
 
 ```mermaid
 flowchart LR
-  IN((IN)) --> A["Amp A, follower"] --> R["750 Ω"] --> S["TMUX6112 switch"] --> C["Hold, 20 nF"] --> B["Amp B, follower"] --> P["1 kΩ and SLEW, 1 MΩ"] --> Q["Slew, 300 nF"] --> D["Amp C"] --> OUT((OUT))
+  IN((IN)) --> A["Amp A, follower"] --> R["750 Ω"] --> S["TMUX6112 switch"] --> C["Hold, 20 nF"] --> B["Amp B, follower"] --> P["Amp D and LM13700: a set current"] --> Q["Slew, 100 nF"] --> D["Amp C"] --> OUT((OUT))
   X["Pulse, 0.26 ms"] --> S
+  V["SLEW slider and BCM857BS"] --> P
+  OUT --> L["Lamp in the slider"]
 ```
 
-One OPA4197IPWR holds all amplifiers. The fourth is not used.
+One OPA4197IPWR holds the four amplifiers.
 
 | Block | Values | Effect |
 | --- | --- | --- |
 | IN | 1 MΩ to ground, 4.7 kΩ, BAV199 to both rails | 0 V without a cable; safe at every voltage inside ±12 V |
 | Switch | 750 Ω, about 120 to 211 Ω in the switch | Charges 20 nF with a time constant of 20 µs or less. The shortest pulse is ten times as long |
 | Hold | 2 × 10 nF C0G on the drain of the switch | Loses 0.5 mV per second through the typical leakage of switch and amplifier |
-| SLEW | 1 kΩ plus 0 to 1 MΩ into 3 × 100 nF C0G | 0.66 ms to 0.66 s from 10 to 90 % |
+| SLEW | A current of 0.5 µA to 0.6 mA into 100 nF C0G | OUT moves at a constant speed, from 5.2 V per second to 5.9 V per millisecond |
 | OUT | 1 kΩ inside the loop, 10 kΩ from the jack, 1 nF | Exact at the jack, stable with a cable of up to 10 nF |
 
-The hold node is a few millimetres of copper that must not leak: 100 GΩ at 10 V would already lose more than the parts do. On the board a guard ring at the same voltage, driven by amplifier B, [surrounds it](/docs/project/tzdm-sh/#the-guard-ring-keeps-leakage-away-from-the-hold-node). The node behind SLEW needs no ring: it has at most 500 kΩ to its source, so 100 GΩ of leakage moves it by only 0.05 mV.
+The hold node is a few millimetres of copper that must not leak: 100 GΩ at 10 V would already lose more than the parts do. On the board a guard ring at the same voltage, driven by amplifier B, [surrounds it](/docs/project/tzdm-sh/#the-guard-ring-keeps-leakage-away-from-the-hold-node). The node behind SLEW needs no ring: amplifier D corrects every leak there, because even the smallest slew current is thousands of times larger.
+
+## SLEW sets a speed, not a time
+
+The slider with a lamp exists only with 10 kΩ and a linear track. A plain resistor and capacitor would need 1 MΩ and an audio track, so the slider controls a current instead.
+
+```mermaid
+flowchart LR
+  R["Slider: 0 to 0.2 V"] --> Q["BCM857BS, two matched transistors"] --> I["Bias current"] --> G["LM13700, half 1"] --> C["100 nF"]
+  H["Held voltage"] --> D["Amp D"] --> G
+  C --> D
+```
+
+- **Amplifier D compares** the slew capacitor with the held voltage and steers the LM13700 fully one way or the other until both are equal. So OUT moves in a straight line, and it ends exactly at the held voltage.
+- **The slider shifts the base of the second transistor.** Each step of the slider divides the current by the same factor, so the lever has the feel of an audio track: 1.35 ms at the bottom, 44 ms in the middle, 1.53 s at the top for 10 to 90 % of a 10 V step.
+- **1.75 kΩ in series with the capacitor** (R5 and R19) keeps this loop stable at every speed.
+- **Temperature and parts change the speed.** The output current of the LM13700 is 0.7 to 1.3 times its typical value, and the slider has ±20 %. The end voltage does not depend on either.
+
+## The lamp in the slider shows the voltage at OUT
+
+Half 2 of the LM13700 sends a current that follows OUT into the lamp: 0.21 mA at 1 V, 0.82 mA at 5 V, 1.06 mA at 10 V. At 0 V and below the lamp is dark, and a BAV99 takes the reverse current. The data sheet does not say which lamp pin is the anode; that is a [hold](/docs/project/next-actions/).
 
 ## The trigger and the button each make their own pulse
 
@@ -45,16 +67,19 @@ This part is its own sheet, `control`. Another module can take it with +5 V, VCC
 | Net | Pins | Note |
 | --- | --- | --- |
 | `/signal/HOLD` | U3.2, C9.1, C10.1, U2.5 | The hold node, nothing else may connect to it |
-| `/signal/HELD` | U2.6, U2.7, R5.1 | Held voltage; drives the guard ring |
-| `/signal/SLEW` | RV1.2, RV1.3, C11.1 to C13.1, U2.10 | After the slew |
+| `/signal/HELD` | U2.6, U2.7, U2.12 | Held voltage; drives the guard ring |
+| `/signal/MOVE` | U6.5, U2.13, R5.1 | Output of the slew current; amplifier D compares it with `HELD` |
+| `/signal/SLEW` | R19.2, C11.1, U2.10 | After the slew |
+| `/signal/SPEED_B` | RV1.2, Q1.5 | Lever of the slider: sets the speed |
+| `/signal/LAMP` | U6.12, D6.2, D6.3, RV1.L | Lamp anode, if L is the anode |
 | `/signal/OUT` | J3.T, R6.2, R7.1 | Regulated at the jack |
 | `/SAMPLE` | D5.3, R18.1, U3.1 | The pulse; high closes the switch |
 | `/control/TRIG_G` | U4.1, R10.1, R11.2, U5.2 | High while TRIG is high |
 | `/control/BTN` | R14.2, R15.1, C19.1, U5.10 | High while the button is pressed |
-| `VCC`, `VEE` | U2.4 and U2.11, U3.13 and U3.4, and VCC at U4.8 | Rails behind the diodes and fuses |
-| `+5V` | U1.1, C4, U5.16, resets, R11, R12, R16, R17, SW1 | Never leaves the board |
+| `VCC`, `VEE` | U2.4 and U2.11, U3.13 and U3.4, U6.11 and U6.6, and VCC at U4.8 | Rails behind the diodes and fuses |
+| `+5V` | U1.1, C4, U5.16, resets, R11, R12, R16, R17, SW1, Q1.1, Q1.4, R25 | Never leaves the board |
 | `GND` | Jack sleeves, switch contacts of J1 and J2, P1.3 to P1.8, all spare inputs | One ground |
-| none | Switch contact of J3, U5.4, U5.12, U4.7, U3.12, U1.4, U1.5 | Explicit no-connects |
+| none | Switch contact of J3, U5.4, U5.12, U4.7, U3.12, U1.4, U1.5, RV1.B, and the diode and buffer pins of U6 | Explicit no-connects |
 
 `hardware/shared/gen/spec.py` is the complete list.
 
@@ -69,8 +94,9 @@ flowchart LR
 
 | | +12 V | −12 V |
 | --- | --- | --- |
-| Supply budget from data sheet maxima | 15 mA | 6 mA |
+| Supply budget from data sheet maxima | 21 mA | 13 mA |
+| Typical, simulated | 16 mA | 6 mA |
 
-- The +5 V supply feeds the pull-up of the comparator, its threshold, the CD74HC221 and the button: 2.2 mA at most.
-- The regulator turns at most 84 mW into heat, about 10 °C above the air.
+- The +5 V supply feeds the pull-up of the comparator, its threshold, the CD74HC221, the button and the speed control: 4.4 mA at most.
+- The regulator turns at most 95 mW into heat, about 11 °C above the air.
 - The resettable fuse holds 160 mA at 20 °C and 120 mA at 50 °C. The diodes block a reversed power cable.

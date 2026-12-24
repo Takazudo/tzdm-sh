@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-ptl30-10r0-103b2",
+      "record_id": "rec-ptl30-10r0-103b2",
+      "symbol": "PTL30",
+      "footprint": "Slider_Bourns_PTL30",
+      "pins": [
+        {
+          "symbol_pin": "2",
+          "name": "WIPER",
+          "footprint_pad": "2",
+          "function": "wiper",
+          "net": "RV1: SPEED_B"
+        },
+        {
+          "symbol_pin": "1",
+          "name": "LOWER END",
+          "footprint_pad": "1",
+          "function": "track end beside the four holes, lever down",
+          "net": "RV1: FAST"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "UPPER END",
+          "footprint_pad": "3",
+          "function": "track end beside the two holes, lever up",
+          "net": "RV1: SLOW"
+        },
+        {
+          "symbol_pin": "L",
+          "name": "LAMP L",
+          "footprint_pad": "L",
+          "function": "lamp, read as the anode",
+          "net": "RV1: LAMP"
+        },
+        {
+          "symbol_pin": "E",
+          "name": "LAMP E",
+          "footprint_pad": "E",
+          "function": "lamp, read as the cathode",
+          "net": "RV1: GND"
+        },
+        {
+          "symbol_pin": "B",
+          "name": "B",
+          "footprint_pad": "B",
+          "function": "not explained in the data sheet, left free",
+          "net": "not connected"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with a kicad-cli netlist export"
+    }
+  ]
+}

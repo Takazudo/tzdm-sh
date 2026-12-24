@@ -9,7 +9,7 @@
 | `gen/board_tools.py` | Board building: part placement on both sides, tracks, vias, ground pour, silk, panel holes, stable save, DRC |
 | `panel/` | Panel generator, an unchanged copy from [tzdm-central](https://github.com/Takazudo/tzdm-central/tree/main/panels). `python3 hardware/shared/panel/sync.py --check` compares it. Change it in central, not here |
 | `gen/exports.py` | Review Gerbers, parts list, placement file, assembly drawing, layer SVG, render |
-| `gen/model_geometry.py` | Jack, pot, button, header, socket and cable shapes from their drawings, part envelopes, clearance and conflict helpers, assembly GLB, CAD receipts |
+| `gen/model_geometry.py` | Jack, slider, button, header, socket and cable shapes from their drawings, part envelopes, clearance and conflict helpers, assembly GLB, CAD receipts |
 | `sim/run.py` | Calculated limits and ngspice runs of the signal path and the control path; writes `sim/results.json` |
 | `test/test_tools.py` | End-to-end trial of the tools on throwaway boards; also the shortest usage example |
 
@@ -28,9 +28,9 @@ The button's footprint is `SW_CK_PTS645_SMTR92`; its body and stem are `button_f
 
 ## Frame and sides
 
-Front view, millimetres, X right, Y down. Board files are shifted by `board_tools.ORIGIN` (100, 100). Jacks, pot and
+Front view, millimetres, X right, Y down. Board files are shifted by `board_tools.ORIGIN` (100, 100). Jacks, slider and
 button are on the front, every other part is on the rear. A jack at rotation 0 has its origin on the barrel axis, the
-sleeve pad above it and the tip pad below. The origins of the pot and the button are their shaft and stem axes. A rear
+sleeve pad above it and the tip pad below. The origin of the slider is the middle of its travel, that of the button its stem axis. A rear
 part mirrors its local Y before it turns, as KiCad stores it: `model_geometry.xform()`.
 
 `model_geometry.placed_features()` gives every body, terminal and cable envelope in board coordinates, with Z as the
@@ -39,7 +39,7 @@ height above the front face. `conflicts()` lists the ones that come too close.
 ## Simulation
 
 `sim/run.py --check` runs offline and fails when the circuit has changed after the recorded run. The full run downloads
-the TI OPAx197 model and checks its hash. TI does not allow the model to be redistributed, so never commit it. The
+the TI models of the OPAx197 and the LM13700 and checks their hashes. TI does not allow them to be redistributed, so never commit them. The
 diodes are data-sheet fits copied from tzdm-osc. No model of the CD74HC221 is used: the script applies its data-sheet
 thresholds and pulse width to the simulated inputs.
 
@@ -47,4 +47,4 @@ thresholds and pulse width to the simulated inputs.
 
 The jack pad drills are held until jacks are measured on the
 [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit).
-Do not change them here. Nut, washer, knob, terminal and cable bend sizes and the travel of the button are trial values.
+Do not change them here. Nut, washer, terminal and cable bend sizes and the travel of the button are trial values.

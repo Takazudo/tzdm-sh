@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-bcm857bs-115",
+      "record_id": "rec-bcm857bs-115",
+      "symbol": "BCM857BS",
+      "footprint": "SOT-363_SC-70-6",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "E1",
+          "footprint_pad": "1",
+          "function": "emitter",
+          "net": "Q1: +5V"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "B1",
+          "footprint_pad": "2",
+          "function": "base",
+          "net": "Q1: FAST"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "C2",
+          "footprint_pad": "3",
+          "function": "collector",
+          "net": "Q1: SPEED"
+        },
+        {
+          "symbol_pin": "4",
+          "name": "E2",
+          "footprint_pad": "4",
+          "function": "emitter",
+          "net": "Q1: +5V"
+        },
+        {
+          "symbol_pin": "5",
+          "name": "B2",
+          "footprint_pad": "5",
+          "function": "base",
+          "net": "Q1: SPEED_B"
+        },
+        {
+          "symbol_pin": "6",
+          "name": "C1",
+          "footprint_pad": "6",
+          "function": "collector",
+          "net": "Q1: FAST"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with a kicad-cli netlist export"
+    }
+  ]
+}
