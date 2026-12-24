@@ -42,13 +42,16 @@ PARAMS = {
     'axis_to_tip_side': (6.0, 'dimensioned', 'front view, 6 from the axis to the body edge on the tip side'),
     'axis_to_sleeve_side': (4.5, 'dimensioned', 'front view, 4.5 from the axis to the body edge on the sleeve side'),
     'body_depth': (9.0, 'dimensioned', 'side view, body 9'),
-    'collar_h': (1.0, 'dimensioned', 'side view, 1.00 collar'),
-    'bushing_h': (5.5, 'dimensioned', 'side view, 5.5 bushing including the collar'),
+    'collar_h': (1.0, 'dimensioned', 'side view, 1.00 step in front of the body; the panel lies on it'),
+    'step_w': (8.0, 'dimensioned', 'front view, step 8 wide'),
+    'step_l': (6.0, 'dimensioned', 'front view, step 6 along the terminals'),
+    'bushing_h': (5.5, 'dimensioned', 'side view, 5.5 from the body to the end of the thread'),
     'thread_d': (6.0, 'dimensioned', 'side view, thread dia 6'),
     'terminal_len': (3.5, 'dimensioned', 'side view, 3.5 terminals behind the body'),
     'sleeve_tab_w': (0.8, 'dimensioned', 'front view, sleeve tab 0.8 wide'),
     'sleeve_tab_out': (1.5, 'dimensioned', 'front view, sleeve tab 1.5 beyond the body'),
     'tolerance': (0.15, 'dimensioned', 'title block TOLERANCE +/-0.15'),
+    'washer_d': (9.0, 'trial', 'washer of the panel style guide in tzdm-central, outer 9.0 at most'),
     'washer_h': (0.3, 'trial', 'UNSOURCED, project trial'),
     'nut_h': (1.8, 'trial', 'UNSOURCED, project trial'),
     'nut_d': (8.0, 'trial', 'UNSOURCED, project trial'),
@@ -112,6 +115,7 @@ HEIGHTS = {'OPA4197IPWR': 1.20, 'TMUX6112PWR': 1.20, 'LM393BIPWR': 1.20, 'CD74HC
            **{mpn: 0.95 for mpn in ('CL10C102JB8NNNC', 'GRM1885C1H103JA01D', 'CC0603KRX7R9BB104', 'CL10A105KB8NNNC')},
            'CGA5L2C0G1H104JT0Y0N': 1.80, 'CL31A106KBHNNNE': 1.80}
 BODY = ('rect', -P['body_w'] / 2, -P['axis_to_sleeve_side'], P['body_w'] / 2, P['axis_to_tip_side'])
+FRONT_Z = P['body_depth'] + P['collar_h']   # the panel lies on the step of the jacks, which is too wide for the panel hole
 
 
 @functools.cache
@@ -145,7 +149,7 @@ def jack_shell() -> list[dict]:
     """Drawing-derived features, which do not depend on the footprint."""
     d, w = P['body_depth'], P['sleeve_tab_w'] / 2
     return [dict(name='body', shape=BODY, h=(0.0, d), fid='derived'),
-            dict(name='collar', shape=('circle', 0.0, 0.0, P['thread_d']), h=(d, d + P['collar_h']), fid='derived'),
+            dict(name='collar', shape=('rect', -P['step_w'] / 2, -P['step_l'] / 2, P['step_w'] / 2, P['step_l'] / 2), h=(d, d + P['collar_h']), fid='derived'),
             dict(name='thread', shape=('circle', 0.0, 0.0, P['thread_d']), h=(d + P['collar_h'], d + P['bushing_h']), fid='derived'),
             # The drawing dimensions the tab at the body face only; its bend toward the board is not dimensioned.
             dict(name='sleeve-tab', shape=('rect', -w, BODY[2] - P['sleeve_tab_out'], w, BODY[2]), h=(0.0, P['sleeve_tab_out']), fid='derived')]
@@ -162,11 +166,11 @@ def features() -> list[dict]:
 
 
 def hardware(panel_t: float) -> list[dict]:
-    """Trial washer and nut in front of a panel of the given thickness that the body front seats on."""
-    h0 = P['body_depth'] + panel_t
-    ring = ('circle', 0.0, 0.0, P['nut_d'])
-    return [dict(name='washer', shape=ring, h=(h0, h0 + P['washer_h']), fid='envelope'),
-            dict(name='nut', shape=ring, h=(h0 + P['washer_h'], h0 + P['washer_h'] + P['nut_h']), fid='envelope')]
+    """Trial washer and nut in front of a panel of the given thickness that lies on the step of the jack."""
+    h0 = FRONT_Z + panel_t
+    ring = lambda d: ('circle', 0.0, 0.0, d)
+    return [dict(name='washer', shape=ring(P['washer_d']), h=(h0, h0 + P['washer_h']), fid='envelope'),
+            dict(name='nut', shape=ring(P['nut_d']), h=(h0 + P['washer_h'], h0 + P['washer_h'] + P['nut_h']), fid='envelope')]
 
 
 def _box(w: float, l: float, centre):
@@ -366,7 +370,7 @@ def write_glb(board: Path, panel: list | Path, out: Path, parts: dict[str, dict]
     import numpy as np
     import trimesh
     scene = trimesh.Scene()
-    front = P['body_depth']  # the jack bodies seat on the panel rear
+    front = FRONT_Z
     with tempfile.TemporaryDirectory() as d:
         for name, pcb, lift in (('board', board, 0.0), ('panel', panel, board_t + front)):
             if isinstance(pcb, list):        # metal and print of the finished panel, from hardware/shared/panel
@@ -432,7 +436,7 @@ def receipt() -> dict:
         'cad_use': {'symbol': None, 'footprint': f'{spec.LIB}:{spec.JACK_FP}',
                     'model_path': f'${{KIPRJMOD}}/../../shared/lib/{spec.LIB}.3dshapes/{spec.JACK_FP}.wrl',
                     'transform': {'offset': ['0', '0', '0'], 'rotation': ['0', '0', '0'], 'scale': ['1', '1', '1']},
-                    'seating_plane': 'h = 0 is the board front face; the body front at 9.0 seats on the panel rear'},
+                    'seating_plane': 'h = 0 is the board front face; the panel lies on the step of the body at 10.0'},
         'checks': {'performed': ['drawing dimensions against the parameters', 'pad positions against the drawing'],
                    'remaining_physical_checks': ['terminal fit in the drilled holes', 'panel stack, nut, washer and panel hole',
                                                  'sleeve tab bend']},

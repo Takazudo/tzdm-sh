@@ -66,7 +66,7 @@ sidebar_position: 1
 | --- | --- | --- | --- | --- | --- |
 {table}
 
-The rear surface-mount parts are for machine assembly, though an experienced builder can hand-solder them. The button, the jacks and the slider are soldered by hand, in this order. The slider is the [scarce part](/docs/project/parts-stock/). The jacks need their own nuts and washers, whose sizes have no source yet. The list also needs one board, one panel and the rack screws for your case.
+Goal: [JLCPCB assembles everything](https://tzdm.zudolab.dev/docs/architecture/rules/#jlcpcb-assembles-everything). Parts that it cannot get yet are on the [list in tzdm-central](https://tzdm.zudolab.dev/docs/project/hand-parts/#parts-that-do-not-fit-the-rule-yet). The slider is the [scarce part](/docs/project/parts-stock/). Each jack needs an M6 × 0.5 nut and a washer of 9 mm at most. The nut size has no source yet. The list also needs one board, one panel and the rack screws for your case.
 '''
 
 

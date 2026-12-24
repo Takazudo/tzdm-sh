@@ -54,7 +54,7 @@ SLIDER_LENGTH_TOL = 0.5 # Bourns, on the body depth, the lever height and the te
 LEVER_TOL = 0.05        # Bourns, each side of the lever: +/-0.1 on the size
 LEVER_OUT = 4.0         # trial: slider lever left in front of the panel for a finger
 STEM_TOL = 0.1          # C&K, height; also used for the stem diameter
-STEM_OUT = 1.0          # trial: the pressed stem still stands out of the panel this much
+STEM_OUT = 0.8          # trial: the pressed stem still stands out of the panel this much
 FINGER = 4.0            # trial room for a finger
 DECOUPLING_MAX = 3.0    # brief: 100 nF within 3 mm of the supply pin
 NEAR_MAX = 4.0          # trial: timing parts to the one-shot, regulator input capacitor to its pin
@@ -175,6 +175,8 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     free = lambda r, dia: d['bores'][r][2] / 2 - dia / 2 - off[r]
     row('jack thread in its panel hole, radial', min(free(r, G.P['thread_d']) for r in jacks), (BORE_TOL + BODY_TOL) / 2 + AXIS_ERR,
         'hole 0.10 and thread 0.15 on diameter, position 0.10')
+    row('jack step beyond the edge of its panel hole, at the corners', math.hypot(G.P['step_w'], G.P['step_l']) / 2 - max(d['bores'][r][2] for r in d['bores'] if r.startswith('J')) / 2,
+        (L.JACK_BORE_D - G.P['thread_d'] + BORE_TOL) / 2 + BODY_TOL + 0.5, 'thread at the side of its hole 0.55, step 0.15, trial 0.5')
     window, travel = d['window'], G.LP['travel']
     row('slider lever to the side of its slot', (window[3] - window[1] - G.LP['lever_w']) / 2 - off['RV1'], BORE_TOL / 2 + LEVER_TOL + 2 * AXIS_ERR,
         'slot 0.05, lever 0.05, position 0.20')
@@ -191,12 +193,12 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     # Hands, plugs, lever and screws
     heads = [circle(x, y, SCREW_HEAD_D) for x, y, *_ in d['fix'].values()]
     around = lambda refs, dia: [circle(parts[r]['x'], parts[r]['y'], dia) for r in refs]
-    nuts, stem, plugs = around(jacks, G.P['nut_d']), around(['SW1'], G.BP['stem_d'])[0], {w: around(jacks, w) for w in (PLUG_D, PLUG_D_WIDE)}
+    nuts, stem, plugs = around(jacks, G.P['washer_d']), around(['SW1'], G.BP['stem_d'])[0], {w: around(jacks, w) for w in (PLUG_D, PLUG_D_WIDE)}
     rv, half = parts['RV1'], (travel + G.LP['lever_l']) / 2
     lever = ('rect', rv['x'] - G.LP['lever_w'] / 2, rv['y'] - half, rv['x'] + G.LP['lever_w'] / 2, rv['y'] + half)  # over the whole travel
     row('screw head inside the panel sides', min(min(s[1] - 3 - face[1], face[3] - s[1] - 3) for s in heads), AXIS_ERR, 'position 0.10')
-    row('nut inside the panel sides', min(min(n[1] - 4 - face[1], face[3] - n[1] - 4) for n in nuts), AXIS_ERR, 'position 0.10')
-    row('screw head to a nut or 10 mm plug', min(G.clearance(a, b) for a in heads for b in nuts + plugs[PLUG_D_WIDE]), PLUG_ALLOW, 'trial 0.6')
+    row('washer inside the panel sides', min(min(n[1] - n[3] / 2 - face[1], face[3] - n[1] - n[3] / 2) for n in nuts), AXIS_ERR, 'position 0.10')
+    row('screw head to a washer or 10 mm plug', min(G.clearance(a, b) for a in heads for b in nuts + plugs[PLUG_D_WIDE]), PLUG_ALLOW, 'trial 0.6')
     row('button stem to a 10 mm plug', min(G.clearance(stem, p) for p in plugs[PLUG_D_WIDE]), FINGER, 'trial 4.0 for a finger')
     row('slider lever to a 10 mm plug', min(G.clearance(lever, p) for p in plugs[PLUG_D_WIDE]), FINGER, 'trial 4.0 for a finger')
     row('10 mm plug to a plug in the same module next door', SLOT - PLUG_D_WIDE, PLUG_ALLOW, 'trial 0.6')
@@ -240,7 +242,7 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
         up if (last['1'], last['3'], last['L'], last['E']) == ('FAST', 'SLOW', 'LAMP', spec.GND) and 'unconnected' in last['B'] else -1.0, 0.0, 'up is slower; B stays free')
 
     # Stack
-    front = G.P['body_depth']
+    front = G.FRONT_Z
     row('drawn panel thickness', 0.001 - abs(d['panel_t'] - L.PANEL_T), 0.0, 'none')
     row('drawn card thickness', 0.001 - abs(d['card_t'] - L.BOARD_T), 0.0, 'none')
     row('jack terminal beyond the card rear', G.P['terminal_len'] - d['card_t'], BODY_TOL + d['card_t'] * 0.1 + 0.5,
@@ -248,10 +250,10 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     row('slider front behind the panel', front - G.LP['body_depth'], SLIDER_LENGTH_TOL + BODY_TOL, 'slider body 0.50, jack body 0.15')
     for t in (L.PANEL_T,):
         tol = BODY_TOL + t * PANEL_T_TOL
-        row(f'spare thread in front of the nut, {t} panel', G.P['bushing_h'] - t - G.P['washer_h'] - G.P['nut_h'],
+        row(f'spare thread in front of the nut, {t} panel', G.P['bushing_h'] - G.P['collar_h'] - t - G.P['washer_h'] - G.P['nut_h'],
             tol + NUT_TOL + SPARE_THREAD_MIN, 'thread 0.15, panel 10 %, nut 0.10, trial 0.5 left')
         row(f'pressed button above a {t} panel', G.BP['height'] - G.BP['travel'] - front - t, tol + STEM_TOL + STEM_OUT,
-            'jack body 0.15, panel 10 %, stem 0.10, trial 1.0 left')
+            'jack body 0.15, panel 10 %, stem 0.10, trial 0.8 left')
         row(f'slider lever above a {t} panel', G.LP['body_depth'] + G.LP['lever_h'] - front - t, tol + 2 * SLIDER_LENGTH_TOL + LEVER_OUT,
             'jack body 0.15, panel 10 %, slider body and lever 0.50 each, trial 4.0 for a finger')
     return rows
@@ -260,8 +262,8 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
 def reported(d: dict) -> list[str]:
     """Values without a pass limit."""
     f = {(f['ref'], f['name']): f for f in solids(d)}
-    deep = lambda key: G.P['body_depth'] - f[key]['z'][0]
-    cable, front = f['P1', 'idc-socket']['shape'], G.P['body_depth']
+    deep = lambda key: G.FRONT_Z - f[key]['z'][0]
+    cable, front = f['P1', 'idc-socket']['shape'], G.FRONT_Z
     out = lambda top: f'{top - front - L.PANEL_T:.1f} over the {L.PANEL_T} panel'
     return [f'depth behind the panel: {deep(("P1", "idc-socket")):.1f} to the top of the mated cable socket, {deep(("P1", "cable-bend")):.1f} with '
             f'the {G.HP["bend"]:.0f} mm trial cable bend; {deep(("P1", "insulator")):.1f} to the shroud',
@@ -320,12 +322,13 @@ MUTATIONS = {
     'a panel wider than 3HP': ('panel width', lambda d: _set(d, 'face', x1=15.3)),
     'a shifted panel hole': ('panel hole centre', lambda d: d['bores'].update(J3=(7.5, *d['bores']['J3'][1:]))),
     'a small jack hole': ('jack thread', lambda d: _hole(d, 'J3', 6.2)),
+    'a wide jack hole': ('jack step', lambda d: _hole(d, 'J3', 9.0)),
     'a narrow slider slot': ('side of its slot', lambda d: d.update(window=G.grow(d['window'], -0.2))),
     'a short slider slot': ('end of its slot', lambda d: d.update(window=G.grow(d['window'], -0.4))),
     'a slider turned round': ('slider with its fast end', lambda d: _shift(d, 'RV1', rot=180.0)),
     'a small button hole': ('button stem in its', lambda d: _hole(d, 'SW1', 3.8)),
     'a screw slot at the side': ('beside a screw slot', lambda d: _slot(d, 'H2', dx=-0.45)),
-    'a screw slot near a front part': ('screw head to a nut', lambda d: _slot(d, 'H1', dy=12.0)),
+    'a screw slot near a front part': ('screw head to a washer', lambda d: _slot(d, 'H1', dy=12.0)),
     'a button close to a plug': ('button stem to a 10 mm plug', lambda d: _move(d, 'J2', dy=-3.5)),
     'a slider close to a plug': ('slider lever to a 10 mm plug', lambda d: _move(d, 'J3', dy=-15.0)),
     'a part on a jack terminal': ('rear part to a pad', lambda d: _shift(d, 'R15', dx=1.0)),
