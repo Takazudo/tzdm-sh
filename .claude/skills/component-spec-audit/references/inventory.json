@@ -5,7 +5,7 @@
     "orderable_lines": 30,
     "fitted_lines": 30,
     "dnp_or_hand_fit_lines": 0,
-    "fitted_placements": 58,
+    "fitted_placements": 56,
     "dnp_placements": 0
   },
   "exclusions": [],
@@ -40,16 +40,16 @@
       ]
     },
     {
-      "line_id": "line-ptv09a-4020f-a504",
-      "mpn": "PTV09A-4020F-A504",
-      "manufacturer": "Bourns",
-      "lcsc": "C5830003",
-      "package": "9 mm potentiometer, rear mount, 20 mm flat shaft (THT)",
+      "line_id": "line-rv09af-40-25k-a1m",
+      "mpn": "RV09AF-40-25K-A1M",
+      "manufacturer": "Alpha",
+      "lcsc": "",
+      "package": "9 mm potentiometer, rear mount, 25 mm knurled shaft with a white line (THT)",
       "dnp": false,
-      "owner_skill": "component-bourns-ptv09a-4020f-a504",
-      "identity_state": "VERIFIED",
+      "owner_skill": "component-alpha-rv09af-40-25k-a1m",
+      "identity_state": "UNRESOLVED",
       "source_state": "AVAILABLE",
-      "function": "500 k audio taper panel potentiometer",
+      "function": "small 1 M audio panel potentiometer without a knob",
       "placements": [
         {
           "board": "tzdm-sh",
@@ -706,16 +706,6 @@
         {
           "board": "tzdm-sh",
           "refdes": "C13",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-sh",
-          "refdes": "C14",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-sh",
-          "refdes": "C15",
           "dnp": false
         }
       ]

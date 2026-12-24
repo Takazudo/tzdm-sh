@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-rv09af-40-25k-a1m-manufacturer",
+      "record_id": "rec-rv09af-40-25k-a1m",
+      "source_id": "src-rv09af-40-25k-a1m-ds",
+      "class": "PROJECT_STATE",
+      "value": "Alpha",
+      "unit": "NONE",
+      "conditions": "Taiwan Alpha Electronic Co., Ltd.",
+      "locator": "src-rv09af-40-25k-a1m-ds title block, physical PDF index 0",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rv09af-40-25k-a1m-orderable-identity",
+      "record_id": "rec-rv09af-40-25k-a1m",
+      "source_id": "src-rv09af-40-25k-a1m-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "model_name": "RV09AF-40-25K-A1M",
+        "shaft_length_mm": 25,
+        "shaft": "K knurled, 40 teeth, white mark",
+        "taper_resistance": "A1M audio 1 MOhm",
+        "sheet": "no sheet of this exact value was found; the sheet of the linear 1 MOhm part of the same series is used"
+      },
+      "unit": "NONE",
+      "conditions": "The shop sells it as RV09AF-40-25K-A1M. The sheet of the linear part lists taper A as well, and the 100 kOhm audio sheet SP26010051 has the same drawing and table.",
+      "locator": "src-rv09af-40-25k-a1m-ds title page and drawing SLH-214-101 table L, physical PDF index 0 and 1",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rv09af-40-25k-a1m-ratings",
+      "record_id": "rec-rv09af-40-25k-a1m",
+      "source_id": "src-rv09af-40-25k-a1m-ds",
+      "class": "RECOMMENDED_OPERATION",
+      "value": {
+        "power_W": 0.05,
+        "max_V_DC": 20,
+        "max_V_AC": 50,
+        "tolerance_pct": 30,
+        "temp_C": "-10..+70",
+        "angle_deg": "280 +/-5",
+        "torque_gf_cm": "10..100",
+        "stop_kgf_cm": 3,
+        "push_pull_kgf": 5,
+        "life_cycles": 10000
+      },
+      "unit": "W / V / % / C / deg / gf cm / kgf / cycles",
+      "conditions": "Audio taper A: 10 to 25 % at 140 degrees. The 30 % tolerance is printed for the linear 1 MOhm part. The sheet prints the unit of the stop strength as kgf. Push and pull for 3 seconds.",
+      "locator": "src-rv09af-40-25k-a1m-ds Mechanical and Electrical characteristics tables, physical PDF index 2 to 4",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rv09af-40-25k-a1m-end-resistance",
+      "record_id": "rec-rv09af-40-25k-a1m",
+      "source_id": "src-rv09af-40-25k-a1m-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "max_ohm": 5
+      },
+      "unit": "ohm",
+      "conditions": "Between terminals 1 and 2, and 2 and 3, at the end stops.",
+      "locator": "src-rv09af-40-25k-a1m-ds Electrical characteristics, row 7 residual resistance, physical PDF index 4",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rv09af-40-25k-a1m-soldering",
+      "record_id": "rec-rv09af-40-25k-a1m",
+      "source_id": "src-rv09af-40-25k-a1m-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": {
+        "iron_max_C": 350,
+        "iron_max_s": 3,
+        "wave_max_C": 260,
+        "wave_max_s": 4,
+        "times": 1
+      },
+      "unit": "C / s",
+      "conditions": "No reflow. Solder once only, and no solder on the upper side of the board.",
+      "locator": "src-rv09af-40-25k-a1m-ds Common specification of soldering, section 1 to 4, physical PDF index 5",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rv09af-40-25k-a1m-pinout-rotation",
+      "record_id": "rec-rv09af-40-25k-a1m",
+      "source_id": "src-rv09af-40-25k-a1m-ds",
+      "class": "PROJECT_STATE",
+      "value": "Terminal 2 is the wiper. Seen from the shaft with the terminals down, 1 is at the left and clockwise moves the wiper towards 3. At the counter-clockwise stop the white mark points to the lower left, 40 degrees from straight down, so it points up in the middle.",
+      "unit": "NONE",
+      "conditions": "Drawing shows the shaft in the full counter-clockwise position.",
+      "locator": "src-rv09af-40-25k-a1m-ds drawing SLH-214-101, terminal view and CIRCUIT figure, physical PDF index 1",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rv09af-40-25k-a1m-shaft",
+      "record_id": "rec-rv09af-40-25k-a1m",
+      "source_id": "src-rv09af-40-25k-a1m-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "shaft_L_mm": "25 +/-0.5",
+        "shaft_dia_mm": "6.0 +0/-0.1",
+        "collar_mm": "dia 7.0 up to 8.2",
+        "housing_mm": "9.8 wide, 5.5 above the axis, 6.8 deep, rivets 0.8 more",
+        "wobble_mm_pp": "0.8 x L / 20 at 250 gf cm"
+      },
+      "unit": "mm",
+      "conditions": "L from the seating face of the housing.",
+      "locator": "src-rv09af-40-25k-a1m-ds drawing SLH-214-101 side and terminal views, index 1; wobble row 6, index 3",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rv09af-40-25k-a1m-pcb-layout",
+      "record_id": "rec-rv09af-40-25k-a1m",
+      "source_id": "src-rv09af-40-25k-a1m-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "terminal_holes": "3 x dia 1.0 +0.2, pitch 2.5",
+        "tab_holes": "2 x 1.8 x 2.1 (+0.2), 10.6 over the outer edges, so centres at 4.4 from the axis",
+        "row_offset_mm": 7.0,
+        "project_slots": "2.0 x 2.4 with round ends"
+      },
+      "unit": "mm",
+      "conditions": "The Song Huei R0904N drawing, which is to scale, has the same land. The dimension lines of 10.6 stand on the outer edges.",
+      "locator": "src-rv09af-40-25k-a1m-ds drawing SLH-214-101 P.C.B. MOUNTING HOLE DETAIL figure, physical PDF index 1",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rv09af-40-25k-a1m-application",
+      "record_id": "rec-rv09af-40-25k-a1m",
+      "source_id": "src-rv09af-40-25k-a1m-project",
+      "class": "PROJECT_STATE",
+      "value": "RV1 SLEW. Placed as tzdm-sh: RV1.",
+      "unit": "NONE",
+      "conditions": "Design choice. These controls are set now and then, so they have no knob. No board of this design has been built.",
+      "locator": "Section LINES and the sheet functions",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rv09af-40-25k-a1m-procurement",
+      "record_id": "rec-rv09af-40-25k-a1m",
+      "source_id": "src-rv09af-40-25k-a1m-project",
+      "class": "PROJECT_STATE",
+      "value": "No order code of JLCPCB or LCSC: 1 per module, bought by hand. Thonk sells it as Alpha tall trimmer A1M. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Shop page https://www.thonk.co.uk/shop/alpha-tall-trimmers/ read on 2026-12-24: in stock, 0.90 GBP without VAT. An observation, not an allocation. Read it again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rv09af-40-25k-a1m-mechanical-fit",
+      "record_id": "rec-rv09af-40-25k-a1m",
+      "source_id": "src-rv09af-40-25k-a1m-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

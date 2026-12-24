@@ -131,7 +131,7 @@
       "record_id": "rec-cga5l2c0g1h104jt0y0n",
       "source_id": "src-cga5l2c0g1h104jt0y0n-jlcpcb",
       "class": "PROJECT_STATE",
-      "value": "C338082: 5 per module. No parts are ordered or allocated.",
+      "value": "C338082: 3 per module. No parts are ordered or allocated.",
       "unit": "NONE",
       "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
       "locator": "Section: procurement of this line; no allocation record exists",
