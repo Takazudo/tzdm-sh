@@ -130,8 +130,10 @@ def assembly_drawing(pcb: Path, out: Path, title: str, scale: float = 8.0) -> No
             items.append(draw(outline, 'body' if here else 'hidden'))
             if jack and not rear:
                 items.append(draw(('circle', p['x'], p['y'], 6.0), 'body'))
-            if here and p['footprint'] in (spec.POT_FP, spec.BUTTON_FP):
-                items.append(draw(('circle', p['x'], p['y'], G.RP['shaft_d'] if p['footprint'] == spec.POT_FP else G.BP['stem_d']), 'body'))
+            if here and p['footprint'] == spec.BUTTON_FP:
+                items.append(draw(('circle', p['x'], p['y'], G.BP['stem_d']), 'body'))
+            if here and p['footprint'] == spec.SLIDER_FP:
+                items.append(draw(G.place(('rect', -G.LP['lever_w'] / 2, -G.LP['lever_l'] / 2, G.LP['lever_w'] / 2, G.LP['lever_l'] / 2), *where), 'body'))
             for name in G.pads(p['footprint']):
                 shape = G.place(G.pad_shape(name, p['footprint']), *where)
                 # Pin 1 and cathodes are filled; so is the tip of a jack.
@@ -146,10 +148,10 @@ def assembly_drawing(pcb: Path, out: Path, title: str, scale: float = 8.0) -> No
     page_w, page_h = max(2 * w + gap + 12, 62), h + top + 18
     foot = [title, 'Filled pads: jack tip, pin 1, diode cathode.',
             '1. Rear surface-mount parts.',
-            '2. Power header on the rear, soldered from the front. Trim its joints.',
+            '2. Power header on the rear. Check all ten solder joints, then pull lightly: they alone hold it.',
             '3. Wash off all flux, above all around the guard ring and the hold parts, then dry.',
             '4. SAMPLE button on the front. Never wash it with solvent.',
-            '5. Jacks, pot and panel together: tighten the nuts, then solder from the rear.']
+            '5. Jacks, slider and panel together: tighten the nuts, then solder from the rear.']
     items += [f'<text x="6" y="{n(top + h + 4 + 2.1 * i)}" class="note">{t}</text>' for i, t in enumerate(foot)]
     out.write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{n(page_w * scale)}" height="{n(page_h * scale)}" viewBox="0 0 {n(page_w)} {n(page_h)}">\n'

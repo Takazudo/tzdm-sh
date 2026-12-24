@@ -10,5 +10,6 @@
 (rule "silk clearance" (layer "?.Silkscreen") (constraint silk_clearance (min 0.15mm)))
 (rule "silk text" (layer "?.Silkscreen") (constraint text_height (min 1.0mm)) (constraint text_thickness (min 0.15mm)))
 (rule "jack courtyards: replaced by the body and terminal clearance check" (condition "A.Reference == 'J*' || B.Reference == 'J*'") (constraint courtyard_clearance) (severity ignore))
+(rule "one spoke is enough beside the ground plane" (condition "(A.Type == 'Zone' && A.Layer != 'In2.Cu') || (B.Type == 'Zone' && B.Layer != 'In2.Cu')") (constraint min_resolved_spokes 1))
 (rule "outline marks over the open guard ring"
   (condition "A.Reference == 'C9' || A.Reference == 'C10' || A.Reference == 'U3'") (constraint silk_clearance) (severity ignore))

@@ -24,11 +24,13 @@ import panel_art as A  # noqa: E402
 from panel import PANEL as FACE  # noqa: E402
 
 PCB, PANEL = CAD / f'{L.VARIANT}.kicad_pcb', CAD / f'{L.VARIANT}-panel.kicad_pcb'
-LAYERS = {L.F: pcbnew.F_Cu, L.B: pcbnew.B_Cu}
+# The inner ground plane reaches every ground pad with two spokes or more; the outer pours only help it.
+ONE_SPOKE = '(rule "one spoke is enough beside the ground plane" (condition "(A.Type == \'Zone\' && A.Layer != \'In2.Cu\') || (B.Type == \'Zone\' && B.Layer != \'In2.Cu\')") (constraint min_resolved_spokes 1))\n'
+LAYERS = {L.F: pcbnew.F_Cu, L.IN1: pcbnew.In1_Cu, L.IN2: pcbnew.In2_Cu, L.B: pcbnew.B_Cu}
 
 
 def draw_board():
-    board = T.new_board(L.BOARD_T, L.VARIANT, L.REVISION)
+    board = T.new_board(L.BOARD_T, L.VARIANT, L.REVISION, len(L.LAYERS))
     T.place_parts(board, L.VARIANT, L.positions())
     (x0, x1), (y0, y1) = L.BOARD_X, L.BOARD_Y
     T.outline(board, x0, y0, x1, y1)
@@ -37,8 +39,8 @@ def draw_board():
         T.track(board, net, points, LAYERS[layer], width)
     for net, x, y in vias:
         T.via(board, net, x, y)
-    T.gnd_pour(board, x0 + L.POUR_INSET, y0 + L.POUR_INSET, x1 - L.POUR_INSET, y1 - L.POUR_INSET)
-    plane = T.pour(board, L.HELD, *L.HELD_PLANE, (pcbnew.F_Cu,), priority=1)
+    T.gnd_pour(board, x0 + L.POUR_INSET, y0 + L.POUR_INSET, x1 - L.POUR_INSET, y1 - L.POUR_INSET, LAYERS.values())
+    plane = T.pour(board, L.HELD, *L.HELD_PLANE, (pcbnew.In2_Cu,), priority=1)
     plane.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
     for points in L.GUARD_RING:  # graphics, because its ends lead nowhere on purpose; the solder mask is open over it
         for a, b in zip(points, points[1:]):
@@ -48,27 +50,43 @@ def draw_board():
     return board
 
 
+# Names of the panel parts, marks of the power cable and warnings: (text, x, y, angle)
+LABELS = [
+    ('+12 V', 12.0, 54.2, 90),
+    ('-12 V RED', 12.0, 61.4, 90),
+    ('STRIPE', 13.65, 61.9, 90),
+    ('SLEW', 13.65, 54.4, 90),
+    ('TRIG', 7.5, 17.2, 90),
+    ('SAMPLE', 2.8, 27.45, 90),
+    ('IN', 5.7, 40.9, 90),
+    ('OUT', 7.4, 111.45, 90),
+    ('UP', 9.85, 10.45, 0),
+    ('NO FLUX AT', 11.5, 113.1, 90),
+    ('C9 C10 U3', 13.0, 113.1, 90),
+    ('tzdm-sh r1', 9.5, 113.3, 90),
+]
+# Test points are existing pads. A short line leads from the name to its pad: (x, y, angle, line start, line end)
+TEST_POINTS = {
+    'VCC': (1.2, 108.88, 90, (1.54, 110.71), (1.54, 111.04)),
+    'VEE': (10.7, 103.6, 90, (11.55, 103.01), (11.92, 103.01)),
+    '+5V': (12.48, 31.9, 0, (10.55, 32.15), (10.23, 32.15)),
+    'GND': (10.68, 15.6, 0, (12.19, 16.45), (12.19, 16.79)),
+    'PULSE': (5.6, 44.52, 90, (6.46, 42.38), (8.19, 42.38)),
+}
+ARROW = (12.15, 10.45)               # points to the panel top
+
+
 def silk(board):
-    """Rear marks. Test points are existing pads: the label stands beside the pad with that net."""
-    for ref, (x, y, angle) in {'J1': (3.3, 12.2, 0), 'SW1': (1.05, 31.5, 90), 'J2': (3.2, 39.5, 0), 'RV1': (13.6, 66.9, 90), 'J3': (11.3, 107.6, 0)}.items():
-        T.text(board, f'{ref} {T.spec.FRONT_NAMES[ref]}', x, y, angle=angle)
-    T.text(board, f'{L.VARIANT} {L.REVISION}', L.CX, 113.0, size=1.2, thickness=0.18)
-    T.text(board, 'C9 C10 U3 AREA:', L.CX, 115.3)
-    T.text(board, 'LEAVE NO FLUX', L.CX, 116.9)
-    T.text(board, 'UP', 10.0, 12.6, size=1.2, thickness=0.18)
-    for wing in (-0.7, 0.7):
-        T.line(board, pcbnew.B_SilkS, (10.0, 10.2), (10.0 + wing, 11.2))
-    T.text(board, '+5V', 11.6, 51.4, angle=270)
-    T.text(board, 'VCC', 11.35, 58.75)
-    T.line(board, pcbnew.B_SilkS, (10.65, 59.5), (10.65, 59.95))
-    T.text(board, 'VEE', 10.35, 86.85)
-    T.text(board, 'GND', 13.0, 82.1)
-    T.text(board, 'PULSE', 12.0, 73.9, angle=270)
-    T.line(board, pcbnew.B_SilkS, (11.45, 71.15), (12.45, 71.15))  # keeps RED apart from PULSE
-    T.text(board, '1', L.HEADER_X - 3.0, L.HEADER_Y + 5.08)
-    T.text(board, '+12 V', 10.45, 55.3, angle=270)
-    T.text(board, '-12 V RED', 11.95, 66.4, angle=270)
-    T.text(board, 'STRIPE', 10.45, 66.4, angle=270)
+    """Rear marks."""
+    for text, x, y, angle in LABELS:
+        T.text(board, text, x, y, angle=angle)
+    for name, (x, y, angle, start, end) in TEST_POINTS.items():
+        T.text(board, name, x, y, angle=angle)
+        T.line(board, pcbnew.B_SilkS, start, end)
+    x, y = ARROW
+    T.line(board, pcbnew.B_SilkS, (x, y - 0.7), (x, y + 0.7))
+    for wing in (-0.6, 0.6):
+        T.line(board, pcbnew.B_SilkS, (x, y - 0.7), (x + wing, y))
 
 
 def draw_panel():
@@ -76,8 +94,11 @@ def draw_panel():
         raise SystemExit('FAIL panel print: ' + '; '.join(faults))
     panel = T.new_board(L.PANEL_T, f'{L.VARIANT} panel', L.REVISION)
     T.outline(panel, 0, 0, L.PANEL_W, L.PANEL_H)
-    for ref, (x, y, _) in (L.JACKS | L.BUTTON | L.POT).items():
-        T.npth(panel, f'B{ref}', x, y, L.BORES[ref[:-1]], ref)
+    for part in FACE.parts:
+        if part.window:
+            A.window_on(panel, part)
+        else:
+            T.npth(panel, f'B{part.ref}', part.x, part.y, L.BORES[part.ref[:-1]], part.ref)
     A.screws_on(panel, FACE)
     A.print_on(panel, FACE)
     return panel
@@ -90,7 +111,7 @@ OPEN_MASK = """(rule "outline marks over the open guard ring"
 
 
 def write(board, path: Path = PCB) -> None:
-    T.save(board, path, T.INTERLOCKED_JACKS + OPEN_MASK)
+    T.save(board, path, T.INTERLOCKED_JACKS + ONE_SPOKE + OPEN_MASK)
 
 
 def build() -> None:
@@ -109,6 +130,8 @@ def export() -> None:
     X.placement(PCB, fab / f'{L.VARIANT}-placement.csv')
     X.assembly_drawing(PCB, drawings / f'{L.VARIANT}-assembly.svg', L.VARIANT)
     X.layer_svg(PCB, drawings / 'board-front-copper.svg', 'F.Cu,Edge.Cuts')
+    X.layer_svg(PCB, drawings / 'board-in1-copper.svg', 'In1.Cu,Edge.Cuts')
+    X.layer_svg(PCB, drawings / 'board-in2-copper.svg', 'In2.Cu,Edge.Cuts')
     X.layer_svg(PCB, drawings / 'board-rear-copper.svg', 'B.Cu,Edge.Cuts', mirror=True)
     (drawings / 'panel-front.svg').write_text(A.svg(FACE))
     G.write_glb(PCB, A.meshes(FACE, L.BOARD_T + G.P['body_depth']), CAD / f'assembly/{L.VARIANT}-assembly.glb', X.parts(PCB), L.BOARD_T, L.PANEL_T,

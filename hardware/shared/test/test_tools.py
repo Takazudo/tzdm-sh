@@ -89,16 +89,16 @@ def exercise(T, X, G, verify, work: Path, variant: str) -> None:
     glb = (out / 'a.glb').read_bytes()
     assert glb == (out / 'b.glb').read_bytes(), 'second model differs'
     nodes = {n.get('name', '') for n in json.loads(glb[20:20 + struct.unpack('<I', glb[12:16])[0]])['nodes']}
-    first_solid = {'WQP518MA': 'body~front', 'RV09AF-40-25K-A1M': 'housing~front', 'PTS645SM13SMTR92 LFS': 'body~front', 'IDC2.54-01-05PZS': 'insulator~rear'}
+    first_solid = {'WQP518MA': 'body~front', 'PTL30-10R0-103B2': 'body~front', 'PTS645SM13SMTR92 LFS': 'body~front', 'BH254VS-10P': 'insulator~rear'}
     want = {f'{r}~{first_solid[p["mpn"]]}~derived' if p['mpn'] in first_solid else f'{r}~package~rear~family' for r, p in placed.items()}
     assert want <= nodes, f'missing from the model: {sorted(want - nodes)}'
     assert any('B_Paste' in f for f in X.gerbers(pcb, out / 'gerber')), 'no rear paste layer'
     X.bom(pcb, out / 'bom.csv')
     by_hand = [row for row in (out / 'bom.csv').read_text().splitlines() if 'by hand' in row]
-    assert len(by_hand) == 4, f'jacks, pot, button and header are soldered by hand, the parts list says {by_hand}'
+    assert len(by_hand) == 3, f'jacks, slider and button are soldered by hand, the parts list says {by_hand}'
     X.placement(pcb, out / 'placement.csv')
     listed = {row.split(',')[0] for row in (out / 'placement.csv').read_text().splitlines()[1:]}
-    assert listed == {r for r, p in T.spec.placed(variant).items() if p['footprint'] not in T.spec.HAND_SOLDERED}, 'the placement file does not list exactly the surface-mount parts'
+    assert listed == {r for r, p in T.spec.placed(variant).items() if p['footprint'] not in T.spec.HAND_SOLDERED}, 'the placement file does not list exactly the parts for the machine'
     X.assembly_drawing(pcb, out / 'assembly.svg', variant)
     X.layer_svg(pcb, out / 'rear.svg', 'B.Cu,B.Silkscreen,Edge.Cuts', mirror=True)
     X.render(pcb, out / 'rear.png', 'bottom', 600, 900)

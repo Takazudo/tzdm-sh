@@ -2,7 +2,7 @@ M48
 ; DRILL file KiCad 10.0.9-10.0.9~ubuntu24.04.1
 ; FORMAT={-:-/ absolute / metric / decimal}
 ; #@! TF.GenerationSoftware,Kicad,Pcbnew,10.0.9-10.0.9~ubuntu24.04.1
-; #@! TF.FileFunction,NonPlated,1,2,NPTH
+; #@! TF.FileFunction,NonPlated,1,4,NPTH
 FMAT,2
 METRIC
 %

@@ -462,7 +462,7 @@ def window_on(board, part: Part, origin=(100.0, 100.0)) -> None:
     sides = [((r - a, -b), (a - r, -b)), ((a, r - b), (a, b - r)), ((a - r, b), (r - a, b)), ((-a, b - r), (-a, r - b))]
     corners = [((a - r, -b), (a - k, k - b), (a, r - b)), ((a, b - r), (a - k, b - k), (a - r, b)),
                ((r - a, b), (k - a, b - k), (-a, b - r)), ((-a, r - b), (k - a, k - b), (r - a, -b))]
-    for points in sides + corners:
+    for points in [s for s in sides if math.dist(*s) > 1e-6] + corners:     # a slot with round ends has no short sides
         shape = pcbnew.PCB_SHAPE(board, pcbnew.SHAPE_T_SEGMENT if len(points) == 2 else pcbnew.SHAPE_T_ARC)
         if len(points) == 2:
             shape.SetStart(point(*points[0]))

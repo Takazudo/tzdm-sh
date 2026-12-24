@@ -11,8 +11,9 @@ from pathlib import Path
 
 import pcbnew
 
-LAYERS = (pcbnew.F_Cu, pcbnew.B_Cu)
-POUR_MIN = 0.5  # share of the card that the ground pour must cover on each layer
+LAYERS = (pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu)
+PLANE = pcbnew.In2_Cu
+PLANE_MIN = 0.8  # share of the card that the ground plane must cover, in one piece and without tracks
 HOLD, HELD, PULSE, GND = '/signal/HOLD', '/signal/HELD', '/SAMPLE', 'GND'
 QUIET = (GND, 'VCC', 'VEE')
 STEP = 0.04      # grid of the guard check, mm
@@ -38,9 +39,10 @@ def islands(board) -> list[set]:
         for layer in LAYERS:
             if zone.IsOnLayer(layer):
                 fill = zone.GetFilledPolysList(layer)
-                items += [(None, {layer: pcbnew.SHAPE_POLY_SET(fill.Outline(i))} if not fill.HoleCount(i) else {layer: fill.UnitSet(i)})
-                          for i in range(fill.OutlineCount())]
-    boxes = [{l: s.BBox() for l, s in shapes.items()} for _, shapes in items]
+                items += [(None, {layer: fill.UnitSet(i)}) for i in range(fill.OutlineCount())]
+    pour = lambda s: isinstance(s, pcbnew.SHAPE_POLY_SET)
+    # Pieces of one pour never touch. Asking the pour about a pad is a hundred times slower than asking the pad about the pour.
+    touch = lambda a, b: False if pour(a) and pour(b) else b.Collide(a, 0) if pour(a) else a.Collide(b, 0)
     parent = list(range(len(items)))
 
     def root(i):
@@ -48,10 +50,15 @@ def islands(board) -> list[set]:
             i = parent[i]
         return i
 
-    for i, (_, a) in enumerate(items):
-        for j, (_, b) in enumerate(items[:i]):
-            if root(i) != root(j) and any(boxes[i][l].Intersects(boxes[j][l]) and a[l].Collide(b[l], 0) for l in a.keys() & b.keys()):
-                parent[root(i)] = root(j)
+    for layer in LAYERS:
+        boxes = sorted(((lambda b: (b.GetLeft(), b.GetRight(), b.GetTop(), b.GetBottom()))(shapes[layer].BBox()), i) for i, (_, shapes) in enumerate(items) if layer in shapes)
+        active = []
+        for (x0, x1, y0, y1), i in boxes:
+            active = [o for o in active if o[0][1] >= x0]
+            for (_, _, v0, v1), j in active:
+                if v1 >= y0 and v0 <= y1 and root(i) != root(j) and touch(items[i][1][layer], items[j][1][layer]):
+                    parent[root(i)] = root(j)
+            active.append(((x0, x1, y0, y1), i))
     out: dict[int, set] = {}
     for i, (key, _) in enumerate(items):
         out.setdefault(root(i), set()).update([key] if key else [])
@@ -70,10 +77,12 @@ def check(path: Path, nets: dict) -> list[str]:
         out.append('copper: a piece without any pad')
     box = board.GetBoardEdgesBoundingBox()
     card = box.GetWidth() / 1e6 * box.GetHeight() / 1e6
-    for layer in LAYERS:
-        area = sum(z.GetFilledPolysList(layer).Area() / 1e12 for z in board.Zones() if z.IsOnLayer(layer) and z.GetNetname() == GND)
-        if area < POUR_MIN * card:
-            out.append(f'copper: the ground pour on {board.GetLayerName(layer)} covers {area:.0f} of {card:.0f} mm2')
+    pieces = [f.Outline(i).Area() / 1e12 for z in board.Zones() if z.IsOnLayer(PLANE) and z.GetNetname() == GND
+              for f in [z.GetFilledPolysList(PLANE)] for i in range(f.OutlineCount())]
+    if max(pieces, default=0) < PLANE_MIN * card:
+        out.append(f'copper: the ground plane covers {max(pieces, default=0):.0f} of {card:.0f} mm2')
+    if any(t.GetLayer() == PLANE and t.GetClass() != 'PCB_VIA' for t in board.GetTracks()):
+        out.append('copper: a track runs on the ground plane')
     return out + guard(board) + pulse(board)
 
 
@@ -90,7 +99,7 @@ def guard(board) -> list[str]:
     mm = pcbnew.FromMM
     rear = _shapes(board, pcbnew.B_Cu)
     hold = [s for net, _, s in rear if net == HOLD]
-    if any(t.GetClass() == 'PCB_VIA' and t.GetNetname() == HOLD for t in board.GetTracks()) or any(n == HOLD for n, _, _ in _shapes(board, pcbnew.F_Cu)):
+    if any(t.GetClass() == 'PCB_VIA' and t.GetNetname() == HOLD for t in board.GetTracks()) or any(n == HOLD for l in LAYERS[:-1] for n, _, _ in _shapes(board, l)):
         return ['guard: the hold node leaves the rear layer']
     box = hold[0].BBox()
     for s in hold[1:]:
@@ -100,7 +109,7 @@ def guard(board) -> list[str]:
     x0, y0, nx, ny = box.GetX(), box.GetY(), box.GetWidth() // mm(STEP), box.GetHeight() // mm(STEP)
     point = lambda c: pcbnew.VECTOR2I(x0 + c[0] * mm(STEP), y0 + c[1] * mm(STEP))
     todo = [(i, j) for i in range(nx) for j in range(ny) if any(s.Collide(point((i, j)), 0) for s in hold)]
-    under = [net for net, _, s in _shapes(board, pcbnew.F_Cu) if net not in (HELD, GND) and any(s.Collide(point(c), 0) for c in todo[::5])]
+    under = [net for net, _, s in _shapes(board, PLANE) if net not in (HELD, GND) and any(s.Collide(point(c), 0) for c in todo[::5])]
     seen, met, open_ = set(todo), set(), False
     while todo:
         c = todo.pop()
@@ -125,19 +134,23 @@ def guard(board) -> list[str]:
 
 
 def pulse(board) -> list[str]:
-    """The long tracks of the sample pulse need ground or a supply rail on both sides, within 0.5 mm of the track edge."""
-    mm, need = pcbnew.FromMM, 0.8
-    ground = {l: [s for net, _, s in _shapes(board, l) if net in QUIET] for l in LAYERS}
+    """The long tracks of the sample pulse need the ground plane under them on the next layer, or ground or a supply rail
+    on both sides within 0.5 mm of the track edge."""
+    mm, need = pcbnew.FromMM, 0.9
+    quiet = {l: [s for net, _, s in _shapes(board, l) if net in QUIET] for l in LAYERS}
     good = total = 0
     for t in board.GetTracks():
         if t.GetNetname() != PULSE or t.GetClass() != 'PCB_TRACK' or t.GetLength() < mm(2):
             continue
+        own = LAYERS.index(t.GetLayer())
+        beneath = [s for i in (own - 1, own + 1) if 0 <= i < len(LAYERS) for s in quiet[LAYERS[i]]]
         a, b, n = t.GetStart(), t.GetEnd(), int(t.GetLength() // mm(0.5))
         ux, uy, reach = (b.x - a.x) / t.GetLength(), (b.y - a.y) / t.GetLength(), t.GetWidth() / 2 + mm(0.25)
         for i in range(n + 1):
             x, y = a.x + (b.x - a.x) * i / n, a.y + (b.y - a.y) * i / n
+            covered = any(s.Collide(pcbnew.VECTOR2I(int(x), int(y)), 0) for s in beneath)
             for side in (-1, 1):
                 p = pcbnew.VECTOR2I(int(x - side * uy * reach), int(y + side * ux * reach))
                 total += 1
-                good += any(s.Collide(p, mm(0.25)) for s in ground[t.GetLayer()])
-    return [] if total and good >= need * total else [f'pulse: ground or a rail beside {good} of {total} points of the track']
+                good += covered or any(s.Collide(p, mm(0.25)) for s in quiet[LAYERS[own]])
+    return [] if total and good >= need * total else [f'pulse: ground or a rail under or beside {good} of {total} points of the track']
