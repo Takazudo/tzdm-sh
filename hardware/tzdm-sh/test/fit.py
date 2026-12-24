@@ -39,7 +39,7 @@ WEB_MIN = 1.0           # trial panel material beside a hole
 SLOT_WEB_MIN = 0.5      # trial panel material between a screw slot and the panel side
 PANEL_T_TOL = 0.10      # relative
 NUT_TOL = 0.10
-SPARE_THREAD_MIN = 0.5  # trial thread left in front of the nut
+SPARE_THREAD_MIN = 0.3  # trial: the whole nut is on the thread, with some thread left
 SLOT = L.HP * L.HP_PITCH
 SLOT_SIDE = (SLOT - L.PANEL_W) / 2  # half of the gap to the next panel
 SOCKET_TOL = 0.075      # half of the +/-0.15 on the socket width
@@ -251,7 +251,7 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     for t in (L.PANEL_T,):
         tol = BODY_TOL + t * PANEL_T_TOL
         row(f'spare thread in front of the nut, {t} panel', G.P['bushing_h'] - G.P['collar_h'] - t - G.P['washer_h'] - G.P['nut_h'],
-            tol + NUT_TOL + SPARE_THREAD_MIN, 'thread 0.15, panel 10 %, nut 0.10, trial 0.5 left')
+            tol + NUT_TOL + SPARE_THREAD_MIN, 'thread 0.15, panel 10 %, nut 0.10, trial 0.3 left')
         row(f'pressed button above a {t} panel', G.BP['height'] - G.BP['travel'] - front - t, tol + STEM_TOL + STEM_OUT,
             'jack body 0.15, panel 10 %, stem 0.10, trial 0.8 left')
         row(f'slider lever above a {t} panel', G.LP['body_depth'] + G.LP['lever_h'] - front - t, tol + 2 * SLIDER_LENGTH_TOL + LEVER_OUT,

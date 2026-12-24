@@ -5,12 +5,12 @@
   "variants": [
     {
       "id": "tzdm-sh",
-      "sha256": "b59423017c2ac5699ebdf1e6dd7e16add275f7c6b946bc039394ed848c1bb140",
-      "bytes": 3067364,
+      "sha256": "3f335eb504ae89e8966f1bc05c0ce0c0b805c85205e311e980156c9ac506bc5a",
+      "bytes": 3067360,
       "sources": {
         "hardware/tzdm-sh/cad/tzdm-sh.kicad_pcb": "39849b36ffcc02360a6da4d618e996f841354e3837ac7a224c102be057e26a17",
         "hardware/tzdm-sh/cad/tzdm-sh-panel.kicad_pcb": "30174b7689b14c277d584bdd5e0c9b8d5204da2790aecb41b2b09b8adfe983e7",
-        "hardware/shared/gen/model_geometry.py": "2a62b3f1ad027dd255f3c8183861cd7a1050652a9ccd03511f98632c8314fef3"
+        "hardware/shared/gen/model_geometry.py": "c89aeeb44d20077fd8a01c4fec851c75e5d7c8a08385e0be800bd6657b2ae896"
       }
     }
   ]

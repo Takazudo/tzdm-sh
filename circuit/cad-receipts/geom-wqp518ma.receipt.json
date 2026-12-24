@@ -29,7 +29,7 @@
   },
   "fidelity": {
     "class": "derived",
-    "reason": "Primitives from the dimensions under derivation.parameters. Features marked envelope are labelled bounding volumes. Trial parameters without a supplier source: washer_d, washer_h, nut_h, nut_d.",
+    "reason": "Primitives from the dimensions under derivation.parameters. Features marked envelope are labelled bounding volumes. Trial parameters without a supplier source: nut_h, nut_d.",
     "evidence": [
       "Qingpu drawing WQP-WQP518MA VER 1 (LCSC mirror): PDF index 0, PAGE 1 OF 1: front view, side view, PCB LAYOUT (TOP VIEW); title block TOLERANCE +/-0.15"
     ]
@@ -110,13 +110,13 @@
       },
       "washer_d": {
         "value": 9.0,
-        "status": "trial",
-        "locator": "washer of the panel style guide in tzdm-central, outer 9.0 at most"
+        "status": "dimensioned",
+        "locator": "seller table: outer 8.91 to 8.96, inner 6.03 to 6.15; chosen by the owner, https://ja.aliexpress.com/item/32918722399.html, 6x9x0.5"
       },
       "washer_h": {
-        "value": 0.3,
-        "status": "trial",
-        "locator": "UNSOURCED, project trial"
+        "value": 0.5,
+        "status": "dimensioned",
+        "locator": "seller table, 0.45 to 0.5"
       },
       "nut_h": {
         "value": 1.8,

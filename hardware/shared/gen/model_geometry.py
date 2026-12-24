@@ -51,8 +51,8 @@ PARAMS = {
     'sleeve_tab_w': (0.8, 'dimensioned', 'front view, sleeve tab 0.8 wide'),
     'sleeve_tab_out': (1.5, 'dimensioned', 'front view, sleeve tab 1.5 beyond the body'),
     'tolerance': (0.15, 'dimensioned', 'title block TOLERANCE +/-0.15'),
-    'washer_d': (9.0, 'trial', 'washer of the panel style guide in tzdm-central, outer 9.0 at most'),
-    'washer_h': (0.3, 'trial', 'UNSOURCED, project trial'),
+    'washer_d': (9.0, 'dimensioned', 'seller table: outer 8.91 to 8.96, inner 6.03 to 6.15; chosen by the owner, https://ja.aliexpress.com/item/32918722399.html, 6x9x0.5'),
+    'washer_h': (0.5, 'dimensioned', 'seller table, 0.45 to 0.5'),
     'nut_h': (1.8, 'trial', 'UNSOURCED, project trial'),
     'nut_d': (8.0, 'trial', 'UNSOURCED, project trial'),
 }
