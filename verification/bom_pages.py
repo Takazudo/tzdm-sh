@@ -66,7 +66,7 @@ sidebar_position: 1
 | --- | --- | --- | --- | --- | --- |
 {table}
 
-The rear surface-mount parts are for machine assembly, though an experienced builder can hand-solder them. The header, the button, the jacks and the pot are soldered by hand, in this order. JLCPCB had no SLEW pot on 23 December 2026, so [buy it elsewhere](/docs/project/parts-stock/). The jacks need their own nuts and washers, whose sizes have no source yet. The list also needs one board, one panel, one knob and the rack screws for your case.
+The rear surface-mount parts are for machine assembly, though an experienced builder can hand-solder them. The header, the button, the jacks and the pot are soldered by hand, in this order. JLCPCB does not have the SLEW pot, so [buy it elsewhere](/docs/project/parts-stock/). The jacks need their own nuts and washers, whose sizes have no source yet. The list also needs one board, one panel and the rack screws for your case.
 '''
 
 

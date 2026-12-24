@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Project symbol, footprint and 3D model library.
 
-    python3 library.py --osc PATH           # rebuild from a checkout of the source repository
+    python3 library.py --sources DIR        # rebuild from checkouts of the source repositories below DIR
     python3 library.py --check              # offline: committed files match the receipt and the generated files
-    python3 library.py --check --osc PATH   # also rebuild from the checkout and compare
+    python3 library.py --check --sources DIR   # also rebuild from the checkouts and compare
 
 Most symbols, footprints and package models are copies from tzdm-osc with only the library name changed: pads and drills are
-untouched. The symbols of the regulator, the one-shot, the double diode and the button and the footprint of the button are
+untouched; the symbol and footprint of the pot come from tzdm-scopes in the same way. The symbols of the regulator, the one-shot, the double diode and the button and the footprint of the button are
 drawn here, and the models of the jack, the pot and the button come from model_geometry.py.
 """
 from __future__ import annotations
@@ -27,10 +27,13 @@ from core import block  # noqa: E402
 
 LIBDIR = HERE.parent / 'lib'
 SOURCE = {'repository': 'https://github.com/Takazudo/tzdm-osc', 'commit': '87f8784da3b4b57fe1f4a2c9a7a963c74fe0aa1e'}
+POT_SOURCE = {'repository': 'https://github.com/Takazudo/tzdm-scopes', 'commit': '726d8d6a9d676d1aa53a7fc83476d1d98c22b80e'}
 THERE = 'hardware/shared/lib'
 SYM, RECEIPT = f'{spec.LIB}.kicad_sym', 'library-receipts.json'
-SYMBOLS = ('WQP518MA', 'PTV09A', 'OPA4197IPWR', 'TMUX6112PWR', 'LM393BIPWR', 'BAV199-7-F', 'BAT54S', 'D_Schottky', 'Polyfuse', 'Conn_02x05_Odd_Even',
+SYMBOLS = ('WQP518MA', 'OPA4197IPWR', 'TMUX6112PWR', 'LM393BIPWR', 'BAV199-7-F', 'BAT54S', 'D_Schottky', 'Polyfuse', 'Conn_02x05_Odd_Even',
            'R', 'C', 'PWR_FLAG')
+POT_SYMBOL = 'RV09AF'
+POT = f'{spec.LIB}.pretty/{spec.POT_FP}.kicad_mod'
 BUTTON = f'{spec.LIB}.pretty/{spec.BUTTON_FP}.kicad_mod'
 FOOTPRINTS = sorted({p.footprint.split(':')[1] for s in spec.SHEETS for p in s.parts if p.footprint} - {spec.BUTTON_FP})
 IC_WRLS = ('IC_TSSOP-14_4.4x5.0', 'IC_TSSOP-16_4.4x5.0', 'IC_SOIC-8_3.9x4.9', 'IC_SOIC-16_3.9x9.9', 'IC_SOT-23')
@@ -117,17 +120,22 @@ def drawn() -> dict[str, bytes]:
     return {BUTTON: button_footprint()} | {k: model_geometry.wrl(fp).encode() for k, fp in DRAWN_WRLS.items()}
 
 
-def build(osc: Path) -> dict[str, bytes]:
-    def show(path):
-        return subprocess.run(['git', '-C', str(osc), 'show', f'{SOURCE["commit"]}:{path}'], check=True, capture_output=True).stdout
+def build(checkouts: Path) -> dict[str, bytes]:
+    def show(path, source=SOURCE):
+        repo = checkouts / source['repository'].rsplit('/', 1)[1]
+        return subprocess.run(['git', '-C', str(repo), 'show', f'{source["commit"]}:{path}'], check=True, capture_output=True).stdout
     # file here: path there
-    sources = {SYM: f'{THERE}/tzdm-osc.kicad_sym', **{f'{spec.LIB}.pretty/{f}.kicad_mod': f'{THERE}/tzdm-osc.pretty/{f}.kicad_mod' for f in FOOTPRINTS},
+    sources = {SYM: f'{THERE}/tzdm-osc.kicad_sym', **{f'{spec.LIB}.pretty/{f}.kicad_mod': f'{THERE}/tzdm-osc.pretty/{f}.kicad_mod' for f in FOOTPRINTS if f != spec.POT_FP},
                **{f'{spec.LIB}.3dshapes/{f}.wrl': f'{THERE}/tzdm-osc.3dshapes/{f}.wrl' for f in COPIED_WRLS},
                **{f'packages/{f}.glb': f'{THERE}/packages/{f}.glb' for f in MESHES}}
     raw = {k: show(v) for k, v in sources.items()}
-    out = {k: v.replace(b'tzdm-osc', spec.LIB.encode()) if k.endswith('.kicad_mod') else v for k, v in raw.items()}
+    sources[POT] = f'{THERE}/tzdm-scopes.pretty/{spec.POT_FP}.kicad_mod'
+    raw[POT] = show(sources[POT], POT_SOURCE)
+    pot_symbols = show(f'{THERE}/tzdm-scopes.kicad_sym', POT_SOURCE)
+    out = {k: v.replace(b'tzdm-osc', spec.LIB.encode()).replace(b'tzdm-scopes', spec.LIB.encode()) if k.endswith('.kicad_mod') else v for k, v in raw.items()}
     text = raw[SYM].decode()
-    symbols = [block(text, f'(symbol "{name}"').replace('tzdm-osc', spec.LIB) for name in SYMBOLS] + list(OWN_SYMBOLS)
+    symbols = [block(text, f'(symbol "{name}"').replace('tzdm-osc', spec.LIB) for name in SYMBOLS]
+    symbols += [block(pot_symbols.decode(), f'(symbol "{POT_SYMBOL}"').replace('tzdm-scopes', spec.LIB), *OWN_SYMBOLS]
     out[SYM] = ('(kicad_symbol_lib\n  (version 20241209)\n  (generator "tzdm_sh_library")\n  (generator_version "10.0")\n  '
                 + '\n  '.join(symbols) + '\n)\n').encode()
     # The button footprint must exist before its model is drawn.
@@ -138,12 +146,16 @@ def build(osc: Path) -> dict[str, bytes]:
     (LIBDIR / BUTTON).write_bytes(button_footprint())
     out |= drawn()
     origin = json.loads(show(f'{THERE}/{RECEIPT}'))['files']
-    receipt = {'source': SOURCE, 'files': {}}
+    receipt = {'source': SOURCE, 'pot_source': POT_SOURCE, 'files': {}}
     for k, v in sorted(out.items()):
         entry = {'sha256': sha(v)}
         if k in sources:
             change = 'selected symbols, library name; regulator, one-shot, double diode and button symbols drawn by library.py' if k == SYM else 'library name only' if v != raw[k] else 'none'
             entry |= {'from': sources[k], 'source_sha256': sha(raw[k]), 'change': change}
+            if k == POT:
+                entry['repository'] = POT_SOURCE['repository']
+            if k == SYM:
+                entry['pot_symbol'] = {'from': f'{THERE}/tzdm-scopes.kicad_sym', 'source_sha256': sha(pot_symbols)}
         else:
             entry['generated_by'] = f'hardware/shared/gen/{"library" if k == BUTTON else "model_geometry"}.py'
         if k.startswith('packages/'):
@@ -165,21 +177,21 @@ def check() -> list[str]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument('--osc', type=Path)
+    ap.add_argument('--sources', type=Path)
     ap.add_argument('--check', action='store_true')
     a = ap.parse_args()
-    if not a.check and not a.osc:
-        ap.error('--osc PATH is required to rebuild')
+    if not a.check and not a.sources:
+        ap.error('--sources DIR is required to rebuild')
     if a.check:
         problems = check()
-        if a.osc:
-            problems += [f'{k}: differs from a rebuild' for k, v in build(a.osc).items() if (LIBDIR / k).read_bytes() != v]
+        if a.sources:
+            problems += [f'{k}: differs from a rebuild' for k, v in build(a.sources).items() if (LIBDIR / k).read_bytes() != v]
         for p in problems:
             print('FAIL', p)
         if not problems:
-            print('PASS library matches its receipt' + (' and a rebuild from the source repository' if a.osc else ''))
+            print('PASS library matches its receipt' + (' and a rebuild from its sources' if a.sources else ''))
         return 1 if problems else 0
-    files = build(a.osc)
+    files = build(a.sources)
     for k, v in files.items():
         (LIBDIR / k).parent.mkdir(parents=True, exist_ok=True)
         (LIBDIR / k).write_bytes(v)

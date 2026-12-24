@@ -1,0 +1,155 @@
+{
+  "receipt_version": 1,
+  "identity": {
+    "asset_id": "geom-rv09af-40-25k",
+    "record_id": "rec-rv09af-40-25k-a1m",
+    "manufacturer": "Alpha",
+    "mpn": "RV09AF-40-25K-A1M",
+    "package": "Potentiometer_Alpha_RV09AF-40",
+    "variant_notes": "Small 9 mm pot with a 25 mm knurled shaft and no knob; not vendor CAD"
+  },
+  "acquisition": {
+    "provider": "project-generated (hardware/shared/gen/model_geometry.py)",
+    "library_release_tag": null,
+    "source_url": null,
+    "acquired_on": null,
+    "original_filenames": [],
+    "sha256": {}
+  },
+  "representation": {
+    "files": [],
+    "formats": [
+      "features written into the variant assembly GLBs"
+    ],
+    "units": "mm (footprint frame: x right, y down; h above the mounting face)",
+    "original_paths": []
+  },
+  "fidelity": {
+    "class": "derived",
+    "reason": "Primitives from the dimensions under derivation.parameters. Features marked envelope are labelled bounding volumes. Not printed on a drawing: axis_to_bottom, block_w, block_out, block_from, block_to.",
+    "evidence": [
+      "Alpha specification SP26010053 of the linear 1 MOhm part, drawing SLH-214-101: side view, terminal view, P.C.B. mounting hole detail"
+    ]
+  },
+  "derivation": {
+    "derived": true,
+    "input_sha256": {
+      "src-rv09af-40-25k-a1m-ds": "6324b7db30a8e96f6e3cc216f1d6f574b4736b7c8446d044fa734376a92046a4",
+      "hardware/shared/lib/tzdm-sh.pretty/Potentiometer_Alpha_RV09AF-40.kicad_mod": "b03cdc2cf4cfc1f59d42e065d9f678d44c6ad46328095ec2fd5a560669cd58e4"
+    },
+    "tool": "hardware/shared/gen/model_geometry.py",
+    "tool_version": "committed with this receipt",
+    "parameters": {
+      "body_w": {
+        "value": 9.8,
+        "status": "dimensioned",
+        "locator": "terminal view, 9.8 body width"
+      },
+      "axis_to_top": {
+        "value": 5.5,
+        "status": "dimensioned",
+        "locator": "terminal view, 5.5 shaft axis to body top"
+      },
+      "axis_to_bottom": {
+        "value": 5.5,
+        "status": "scaled",
+        "locator": "terminal view line work, 5.5 below the axis"
+      },
+      "housing_depth": {
+        "value": 6.8,
+        "status": "dimensioned",
+        "locator": "side view, 6.8 from the seating face to the housing front"
+      },
+      "rivet_h": {
+        "value": 0.8,
+        "status": "dimensioned",
+        "locator": "side view, 0.8 rivets ahead of the housing front"
+      },
+      "block_w": {
+        "value": 9.0,
+        "status": "scaled",
+        "locator": "terminal view line work, width of the terminal block"
+      },
+      "block_out": {
+        "value": 6.4,
+        "status": "scaled",
+        "locator": "terminal view line work, shaft axis to the outer face of the terminal block"
+      },
+      "block_from": {
+        "value": 2.5,
+        "status": "scaled",
+        "locator": "side view line work, height of the terminal block above the seating face"
+      },
+      "block_to": {
+        "value": 6.3,
+        "status": "scaled",
+        "locator": "side view line work, upper end of the terminal block"
+      },
+      "collar_d": {
+        "value": 7.0,
+        "status": "dimensioned",
+        "locator": "top view, dia 7.0"
+      },
+      "collar_h": {
+        "value": 8.2,
+        "status": "dimensioned",
+        "locator": "side view, 8.2 from the seating face to the front of the collar"
+      },
+      "shaft_d": {
+        "value": 6.0,
+        "status": "dimensioned",
+        "locator": "side view, dia 6.0 +0/-0.1; the knurled shaft is the knob"
+      },
+      "shaft_l": {
+        "value": 25.0,
+        "status": "dimensioned",
+        "locator": "side view, L = 25 +/-0.5 from the seating face"
+      },
+      "terminal_len": {
+        "value": 3.5,
+        "status": "dimensioned",
+        "locator": "side view, 3.5 behind the seating face; the mounting tabs reach 3.8"
+      }
+    },
+    "output_sha256": {
+      "features (canonical JSON)": "b1d737940db41c9022f4eb49dffee10c1f158a535d7e6d48c5fcbc7f5a8e0e57"
+    }
+  },
+  "cad_use": {
+    "symbol": null,
+    "footprint": "tzdm-sh:Potentiometer_Alpha_RV09AF-40",
+    "model_path": "${KIPRJMOD}/../../shared/lib/tzdm-sh.3dshapes/Potentiometer_Alpha_RV09AF-40.wrl",
+    "transform": {
+      "offset": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotation": [
+        "0",
+        "0",
+        "0"
+      ],
+      "scale": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "seating_plane": "h = 0 is the face of the board that the part sits on"
+  },
+  "checks": {
+    "performed": [
+      "pad positions against the footprint"
+    ],
+    "remaining_physical_checks": [
+      "fit of one real part in the drilled holes",
+      "shaft wobble in the panel hole"
+    ]
+  },
+  "publication": {
+    "preview_selected": false,
+    "download_published": false,
+    "permitted_scope": "project-authored geometry; no vendor file copied"
+  }
+}

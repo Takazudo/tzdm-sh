@@ -67,8 +67,8 @@ VOH_DROP = 0.1 + 0.855                    # VOH at light load and the BAV70 forw
 REG_A, REG_MIN_IN, REG_THETA = 6e-3, 7.0, 115          # UA78L05: bias current maximum, recommended minimum input, SOIC-8 K/W
 BAT54_A, LM393_LOW = 200e-3, -0.3         # clamp rating; lowest allowed comparator input
 CABLES = (0, 100e-12, 330e-12, 1e-9, 3.3e-9, 10e-9)
-POT = 500e3
-SETTINGS = {'minimum': 0.0, 'minimum with 5 k left': 5e3, 'maximum': POT}
+POT, POT_TOL = 1e6, 0.3                   # Alpha RV09AF 1 Mohm: +/-30 %, 5 ohm or less left at the end stop
+SETTINGS = {'minimum': 0.0, 'maximum': POT, 'maximum, pot +30 %': POT * (1 + POT_TOL)}
 PULSE_AT = 1e-3
 MODELS = ('diodes.lib', 'run.py')
 
@@ -251,7 +251,7 @@ def sampled(library, before: float, after: float, width: float, **kw):
 
 def slew_time(library, pot: float) -> float:
     """10 to 90 % time at OUT after the held value steps by 10 V."""
-    tau = (VALUES['R5'] + pot) * sum(VALUES[f'C{n}'] for n in range(11, 16))
+    tau = (VALUES['R5'] + pot) * sum(VALUES[f'C{n}'] for n in range(11, 14))
     stop = 2e-3 + 6 * tau
     rows = transient(lambda control, **k: signal_deck(library, control, vin=pwl((0, 0), (1e-3, 0), (1.001e-3, 10)), gate='DC 4', **k),
                      stop, (OUT,), max(2e-6, tau / 200), pot=pot)
@@ -365,7 +365,7 @@ def gates(library: Path | None) -> dict:
     level = 4.4 - VOH_DROP + 0.1
     gate('Level at SEL1 during the pulse, calculated', f'{SEL_HIGH:g} V or more', f'{level:.2f} V', level >= SEL_HIGH, note='At a 4.5 V supply.')
     errors = {'op amp offsets, three': 3 * VOS_MAX, 'common-mode rejection, three amplifiers over 10 V': 3 * 10 * CMRR_MIN,
-              'clamp leakage in the 4.7 k': CLAMP_LEAK * VALUES['R3'], 'bias current in the SLEW pot at maximum': IB_MAX * (POT * 1.2 + VALUES['R5']),
+              'clamp leakage in the 4.7 k': CLAMP_LEAK * VALUES['R3'], 'bias current in the SLEW pot at maximum': IB_MAX * (POT * (1 + POT_TOL) + VALUES['R5']),
               'bias current in the 4.7 k and the 10 k': IB_MAX * (VALUES['R3'] + VALUES['R7'])}
     total = sum(errors.values())
     hold = VALUES['C9'] + VALUES['C10']
@@ -392,7 +392,7 @@ def gates(library: Path | None) -> dict:
         'step': ('Sampling a 10 V step, shortest pulse, highest switch resistance at 25 C', 'within 0.5 mV when the switch opens'),
         'current': ('Peak switch current, 20 V step', '25 mA or less'),
         'feed': ('Feedthrough of a 10 V, 1 kHz sine at IN while holding', '1 mV or less at OUT'),
-        'slew': ('SLEW 10 to 90 %, nominal pot', '1.5 ms or less at minimum, 0.45 to 0.65 s at maximum'),
+        'slew': ('SLEW 10 to 90 %, nominal pot', '1.5 ms or less at minimum, 0.5 to 0.8 s at maximum'),
         'loop': ('Loop phase margin, each amplifier, OUT with 0 to 10 nF', '45 degrees or more'),
         'short': ('OUT shorted to GND', f'held value moves by 0.1 mV or less; 1 k below {R_1206_W} W'),
         'range': ('Range, +/-10 V at 11.4 V rails', 'sampling error 1 mV or less'),
@@ -434,8 +434,8 @@ def gates(library: Path | None) -> dict:
     held, out = r['feed',]
     add('feed', f'{out * 1e3:.2f} mV peak', out <= 1e-3, note=f'{held * 1e3:.2f} mV on the hold capacitors, before the slew filter. Coupling inside the switch only; the board can add to it.')
     times = pick('slew')
-    add('slew', f'{times["minimum",] * 1e3:.2f} ms and {times["maximum",]:.2f} s', times['minimum',] <= 1.5e-3 and 0.45 <= times['maximum',] <= 0.65,
-        **{'with 5 k left at minimum': f'{times["minimum with 5 k left",] * 1e3:.1f} ms', 'pot tolerance': 'the 20 % of the pot moves the maximum by the same share'})
+    add('slew', f'{times["minimum",] * 1e3:.2f} ms and {times["maximum",]:.2f} s', times['minimum',] <= 1.5e-3 and 0.5 <= times['maximum',] <= 0.8,
+        **{'at maximum with the pot 30 % high': f'{times["maximum, pot +30 %",]:.2f} s', 'pot tolerance': 'the 30 % of the pot moves the maximum by the same share'})
     margins = pick('loop')
     (name, state), (pm, fc) = min(margins.items(), key=lambda kv: kv[1][0])
     add('loop', f'{pm:.1f} degrees', pm >= 45, worst=f'{name}, {state}, crossover {fc / 1e6:.2f} MHz')

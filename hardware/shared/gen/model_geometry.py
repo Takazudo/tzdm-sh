@@ -71,19 +71,23 @@ HEADER_DOCS = {
     'src-idc2-54-01-05pzs-drawing': '6f20837d258eca403f1293ee810dce4edfd65b1278723b3ccd79851bca26cc60',
     'src-61201023021-ds': '261f22de9c40c0fbcee220d51adb132114c6bc2d45d9c75bbb358244b5105cde'}
 POT_PARAMS = {
-    'body_w': (10.0, 'dimensioned', 'rear view, 10.0 body width'),
-    'axis_to_top': (5.5, 'dimensioned', 'rear view, 5.5 shaft axis to body top'),
-    'axis_to_bottom': (5.5, 'scaled', 'rear view line work, about 5.5 below the axis'),
+    'body_w': (9.8, 'dimensioned', 'terminal view, 9.8 body width'),
+    'axis_to_top': (5.5, 'dimensioned', 'terminal view, 5.5 shaft axis to body top'),
+    'axis_to_bottom': (5.5, 'scaled', 'terminal view line work, 5.5 below the axis'),
     'housing_depth': (6.8, 'dimensioned', 'side view, 6.8 from the seating face to the housing front'),
-    'front_feature': (1.2, 'dimensioned', 'side view, 1.2 lugs ahead of the housing front'),
-    'front_feature_half': (4.25, 'scaled', 'side view line work, half height of the front plate'),
-    'shaft_d': (6.0, 'dimensioned', 'F-Type shaft 6.0 +0.0/-0.1'),
-    'shaft_l': (20.0, 'dimensioned', 'F-Type table, L = 20 +/-0.5 from the seating face'),
-    'terminal_len': (3.8, 'dimensioned', 'side view, 3.8 behind the seating face (tab tip; the terminals scale shorter)'),
-    'knob_d': (12.0, 'trial', 'UNSOURCED, project trial'),
+    'rivet_h': (0.8, 'dimensioned', 'side view, 0.8 rivets ahead of the housing front'),
+    'block_w': (9.0, 'scaled', 'terminal view line work, width of the terminal block'),
+    'block_out': (6.4, 'scaled', 'terminal view line work, shaft axis to the outer face of the terminal block'),
+    'block_from': (2.5, 'scaled', 'side view line work, height of the terminal block above the seating face'),
+    'block_to': (6.3, 'scaled', 'side view line work, upper end of the terminal block'),
+    'collar_d': (7.0, 'dimensioned', 'top view, dia 7.0'),
+    'collar_h': (8.2, 'dimensioned', 'side view, 8.2 from the seating face to the front of the collar'),
+    'shaft_d': (6.0, 'dimensioned', 'side view, dia 6.0 +0/-0.1; the knurled shaft is the knob'),
+    'shaft_l': (25.0, 'dimensioned', 'side view, L = 25 +/-0.5 from the seating face'),
+    'terminal_len': (3.5, 'dimensioned', 'side view, 3.5 behind the seating face; the mounting tabs reach 3.8'),
 }
 RP = {k: v[0] for k, v in POT_PARAMS.items()}
-POT_DOCS = {'src-ptv09a-4020f-a504-ds': '411cdb6a62e61f9c5bc2df76ed64ee21d7bcfbee035c1ba36beff08c43f28558'}
+POT_DOCS = {'src-rv09af-40-25k-a1m-ds': '6324b7db30a8e96f6e3cc216f1d6f574b4736b7c8446d044fa734376a92046a4'}
 BUTTON_PARAMS = {
     'body': (6.2, 'dimensioned', '13.0 mm height drawing, 6.2 x 6.2'),
     'body_h': (3.45, 'dimensioned', '13.0 mm height drawing, 3.45'),
@@ -184,11 +188,14 @@ def header_features() -> list[dict]:
 
 
 def pot_features() -> list[dict]:
-    """SLEW: housing, front plate, shaft and the terminals behind the board face. The shaft axis is the origin."""
-    w, front = RP['body_w'] / 2, RP['housing_depth'] + RP['front_feature']
-    own = [dict(name='housing', shape=('rect', -w, -RP['axis_to_top'], w, RP['axis_to_bottom']), h=(0.0, RP['housing_depth']), fid='derived'),
-           dict(name='plate', shape=('rect', -w, -RP['front_feature_half'], w, RP['front_feature_half']), h=(RP['housing_depth'], front), fid='derived'),
-           dict(name='shaft', shape=('circle', 0.0, 0.0, RP['shaft_d']), h=(front, RP['shaft_l']), fid='derived')]
+    """SLEW: housing, terminal block, collar, shaft and the terminals behind the board face. The shaft axis is the origin."""
+    w, d, block = RP['body_w'] / 2, RP['housing_depth'], RP['block_w'] / 2
+    housing = ('rect', -w, -RP['axis_to_top'], w, RP['axis_to_bottom'])
+    own = [dict(name='housing', shape=housing, h=(0.0, d), fid='derived'),
+           dict(name='rivets', shape=housing, h=(d, d + RP['rivet_h']), fid='derived'),
+           dict(name='block', shape=('rect', -block, RP['axis_to_bottom'], block, RP['block_out']), h=(RP['block_from'], RP['block_to']), fid='derived'),
+           dict(name='collar', shape=('circle', 0.0, 0.0, RP['collar_d']), h=(d, RP['collar_h']), fid='derived'),
+           dict(name='shaft', shape=('circle', 0.0, 0.0, RP['shaft_d']), h=(RP['collar_h'], RP['shaft_l']), fid='derived')]
     return own + [dict(name=f'terminal-{n}', shape=_box(*p['hole'], p['at']), h=(-RP['terminal_len'], 0.0), fid='envelope')
                   for n, p in pads(spec.POT_FP).items()]
 
@@ -471,10 +478,9 @@ PART_RECEIPTS = {
                        HEADER_PARAMS, HEADER_DOCS,
                        ['XUNPU drawing IDC2.54-01-NPZS rev A (LCSC mirror): SHEET 1F1', _WURTH, 'Dimensions as read for Takazudo/tzdm-osc@3aed1b9 (geom-idc2-54-01-05pzs receipt)'],
                        ['side of the key slot against pin 1', 'height of a mated cable']),
-    spec.POT_FP: ('geom-ptv09a-4020f-a504', 'rec-ptv09a-4020f-a504', 'Bourns', 'PTV09A-4020F-A504', '9 mm pot with the 20 mm F shaft',
-                  POT_PARAMS, POT_DOCS, ['Bourns PTV09 Series data sheet, rev 01/25: PTV09A-4 side and rear views, F-Type shaft table',
-                                         'Dimensions as read for Takazudo/tzdm-osc@87f8784 (geom-ptv09a-4025f-b103 receipt)'],
-                  ['shaft and knob above the panel', 'fit of the tabs in the slots']),
+    spec.POT_FP: ('geom-rv09af-40-25k', 'rec-rv09af-40-25k-a1m', 'Alpha', 'RV09AF-40-25K-A1M', 'Small 9 mm pot with a 25 mm knurled shaft and no knob',
+                  POT_PARAMS, POT_DOCS, ['Alpha specification SP26010053 of the linear 1 MOhm part, drawing SLH-214-101: side view, terminal view, P.C.B. mounting hole detail'],
+                  ['fit of one real part in the drilled holes', 'shaft wobble in the panel hole']),
     spec.BUTTON_FP: ('geom-pts645sm13smtr92', 'rec-pts645sm13smtr92', 'C&K', 'PTS645SM13SMTR92 LFS', 'Tact switch with a 13 mm stem',
                      BUTTON_PARAMS, BUTTON_DOCS, ['C&K PTS645 Series data sheet, page B-92: 13.0 MM HEIGHT ONLY and PCB LAYOUT'],
                      ['stem position in the panel hole after hand soldering', 'height above the panel at rest and pressed']),

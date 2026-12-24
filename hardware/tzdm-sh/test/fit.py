@@ -49,11 +49,11 @@ SHROUD_TOL = 0.15       # XUNPU drawing, width and height
 SHROUD_L_TOL = 0.15     # half of the +/-0.3 on the length
 SIDE_GAP = 0.2          # trial room between a rear part and the side of the shroud
 POT_TOL = 0.2           # trial, no tolerance is printed for the housing
-SHAFT_L_TOL = 0.5       # Bourns, shaft length
+SHAFT_L_TOL = 0.5       # Alpha, shaft length
 STEM_TOL = 0.1          # C&K, height; also used for the stem diameter
 STEM_OUT = 1.0          # trial: the pressed stem still stands out of the panel this much
-KNOBS, FINGER = (10.0, 12.0), 4.0  # trial knob diameters; trial room for a finger
-SHAFT_OUT = 6.0         # trial grip of a knob on the shaft
+FINGER = 4.0            # trial room for a finger
+SHAFT_OUT = 10.0        # trial: the bare shaft, which is the knob, stands out of the panel this much
 DECOUPLING_MAX = 3.0    # brief: 100 nF within 3 mm of the supply pin
 NEAR_MAX = 4.0          # trial: timing parts to the one-shot, regulator input capacitor to its pin
 HOLD_MAX = 5.0          # trial: hold capacitor to the switch and to the op amp
@@ -166,14 +166,14 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     heads = [circle(x, y, SCREW_HEAD_D) for x, y, *_ in d['fix'].values()]
     around = lambda refs, dia: [circle(parts[r]['x'], parts[r]['y'], dia) for r in refs]
     nuts, stem, plugs = around(jacks, G.P['nut_d']), around(['SW1'], G.BP['stem_d'])[0], {w: around(jacks, w) for w in (PLUG_D, PLUG_D_WIDE)}
-    knob = around(['RV1'], max(KNOBS))[0]
+    knob = around(['RV1'], G.RP['shaft_d'])[0]
     row('screw head inside the panel sides', min(min(s[1] - 3 - face[1], face[3] - s[1] - 3) for s in heads), AXIS_ERR, 'position 0.10')
     row('nut inside the panel sides', min(min(n[1] - 4 - face[1], face[3] - n[1] - 4) for n in nuts), AXIS_ERR, 'position 0.10')
     row('screw head to a nut or 10 mm plug', min(G.clearance(a, b) for a in heads for b in nuts + plugs[PLUG_D_WIDE]), PLUG_ALLOW, 'trial 0.6')
     row('button stem to a 10 mm plug', min(G.clearance(stem, p) for p in plugs[PLUG_D_WIDE]), FINGER, 'trial 4.0 for a finger')
-    row('12 mm knob to a 10 mm plug', min(G.clearance(knob, p) for p in plugs[PLUG_D_WIDE]), FINGER, 'trial 4.0 for a finger')
+    row('pot shaft to a 10 mm plug', min(G.clearance(knob, p) for p in plugs[PLUG_D_WIDE]), FINGER, 'trial 4.0 for a finger')
     row('10 mm plug to a plug in the same module next door', SLOT - PLUG_D_WIDE, PLUG_ALLOW, 'trial 0.6')
-    row('12 mm knob to the same knob next door', SLOT - max(KNOBS), PLUG_ALLOW, 'trial 0.6')
+    row('pot shaft to the same shaft next door', SLOT - G.RP['shaft_d'], PLUG_ALLOW, 'trial 0.6')
 
     # Rear parts, header and cable
     row('rear part to a pad that is soldered by hand', min(G.clearance(s, c) for s in package.values() for cs in by_hand.values() for c in cs), SOLDER_GAP, 'trial 0.5')
@@ -213,14 +213,14 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     row('drawn card thickness', 0.001 - abs(d['card_t'] - L.BOARD_T), 0.0, 'none')
     row('jack terminal beyond the card rear', G.P['terminal_len'] - d['card_t'], BODY_TOL + d['card_t'] * 0.1 + 0.5,
         'terminal 0.15, card 10 %, trial 0.5 solder length')
-    row('pot front behind the panel', front - G.RP['housing_depth'] - G.RP['front_feature'], POT_TOL + BODY_TOL, 'housing 0.20, jack body 0.15')
+    row('pot front behind the panel', front - G.RP['collar_h'], POT_TOL + BODY_TOL, 'housing 0.20, jack body 0.15')
     for t in (L.PANEL_T,):
         tol = BODY_TOL + t * PANEL_T_TOL
         row(f'spare thread in front of the nut, {t} panel', G.P['bushing_h'] - t - G.P['washer_h'] - G.P['nut_h'],
             tol + NUT_TOL + SPARE_THREAD_MIN, 'thread 0.15, panel 10 %, nut 0.10, trial 0.5 left')
         row(f'pressed button above a {t} panel', G.BP['height'] - G.BP['travel'] - front - t, tol + STEM_TOL + STEM_OUT,
             'jack body 0.15, panel 10 %, stem 0.10, trial 1.0 left')
-        row(f'pot shaft above a {t} panel', G.RP['shaft_l'] - front - t, tol + SHAFT_L_TOL + SHAFT_OUT, 'jack body 0.15, panel 10 %, shaft 0.50, trial 6.0 for a knob')
+        row(f'pot shaft above a {t} panel', G.RP['shaft_l'] - front - t, tol + SHAFT_L_TOL + SHAFT_OUT, 'jack body 0.15, panel 10 %, shaft 0.50, trial 10.0 to turn it')
     return rows
 
 
@@ -282,10 +282,10 @@ MUTATIONS = {
     'a small jack hole': ('jack thread', lambda d: _hole(d, 'J3', 6.2)),
     'a small pot hole': ('pot shaft in its', lambda d: _hole(d, 'RV1', 6.2)),
     'a small button hole': ('button stem in its', lambda d: _hole(d, 'SW1', 3.8)),
-    'a screw slot at the side': ('beside a screw slot', lambda d: _slot(d, 'H2', dx=-0.2)),
+    'a screw slot at the side': ('beside a screw slot', lambda d: _slot(d, 'H2', dx=-0.45)),
     'a screw slot near a front part': ('screw head to a nut', lambda d: _slot(d, 'H1', dy=12.0)),
     'a button close to a plug': ('button stem to a 10 mm plug', lambda d: _move(d, 'J2', dy=-3.5)),
-    'a knob close to a plug': ('knob to a 10 mm plug', lambda d: _move(d, 'J3', dy=-12.0)),
+    'a pot close to a plug': ('pot shaft to a 10 mm plug', lambda d: _move(d, 'J3', dy=-15.0)),
     'a header behind the IN jack': ('solder joints of another part', lambda d: _shift(d, 'P1', dy=-9.0)),
     'a part on a jack terminal': ('rear part to a pad', lambda d: _shift(d, 'R7', dx=5.0, dy=3.0)),
     'a shroud past the card side': ('shroud inside the card', lambda d: _shift(d, 'P1', dx=-0.3)),
