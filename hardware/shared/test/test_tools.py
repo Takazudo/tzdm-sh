@@ -92,13 +92,11 @@ def exercise(T, X, G, verify, work: Path, variant: str) -> None:
     first_solid = {'WQP518MA': 'body~front', 'PTL30-10R0-103B2': 'body~front', 'PTS645SM13SMTR92 LFS': 'body~front', 'BH254VS-10P': 'insulator~rear'}
     want = {f'{r}~{first_solid[p["mpn"]]}~derived' if p['mpn'] in first_solid else f'{r}~package~rear~family' for r, p in placed.items()}
     assert want <= nodes, f'missing from the model: {sorted(want - nodes)}'
-    assert any('B_Paste' in f for f in X.gerbers(pcb, out / 'gerber')), 'no rear paste layer'
+    files = X.gerbers(pcb, out / 'gerber')
+    assert all(any(f'{side}_Paste' in f for f in files) for side in 'FB'), 'a paste layer is missing'
     X.bom(pcb, out / 'bom.csv')
-    by_hand = [row for row in (out / 'bom.csv').read_text().splitlines() if 'by hand' in row]
-    assert len(by_hand) == 3, f'jacks, slider and button are soldered by hand, the parts list says {by_hand}'
     X.placement(pcb, out / 'placement.csv')
-    listed = {row.split(',')[0] for row in (out / 'placement.csv').read_text().splitlines()[1:]}
-    assert listed == {r for r, p in T.spec.placed(variant).items() if p['footprint'] not in T.spec.HAND_SOLDERED}, 'the placement file does not list exactly the parts for the machine'
+    X.check_placement(pcb, out / 'bom.csv', out / 'placement.csv')
     X.assembly_drawing(pcb, out / 'assembly.svg', variant)
     X.layer_svg(pcb, out / 'rear.svg', 'B.Cu,B.Silkscreen,Edge.Cuts', mirror=True)
     X.render(pcb, out / 'rear.png', 'bottom', 600, 900)

@@ -12,7 +12,6 @@ VARIANT = 'tzdm-sh'
 JACK_FP, SLIDER_FP, BUTTON_FP = 'Jack_3.5mm_QingPu_WQP518MA', 'Slider_Bourns_PTL30', 'SW_CK_PTS645_SMTR92'
 HEADER_FP = 'IDC-Header_2x05_P2.54mm_Vertical_SMD_XFCN_BH254VS-10P'
 FRONT = (JACK_FP, SLIDER_FP, BUTTON_FP)                 # on the front of the board; every other part is on the rear
-HAND_SOLDERED = FRONT                                   # not in the placement file
 DRAWN = (*FRONT, HEADER_FP)                             # models from model_geometry.py, not KiCad package models
 GND, VCC, VEE, P5V = 'GND', 'VCC', 'VEE', '+5V'
 GLOBAL = (GND, VCC, VEE, P5V)

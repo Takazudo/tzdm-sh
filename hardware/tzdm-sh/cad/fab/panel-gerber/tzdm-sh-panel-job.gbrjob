@@ -41,6 +41,11 @@
       "FilePolarity": "Positive"
     },
     {
+      "Path": "tzdm-sh-panel-F_Paste.gtp",
+      "FileFunction": "SolderPaste,Top",
+      "FilePolarity": "Positive"
+    },
+    {
       "Path": "tzdm-sh-panel-B_Paste.gbp",
       "FileFunction": "SolderPaste,Bot",
       "FilePolarity": "Positive"
