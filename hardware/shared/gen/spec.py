@@ -9,7 +9,7 @@ from core import Instance, Part, Sheet, designator
 
 LIB = 'tzdm-sh'
 VARIANT = 'tzdm-sh'
-JACK_FP, SLIDER_FP, BUTTON_FP = 'Jack_3.5mm_QingPu_WQP518MA', 'Slider_Bourns_PTL30', 'SW_CK_PTS645_SMTR92'
+JACK_FP, SLIDER_FP, BUTTON_FP = 'Jack_3.5mm_HOAUC_PJ301CM', 'Slider_Bourns_PTL30', 'SW_CK_PTS645_SMTR92'
 HEADER_FP = 'IDC-Header_2x05_P2.54mm_Vertical_SMD_XFCN_BH254VS-10P'
 FRONT = (JACK_FP, SLIDER_FP, BUTTON_FP)                 # on the front of the board; every other part is on the rear
 DRAWN = (*FRONT, HEADER_FP)                             # models from model_geometry.py, not KiCad package models
@@ -20,7 +20,7 @@ FRONT_NAMES = {**JACKS, 'SW1': 'SAMPLE', 'RV1': 'SLEW'}
 
 # kind: (symbol, prefix, value, footprint, MPN, manufacturer, LCSC code; empty = none)
 LINES = {
-    'jack': ('WQP518MA', 'J', 'WQP518MA', JACK_FP, 'WQP518MA', 'Qingpu', ''),
+    'jack': ('PJ301CM', 'J', 'PJ301CM', JACK_FP, 'HYCW-PJ301CM-146B', 'HOAUC', 'C56407603'),
     'slider': ('PTL30', 'RV', '10k linear, red lamp', SLIDER_FP, 'PTL30-10R0-103B2', 'Bourns', 'C17590043'),
     'button': ('PTS645_SMT', 'SW', 'PTS645SM13SMTR92', BUTTON_FP, 'PTS645SM13SMTR92 LFS', 'C&K', 'C285488'),
     'opamp': ('OPA4197IPWR', 'U', 'OPA4197IPWR', 'TSSOP-14_4.4x5mm_P0.65mm', 'OPA4197IPWR', 'Texas Instruments', 'C2057327'),

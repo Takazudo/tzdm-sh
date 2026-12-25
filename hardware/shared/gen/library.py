@@ -29,6 +29,8 @@ from core import block  # noqa: E402
 LIBDIR = HERE.parent / 'lib'
 SOURCE = {'repository': 'https://github.com/Takazudo/tzdm-osc', 'commit': '87f8784da3b4b57fe1f4a2c9a7a963c74fe0aa1e'}
 # Symbols and files that come from another module than SOURCE.
+JACK = {'repository': 'https://github.com/Takazudo/tzdm-central', 'commit': '70f7b1be24107650977f50a60f91b6d41b603843',
+        'symbol': 'catalog/symbols/PJ301CM.kicad_sym', 'footprint': f'catalog/footprints/{spec.JACK_FP}.kicad_mod'}
 OTHERS = {
     'tzdm-ar': {'commit': '4aa363bd57974b4f38a6c7af1dca574870dfb565', 'symbols': ('LM13700', 'BCM857BS', 'PTL30'),
                 'files': (f'{spec.LIB}.pretty/{spec.SLIDER_FP}.kicad_mod', f'{spec.LIB}.pretty/SOT-363_SC-70-6.kicad_mod',
@@ -36,7 +38,7 @@ OTHERS = {
     'tzdm-fold': {'commit': '02cf27f460a49e0f0f934b142dc9784971832e57', 'symbols': ('BAV99',), 'files': ()}}
 THERE = 'hardware/shared/lib'
 SYM, RECEIPT = f'{spec.LIB}.kicad_sym', 'library-receipts.json'
-SYMBOLS = ('WQP518MA', 'OPA4197IPWR', 'TMUX6112PWR', 'LM393BIPWR', 'BAV199-7-F', 'BAT54S', 'D_Schottky', 'Polyfuse', 'Conn_02x05_Odd_Even',
+SYMBOLS = ('OPA4197IPWR', 'TMUX6112PWR', 'LM393BIPWR', 'BAV199-7-F', 'BAT54S', 'D_Schottky', 'Polyfuse', 'Conn_02x05_Odd_Even',
            'R', 'C', 'PWR_FLAG')
 BUTTON, HEADER = (f'{spec.LIB}.pretty/{fp}.kicad_mod' for fp in (spec.BUTTON_FP, spec.HEADER_FP))
 FOOTPRINTS = sorted({p.footprint.split(':')[1] for s in spec.SHEETS for p in s.parts if p.footprint} - {spec.BUTTON_FP, spec.HEADER_FP})
@@ -146,7 +148,9 @@ def build(checkouts: Path) -> dict[str, bytes]:
     for f in dict.fromkeys([*copied, *home]):
         name = home.get(f, 'tzdm-osc')
         sources[f] = (name, f'{THERE}/{f.replace(spec.LIB, name)}')
-    commits = {'tzdm-osc': SOURCE['commit'], **{name: other['commit'] for name, other in OTHERS.items()}}
+    jack_file = f'{spec.LIB}.pretty/{spec.JACK_FP}.kicad_mod'
+    sources[jack_file] = ('tzdm-central', JACK['footprint'])
+    commits = {'tzdm-central': JACK['commit'], 'tzdm-osc': SOURCE['commit'], **{name: other['commit'] for name, other in OTHERS.items()}}
     raw = {k: show(path, name, commits[name]) for k, (name, path) in sources.items()}
     out = {k: v.replace(sources[k][0].encode(), spec.LIB.encode()) if k.endswith('.kicad_mod') else v for k, v in raw.items()}
     symbols = [block(raw[SYM].decode(), f'(symbol "{name}"').replace('tzdm-osc', spec.LIB) for name in SYMBOLS]
@@ -156,6 +160,9 @@ def build(checkouts: Path) -> dict[str, bytes]:
         library = show(path, name, other['commit'])
         symbols += [block(library.decode(), f'(symbol "{symbol}"').replace(name, spec.LIB) for symbol in other['symbols']]
         other_symbols[name] = {'symbols': list(other['symbols']), 'from': path, 'source_sha256': sha(library)}
+    jack = show(JACK['symbol'], 'tzdm-central', JACK['commit'])
+    symbols += [block(jack.decode(), '(symbol "PJ301CM"').replace('tzdm-central', spec.LIB)]
+    other_symbols['tzdm-central'] = {'symbols': ['PJ301CM'], 'from': JACK['symbol'], 'source_sha256': sha(jack)}
     symbols += OWN_SYMBOLS
     out[SYM] = ('(kicad_symbol_lib\n  (version 20241209)\n  (generator "tzdm_sh_library")\n  (generator_version "10.0")\n  '
                 + '\n  '.join(symbols) + '\n)\n').encode()
@@ -167,8 +174,9 @@ def build(checkouts: Path) -> dict[str, bytes]:
     (LIBDIR / BUTTON).write_bytes(button_footprint())
     (LIBDIR / HEADER).write_bytes(header_footprint())
     out |= drawn()
-    origin = {name: json.loads(show(f'{THERE}/{RECEIPT}', name, commit))['files'] for name, commit in commits.items()}
-    receipt = {'source': SOURCE, 'other_sources': {name: {'repository': f'https://github.com/Takazudo/{name}', 'commit': other['commit']} for name, other in OTHERS.items()},
+    origin = {name: json.loads(show(f'{THERE}/{RECEIPT}', name, commit))['files'] for name, commit in commits.items() if name != 'tzdm-central'}
+    receipt = {'source': SOURCE, 'other_sources': {name: {'repository': f'https://github.com/Takazudo/{name}', 'commit': other['commit']} for name, other in OTHERS.items()}
+               | {'tzdm-central': {'repository': JACK['repository'], 'commit': JACK['commit']}},
                'files': {}}
     for k, v in sorted(out.items()):
         entry = {'sha256': sha(v)}

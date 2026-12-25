@@ -373,7 +373,7 @@ Keep routine tool chatter out of the report. Update next actions when the projec
 
 After a board or panel change, rebuild with `hardware/tzdm-sh/cad/build.py`, then run `pnpm viewer:pin` and `python3 verification/bom_pages.py`, and review the diff.
 
-`hardware/shared/gen/spec.py` is the only circuit source. The board geometry is in `hardware/tzdm-sh/cad/layout.py`. The jack pad drills are held; see the `component-qingpu-wqp518ma` record. Every board is digital work on physical hold: no check here is a fit or bench result.
+`hardware/shared/gen/spec.py` is the only circuit source. The board geometry is in `hardware/tzdm-sh/cad/layout.py`. No real jack has been tried in the holes; see the `component-hoauc-hycw-pj301cm-146b` record. Every board is digital work on physical hold: no check here is a fit or bench result.
 
 ## Deployment
 

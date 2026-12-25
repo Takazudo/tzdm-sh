@@ -11,6 +11,10 @@
     "tzdm-fold": {
       "repository": "https://github.com/Takazudo/tzdm-fold",
       "commit": "02cf27f460a49e0f0f934b142dc9784971832e57"
+    },
+    "tzdm-central": {
+      "repository": "https://github.com/Takazudo/tzdm-central",
+      "commit": "70f7b1be24107650977f50a60f91b6d41b603843"
     }
   },
   "files": {
@@ -176,8 +180,8 @@
       "sha256": "5efb94e2162e564a45b873a7b953837d44471c6aa129b9e35711fbf5ad2dbcdf",
       "generated_by": "hardware/shared/gen/model_geometry.py"
     },
-    "tzdm-sh.3dshapes/Jack_3.5mm_QingPu_WQP518MA.wrl": {
-      "sha256": "efa0553ed190ae68a7569a9b7a22410fc3c1272a6b01404acc505b47a265ae58",
+    "tzdm-sh.3dshapes/Jack_3.5mm_HOAUC_PJ301CM.wrl": {
+      "sha256": "26935de19994d58f57361da730d63f3c06b89a3eae6d1a6f6bc819f002c9a78a",
       "generated_by": "hardware/shared/gen/model_geometry.py"
     },
     "tzdm-sh.3dshapes/SW_CK_PTS645_SMTR92.wrl": {
@@ -189,7 +193,7 @@
       "generated_by": "hardware/shared/gen/model_geometry.py"
     },
     "tzdm-sh.kicad_sym": {
-      "sha256": "f0c03bd38a8955cf2af5afbadaf269d239ff6ab76fa8a31c101c3981ab11c4c2",
+      "sha256": "f7b2cc2a0e2751d995b9e1613dd8469472b66d9ca8bc81ae28d9dce848974d59",
       "from": "hardware/shared/lib/tzdm-osc.kicad_sym",
       "source_sha256": "54b14166dc2f4b27cac79dc7a37c57f27c691c01e1b40bde446fda3f0e7d4fb4",
       "change": "selected symbols, library name; regulator, one-shot, double diode and button symbols drawn by library.py",
@@ -209,6 +213,13 @@
           ],
           "from": "hardware/shared/lib/tzdm-fold.kicad_sym",
           "source_sha256": "09261a07296fc98de7861b73989de18a8984d270f2a59d1a0fc58382b1190246"
+        },
+        "tzdm-central": {
+          "symbols": [
+            "PJ301CM"
+          ],
+          "from": "catalog/symbols/PJ301CM.kicad_sym",
+          "source_sha256": "d4b58b979c27fb46516cf642e64c9895b140e1aa42c5e3742135ed145b174ac7"
         }
       }
     },
@@ -234,11 +245,12 @@
       "sha256": "f4014e4634d3f63c7c87ebd253150c66666024ee5978ddf2050a7057e800681c",
       "generated_by": "hardware/shared/gen/library.py"
     },
-    "tzdm-sh.pretty/Jack_3.5mm_QingPu_WQP518MA.kicad_mod": {
-      "sha256": "dadce1db5bea4813f591af62e0b08e65352234dd0e0a60d1dd3fef179db1a30a",
-      "from": "hardware/shared/lib/tzdm-osc.pretty/Jack_3.5mm_QingPu_WQP518MA.kicad_mod",
-      "source_sha256": "c1be6dbc50b93a563e72c93702b9e8fa9f8c4e79a4a4127b004f21c2d41262fd",
-      "change": "library name only"
+    "tzdm-sh.pretty/Jack_3.5mm_HOAUC_PJ301CM.kicad_mod": {
+      "sha256": "0ae912844c41f42e49df4c31f27dba9e86394f8fdc119ea54d88b7d6ce0ab056",
+      "from": "catalog/footprints/Jack_3.5mm_HOAUC_PJ301CM.kicad_mod",
+      "source_sha256": "54e98d358efac0b91c049ef4975e6bb1cbdffc0bea6418643366aabb75af535e",
+      "change": "library name only",
+      "repository": "https://github.com/Takazudo/tzdm-central"
     },
     "tzdm-sh.pretty/R_0603_1608Metric.kicad_mod": {
       "sha256": "9acc5538673e3ac852bfe5f2efde728fc10f86c75c942187e18ef2d09bda20f8",

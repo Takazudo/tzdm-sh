@@ -181,7 +181,7 @@ def signal_deck(library: Path, control: str, vin='DC 0', gate='DC 0', rail=12.0,
     for ref, p in spec.placed().items():
         kind, at = p['MPN'], lambda pin: AT[ref, pin]
         near = BEFORE & {n for (r, _), n in AT.items() if r == ref}
-        if p['sheet'] not in ('signal', 'power') or kind == 'WQP518MA' or (p['sheet'] == 'signal' and ref != 'U2' and (near if vendor else sampling and not near and ref != 'R4')):
+        if p['sheet'] not in ('signal', 'power') or kind == 'HYCW-PJ301CM-146B' or (p['sheet'] == 'signal' and ref != 'U2' and (near if vendor else sampling and not near and ref != 'R4')):
             continue
         if ref == 'P1':
             lines += [f'VRAIL{pin} {at(pin)} 0 DC {dc}' for pin, dc in (('9', rail), ('1', -rail))]

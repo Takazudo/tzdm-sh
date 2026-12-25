@@ -81,7 +81,7 @@ def exercise(T, X, G, verify, work: Path, variant: str) -> None:
     assert {r: p['mpn'] for r, p in placed.items()} == kinds, 'parts on the board differ from the specification'
     solids = [f for p in placed.values() for f in G.placed_features(p, 1.6, 1.6)]
     assert not G.conflicts(solids), G.conflicts(solids)
-    under = dict(placed['R8'], x=placed['J1']['x'], y=placed['J1']['y'] + 4.92)
+    under = dict(placed['R8'], x=placed['J1']['x'], y=placed['J1']['y'] + 4.5)
     if not any('terminal-T' in c for c in G.conflicts(G.placed_features(under, 1.6) + solids)):
         raise SystemExit(f'FAIL {variant}: a part under a jack terminal was not reported')
     for name in ('a.glb', 'b.glb'):
@@ -89,7 +89,7 @@ def exercise(T, X, G, verify, work: Path, variant: str) -> None:
     glb = (out / 'a.glb').read_bytes()
     assert glb == (out / 'b.glb').read_bytes(), 'second model differs'
     nodes = {n.get('name', '') for n in json.loads(glb[20:20 + struct.unpack('<I', glb[12:16])[0]])['nodes']}
-    first_solid = {'WQP518MA': 'body~front', 'PTL30-10R0-103B2': 'body~front', 'PTS645SM13SMTR92 LFS': 'body~front', 'BH254VS-10P': 'insulator~rear'}
+    first_solid = {'HYCW-PJ301CM-146B': 'body~front', 'PTL30-10R0-103B2': 'body~front', 'PTS645SM13SMTR92 LFS': 'body~front', 'BH254VS-10P': 'insulator~rear'}
     want = {f'{r}~{first_solid[p["mpn"]]}~derived' if p['mpn'] in first_solid else f'{r}~package~rear~family' for r, p in placed.items()}
     assert want <= nodes, f'missing from the model: {sorted(want - nodes)}'
     files = X.gerbers(pcb, out / 'gerber')

@@ -143,7 +143,7 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
 
     parts, every, card, face = d['parts'], solids(d), d['card'], d['face']
     body = {(f['ref'], f['name']): f for f in every}
-    jacks = [ref for ref, p in parts.items() if p['mpn'] == 'WQP518MA']
+    jacks = [ref for ref, p in parts.items() if p['mpn'] == 'HYCW-PJ301CM-146B']
     header, shroud, cable = parts['P1'], body['P1', 'insulator'], body['P1', 'idc-socket']
     fronts = {**{ref: body[ref, 'body']['shape'] for ref in jacks}, 'SW1': body['SW1', 'body']['shape'], 'RV1': body['RV1', 'body']['shape']}
     package = {f['ref']: G.grow(f['shape'], -COURTYARD) for f in every if f['name'] == 'package'}
@@ -314,7 +314,7 @@ MUTATIONS = {
     'a button against the IN jack': ('front body to the next', lambda d: _move(d, 'SW1', dy=6.0)),
     'a slider over the IN jack joints': ('solder joints of another part', lambda d: _move(d, 'RV1', dy=-1.5)),
     'a jack on the button pads': ('front body to the button pads', lambda d: _move(d, 'J1', dy=4.4)),
-    'jacks moved up': ('pad copper to the card edge', lambda d: _move(d, 'J1', dy=-0.1)),
+    'jacks moved up': ('pad copper to the card edge', lambda d: _move(d, 'J1', dy=-0.5)),
     'OUT past the card end': ('front body inside the card ends', lambda d: _move(d, 'J3', dy=9.1)),
     'a card that is too tall': ('card height', lambda d: _set(d, 'card', y1=d['card'][4] + 0.2)),
     'a card that is too wide': ('card inside the 15.24 slot', lambda d: _set(d, 'card', x1=d['card'][3] + 0.3)),
