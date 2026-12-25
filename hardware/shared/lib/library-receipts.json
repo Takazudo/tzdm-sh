@@ -6,7 +6,7 @@
   "other_sources": {
     "tzdm-ar": {
       "repository": "https://github.com/Takazudo/tzdm-ar",
-      "commit": "97358e107aa8164d04c2de6faa7d92f36cef7ff5"
+      "commit": "4aa363bd57974b4f38a6c7af1dca574870dfb565"
     },
     "tzdm-fold": {
       "repository": "https://github.com/Takazudo/tzdm-fold",
@@ -189,7 +189,7 @@
       "generated_by": "hardware/shared/gen/model_geometry.py"
     },
     "tzdm-sh.kicad_sym": {
-      "sha256": "46fe4b5b322c4b8afe91c264f120a2b4e6dc3c4f9c8ba4f719cc5479a495beb2",
+      "sha256": "f0c03bd38a8955cf2af5afbadaf269d239ff6ab76fa8a31c101c3981ab11c4c2",
       "from": "hardware/shared/lib/tzdm-osc.kicad_sym",
       "source_sha256": "54b14166dc2f4b27cac79dc7a37c57f27c691c01e1b40bde446fda3f0e7d4fb4",
       "change": "selected symbols, library name; regulator, one-shot, double diode and button symbols drawn by library.py",
@@ -201,7 +201,7 @@
             "PTL30"
           ],
           "from": "hardware/shared/lib/tzdm-ar.kicad_sym",
-          "source_sha256": "3cc2d73f18602e0ce48a28d519a5c0a8991a3a13a4f9f9cb7c95b1e329a061f2"
+          "source_sha256": "50b5c1547fdcce9ab7ec06e7101f585c2054c6d297ca7363de3e6b723b084247"
         },
         "tzdm-fold": {
           "symbols": [

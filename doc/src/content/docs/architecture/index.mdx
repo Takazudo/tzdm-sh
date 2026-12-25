@@ -44,7 +44,7 @@ flowchart LR
 
 ## The lamp in the slider shows the voltage at OUT
 
-Half 2 of the LM13700 sends a current that follows OUT into the lamp: 0.21 mA at 1 V, 0.82 mA at 5 V, 1.06 mA at 10 V. At 0 V and below the lamp is dark, and a BAV99 takes the reverse current. The data sheet does not say which lamp pin is the anode; that is a [hold](/docs/project/next-actions/).
+Half 2 of the LM13700 sends a current that follows OUT into the lamp: 0.21 mA at 1 V, 0.82 mA at 5 V, 1.06 mA at 10 V. At 0 V and below the lamp is dark, and a BAV99 takes the reverse current. Plus of the lamp is pin B and minus is pin E; pin L is a dummy terminal (Bourns PTL data sheet, page 4, figure Circuit). No real slider was lit yet; that is a [hold](/docs/project/next-actions/).
 
 ## The trigger and the button each make their own pulse
 
@@ -71,7 +71,7 @@ This part is its own sheet, `control`. Another module can take it with +5 V, VCC
 | `/signal/MOVE` | U6.5, U2.13, R5.1 | Output of the slew current; amplifier D compares it with `HELD` |
 | `/signal/SLEW` | R19.2, C11.1, U2.10 | After the slew |
 | `/signal/SPEED_B` | RV1.2, Q1.5 | Lever of the slider: sets the speed |
-| `/signal/LAMP` | U6.12, D6.2, D6.3, RV1.L | Lamp anode, if L is the anode |
+| `/signal/LAMP` | U6.12, D6.2, D6.3, RV1.B | Lamp anode |
 | `/signal/OUT` | J3.T, R6.2, R7.1 | Regulated at the jack |
 | `/SAMPLE` | D5.3, R18.1, U3.1 | The pulse; high closes the switch |
 | `/control/TRIG_G` | U4.1, R10.1, R11.2, U5.2 | High while TRIG is high |

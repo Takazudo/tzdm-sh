@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "central": "https://github.com/Takazudo/tzdm-central",
-  "commit": "94a3b91e8a4bc4e16a44d11d5bc1e960b08a4616",
+  "commit": "4453426ef4bc17f9bb61516dcf8369328548998b",
   "parts": [
     {
       "manufacturer": "Bourns",
@@ -25,8 +25,8 @@
           "conditions": "IF = 20 mA. The sheet gives no value at 1 mA, where the modules run the lamp."
         },
         "lamp-pins": {
-          "digest": "04b468a6ce200528",
-          "conditions": "The polarity is an assumption. Measure it on a real part before any board is ordered: a wrong reading keeps the lamps dark."
+          "digest": "83c4a60f9f2d6e7d",
+          "conditions": "The hole drawing names the terminals without a polarity; only the figure Circuit gives it. It holds for the whole PTL series and all lamp colours. The modules first used L as plus by mistake, which would have kept every lamp dark; corrected on 2026-12-25."
         },
         "lcsc-identity": {
           "digest": "ba4b9f4540e8d8b1",
@@ -42,7 +42,7 @@
         },
         "pcb-layout": {
           "digest": "55ecec27eb5f5fca",
-          "conditions": "30 mm travel. The drawing is read as seen from the lever side, because its mark 1 stands on the same side as in the top view."
+          "conditions": "30 mm travel. The drawing is read as seen from the lever side, because the bottom view of the same page shows the end with two terminals mirrored against it."
         },
         "pinout": {
           "digest": "6ba72de665c8486d",

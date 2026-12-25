@@ -33,7 +33,7 @@ This record in the catalog: [PTL30-10R0-103B2](/docs/components/catalog/#rec-ptl
 
 **Source state:** AVAILABLE
 
-**Coverage:** 5 open of 7 published
+**Coverage:** 4 open of 7 published
 
 ## Documents and package
 
@@ -95,17 +95,13 @@ Coverage is stated one domain at a time and is never rolled up. A domain marked 
 
 <EvidenceAnchor id="cov-ptl30-10r0-103b2-pinout" />
 
-**Coverage ID:** `cov-ptl30-10r0-103b2-pinout` · **Status:** OPEN
+**Coverage ID:** `cov-ptl30-10r0-103b2-pinout` · **Status:** COVERED
 
-**Reason:** The data sheet prints no polarity for the lamp and nothing about terminal B.
+**Reason:** The manufacturer document states these facts for the exact part.
 
 **Facts in this domain:**
 
 - [`fact-ptl30-10r0-103b2-pinout`](#fact-ptl30-10r0-103b2-pinout)
-- [`fact-ptl30-10r0-103b2-lamp-pins`](#fact-ptl30-10r0-103b2-lamp-pins)
-
-**Blocked by:** these facts must be resolved before the domain can close. Each is listed in full under Facts.
-
 - [`fact-ptl30-10r0-103b2-lamp-pins`](#fact-ptl30-10r0-103b2-lamp-pins)
 
 ### package and land
@@ -293,13 +289,13 @@ A value this project recorded about how the part is used here — a chosen opera
 
   **Fact:** `fact-ptl30-10r0-103b2-lamp-pins`
 
-  **Value:** The lamp is on L and E. The sheet does not print which one is the anode, and says nothing about B. The modules read L as the anode and E as the cathode and leave B free. · **Unit:** `NONE`
+  **Value:** The lamp stands between B and E: B is plus (anode), E is minus (cathode). L is a dummy terminal, and the modules leave it free. · **Unit:** `NONE`
 
-  **Conditions:** The polarity is an assumption. Measure it on a real part before any board is ordered: a wrong reading keeps the lamps dark.
+  **Conditions:** The hole drawing names the terminals without a polarity; only the figure Circuit gives it. It holds for the whole PTL series and all lamp colours. The modules first used L as plus by mistake, which would have kept every lamp dark; corrected on 2026-12-25.
 
-  **Verdict:** NEEDS BENCH · **Provenance:** UNVERIFIED
+  **Verdict:** PASS - primary-source confirmed · **Provenance:** PRIMARY-SPEC
 
-  **Evidence:** [`src-ptl30-10r0-103b2-ds`](#src-ptl30-10r0-103b2-ds) — Figure Mounting Hole Detail, physical PDF index 0
+  **Evidence:** [`src-ptl30-10r0-103b2-ds`](#src-ptl30-10r0-103b2-ds) — Figure Circuit: B (+), E (-), L = DUMMY TERMINAL, physical PDF index 3
 </EvidenceFact>
 
 <EvidenceFact>
@@ -323,7 +319,7 @@ A value this project recorded about how the part is used here — a chosen opera
 
   **Value:** `four_hole_row`=pitch 2.5, 7.5 wide: 2, 1, L, E; `holes`=6 x dia 1.1 +0.2/-0; `project`=drill 1.2, pad 1.9; `rows_mm`=40.0 apart; `two_hole_row`=3 opposite 1, B opposite E · **Unit:** `mm`
 
-  **Conditions:** 30 mm travel. The drawing is read as seen from the lever side, because its mark 1 stands on the same side as in the top view.
+  **Conditions:** 30 mm travel. The drawing is read as seen from the lever side, because the bottom view of the same page shows the end with two terminals mirrored against it.
 
   **Verdict:** NEEDS BENCH · **Provenance:** PRIMARY-SPEC
 
@@ -414,14 +410,14 @@ The mapping between schematic pins and PCB pads, or physical terminals for an ex
 
 <EvidenceDetails label="pin-assignments">
   <EvidenceTable label="pin-assignments">
-    | Symbol pin | Name        | Footprint pad | Function                                    |
-    | ---------- | ----------- | ------------- | ------------------------------------------- |
-    | `2`        | `WIPER`     | `2`           | wiper                                       |
-    | `1`        | `LOWER END` | `1`           | track end beside the four holes, lever down |
-    | `3`        | `UPPER END` | `3`           | track end beside the two holes, lever up    |
-    | `L`        | `LAMP L`    | `L`           | lamp, read as the anode                     |
-    | `E`        | `LAMP E`    | `E`           | lamp, read as the cathode                   |
-    | `B`        | `B`         | `B`           | not explained in the data sheet, left free  |
+    | Symbol pin | Name         | Footprint pad | Function                                    |
+    | ---------- | ------------ | ------------- | ------------------------------------------- |
+    | `2`        | `WIPER`      | `2`           | wiper                                       |
+    | `1`        | `LOWER END`  | `1`           | track end beside the four holes, lever down |
+    | `3`        | `UPPER END`  | `3`           | track end beside the two holes, lever up    |
+    | `L`        | `L`          | `L`           | dummy terminal, left free                   |
+    | `E`        | `LAMP MINUS` | `E`           | lamp, minus (cathode)                       |
+    | `B`        | `LAMP PLUS`  | `B`           | lamp, plus (anode)                          |
   </EvidenceTable>
 </EvidenceDetails>
 
@@ -434,7 +430,7 @@ Behaviour that is not a property of this part alone. Each interaction names the 
 <EvidenceAnchor id="int-ptl30-10r0-103b2-lamp" />
 
 - **Records involved:** `rec-ptl30-10r0-103b2` (this record)
-- **Conditions:** By simulation 0.21 mA at 1 V, 0.82 mA at 5 V and 1.06 mA at 10 V at OUT, dark at 0 V and below, if L is the anode. If E is the anode, the lamp stays dark. Measure one real part before the board is ordered, then judge the brightness.
+- **Conditions:** By simulation 0.21 mA at 1 V, 0.82 mA at 5 V and 1.06 mA at 10 V at OUT, dark at 0 V and below, with plus at B and minus at E. Light the lamp of one real part before the board is ordered, then judge the brightness.
 - **Verdict:** NEEDS BENCH
 
 **Facts this rests on:**
@@ -478,7 +474,7 @@ Every document cited above, with its identification, when it was retrieved, and 
 | Retrieved       | 2026-12-24      |
 | Printed page    | 1 (not printed) |
 
-**Locator:** Page 1: characteristics, Mounting Hole Detail and Schematic (index 0); page 2: 30 mm Length of Travel (index 1); tapers, How To Order and LED tables on the later pages
+**Locator:** Page 1: characteristics, Mounting Hole Detail and Schematic (index 0); page 2: 30 mm Length of Travel (index 1); page 4: tapers, Circuit with the lamp terminals, and How To Order (index 3); page 5: LED table (index 4)
 
 **Availability:** AVAILABLE
 

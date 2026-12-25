@@ -485,7 +485,7 @@ PART_RECEIPTS = {
                        ['side of the key slot against pin 1', 'height of a mated cable', 'force that the ten solder joints stand when the cable is pulled']),
     spec.SLIDER_FP: ('geom-ptl30-10r0-103b2', 'rec-ptl30-10r0-103b2', 'Bourns', 'PTL30-10R0-103B2', '30 mm slider with a red lamp in the lever, drawn in the middle of its travel',
                      SLIDER_PARAMS, SLIDER_DOCS, ['Bourns PTL Series data sheet: 30 mm Length of Travel, page 2, with Mounting Hole Detail'],
-                     ['which of the pins L and E is the anode, and what B is', 'terminal fit in the drilled holes', 'lever in the panel slot', 'brightness at about 1 mA']),
+                     ['lamp lit with plus at B and minus at E', 'terminal fit in the drilled holes', 'lever in the panel slot', 'brightness at about 1 mA']),
     spec.BUTTON_FP: ('geom-pts645sm13smtr92', 'rec-pts645sm13smtr92', 'C&K', 'PTS645SM13SMTR92 LFS', 'Tact switch with a 13 mm stem',
                      BUTTON_PARAMS, BUTTON_DOCS, ['C&K PTS645 Series data sheet, page B-92: 13.0 MM HEIGHT ONLY and PCB LAYOUT'],
                      ['stem position in the panel hole after hand soldering', 'height above the panel at rest and pressed']),

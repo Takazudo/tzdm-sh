@@ -15,6 +15,6 @@ See the [component catalog](/docs/components/catalog/) and [cross-component rule
 
 ## Open review points
 
-- The data sheet prints no polarity for the lamp and does not explain terminal B. Measure one real part before any board is ordered.
+- The lamp stands between B (+) and E (-), and L is a dummy terminal: data sheet page 4, figure Circuit. B is 40 mm away from E, in the row with terminal 3. The hole drawing on page 2 has only the names. Light the lamp of one real part before any board is ordered.
 - The lamp is specified at 20 mA only. The modules give it about 1 mA; judge the brightness on a real part.
 - JLCPCB lists the part for wave soldering and can order it from DigiKey (17 and 700 in stock on 2026-12-24). Ask before an order if it accepts the slider on a board with small parts close to its pads.

@@ -45,7 +45,7 @@ COMPARATOR_VP, COMPARATOR_GND = '8', '4'
 ONESHOT = {1: dict(a='1', b='2', reset='3', q='13', nq='4', cx='14', rc='15'), 2: dict(a='9', b='10', reset='11', q='5', nq='12', cx='6', rc='7')}
 ONESHOT_VCC, ONESHOT_GND = '16', '8'
 BUTTON = {'one': ('1', '2'), 'other': ('3', '4')}   # C&K PTS645 page B-92: 1-2 joined, 3-4 joined
-SLIDER = {'low': '1', 'wiper': '2', 'high': '3', 'lamp-a': 'L', 'lamp-k': 'E', 'free': 'B'}   # Bourns PTL drawing; the polarity of L and E is an assumption
+SLIDER = {'low': '1', 'wiper': '2', 'high': '3', 'lamp-a': 'B', 'lamp-k': 'E', 'free': 'L'}   # Bourns PTL data sheet, page 4, Circuit: B (+), E (-), L dummy
 OTA = {1: dict(bias='1', diode='2', plus='3', minus='4', out='5', buffer=('7', '8')), 2: dict(bias='16', diode='15', plus='14', minus='13', out='12', buffer=('10', '9'))}
 OTA_VP, OTA_VM = '11', '6'                          # TI LM13700, SOIC-16
 PAIR = {1: ('2', '1', '6'), 2: ('5', '4', '3')}     # Nexperia BCM857BS: base, emitter, collector
@@ -290,7 +290,7 @@ def check_nets(variant: str, nets: dict[str, set], kinds: dict[str, str] | None 
     lamp, level, limit = at(ota, other['out']), at(ota, other['plus']), at(ota, other['bias'])
     t.need(at(ota, other['minus']) == gnd, f'lamp: the inverting input is on {at(ota, other["minus"])}')
     t.need(at(pot, SLIDER['lamp-a']) == lamp and at(pot, SLIDER['lamp-k']) == gnd, 'lamp: the lamp is not between the current output and ground')
-    t.need(is_open(at(pot, SLIDER['free'])), 'SLEW slider: pin B is connected')
+    t.need(is_open(at(pot, SLIDER['free'])), 'SLEW slider: the dummy pin L is connected')
     t.members(lamp, [(ota, other['out']), (pot, SLIDER['lamp-a']), (bypass, SERIES['high']), (bypass, SERIES['node'])], 'lamp')
     t.need(at(bypass, SERIES['low']) == gnd, f'lamp: the reverse diode is on {at(bypass, SERIES["low"])}')
     t.members(level, [(ota, other['plus']), *near(level, '100k', at('J3', 'T'), 'lamp level'), *near(level, '1k', gnd, 'lamp level')], 'lamp level')
@@ -420,7 +420,8 @@ MUTATIONS = {
     'an open slider end': (r'SLEW slider, upper end', move(('RV1', '3'), ('U5', '4'))),
     'a transistor pair off +5 V': (r'SLEW speed: emitter', move(('Q1', '4'), ('U2', '4'))),
     'the SLEW capacitor before the loop resistors': (r'SLEW', move(('C11', '1'), ('R5', '1'))),
-    'a reversed lamp': (r'lamp: the lamp is not between', exchange(('RV1', 'L'), ('RV1', 'E'))),
+    'a reversed lamp': (r'lamp: the lamp is not between', exchange(('RV1', 'B'), ('RV1', 'E'))),
+    'a lamp on the dummy pin L': (r'lamp: the lamp is not between', exchange(('RV1', 'B'), ('RV1', 'L'))),
     'a reversed lamp diode': (r'lamp', exchange(('D6', '1'), ('D6', '2'))),
     'swapped LM13700 supplies': (r'U6 supply pins are wrong', exchange(('U6', '11'), ('U6', '6'))),
     'OUT feedback before the 1k': (r'OUT feedback from the jack', move(('R7', '1'), ('U2', '8'))),

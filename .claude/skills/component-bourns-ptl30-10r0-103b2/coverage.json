@@ -31,15 +31,13 @@
       "coverage_id": "cov-ptl30-10r0-103b2-pinout",
       "record_id": "rec-ptl30-10r0-103b2",
       "domain": "pinout",
-      "status": "OPEN",
-      "reason": "The data sheet prints no polarity for the lamp and nothing about terminal B.",
+      "status": "COVERED",
+      "reason": "The manufacturer document states these facts for the exact part.",
       "fact_ids": [
         "fact-ptl30-10r0-103b2-pinout",
         "fact-ptl30-10r0-103b2-lamp-pins"
       ],
-      "blocking_fact_ids": [
-        "fact-ptl30-10r0-103b2-lamp-pins"
-      ]
+      "blocking_fact_ids": []
     },
     {
       "coverage_id": "cov-ptl30-10r0-103b2-package-and-land",
