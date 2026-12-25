@@ -16,8 +16,8 @@
       "availability": "AVAILABLE",
       "physical_pdf_page_index": 0,
       "printed_page_label": "1 (not printed)",
-      "locator": "Page 1: characteristics, Mounting Hole Detail and Schematic (index 0); page 2: 30 mm Length of Travel (index 1); tapers, How To Order and LED tables on the later pages",
-      "evidence_extract": "30 mm: body 45.0 x 9.0 +/-0.5, 7.0 +/-0.5 deep, lever 2.05 x 6.0 +/-0.1 and 10 +/-0.5 above the mounting surface. 6 holes 1.1 +0.2/-0: rows 7.5 wide, 2.5 pitch, 40 apart, marked 2, 1, L, E and 3, B. 0.1 W, +/-20 %, end resistance 20 ohms, 15,000 cycles. No polarity is printed for the lamp."
+      "locator": "Page 1: characteristics, Mounting Hole Detail and Schematic (index 0); page 2: 30 mm Length of Travel (index 1); page 4: tapers, Circuit with the lamp terminals, and How To Order (index 3); page 5: LED table (index 4)",
+      "evidence_extract": "30 mm: body 45.0 x 9.0 +/-0.5, 7.0 +/-0.5 deep, lever 2.05 x 6.0 +/-0.1 and 10 +/-0.5 above the mounting surface. 6 holes 1.1 +0.2/-0: rows 7.5 wide, 2.5 pitch, 40 apart, marked 2, 1, L, E and 3, B. 0.1 W, +/-20 %, end resistance 20 ohms, 15,000 cycles. Page 4, figure Circuit: B (+), E (-), L = DUMMY TERMINAL."
     },
     {
       "source_id": "src-ptl30-10r0-103b2-jlcpcb",

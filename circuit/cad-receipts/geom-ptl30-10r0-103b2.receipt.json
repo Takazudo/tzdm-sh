@@ -128,7 +128,7 @@
       "pad positions against the footprint"
     ],
     "remaining_physical_checks": [
-      "which of the pins L and E is the anode, and what B is",
+      "lamp lit with plus at B and minus at E",
       "terminal fit in the drilled holes",
       "lever in the panel slot",
       "brightness at about 1 mA"

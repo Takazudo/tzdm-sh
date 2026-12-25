@@ -10,7 +10,7 @@
         "fact-ptl30-10r0-103b2-lamp-pins",
         "fact-ptl30-10r0-103b2-lamp"
       ],
-      "conditions": "By simulation 0.21 mA at 1 V, 0.82 mA at 5 V and 1.06 mA at 10 V at OUT, dark at 0 V and below, if L is the anode. If E is the anode, the lamp stays dark. Measure one real part before the board is ordered, then judge the brightness.",
+      "conditions": "By simulation 0.21 mA at 1 V, 0.82 mA at 5 V and 1.06 mA at 10 V at OUT, dark at 0 V and below, with plus at B and minus at E. Light the lamp of one real part before the board is ordered, then judge the brightness.",
       "verdict": "NEEDS BENCH"
     },
     {

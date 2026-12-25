@@ -238,8 +238,8 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
         'the ground current of the one-shot runs away from the hold capacitors')
 
     last, up = {k: v.split('/')[-1] for k, v in rv['nets'].items()}, middle(pad(rv, '1'))[1] - middle(pad(rv, '3'))[1]
-    row('slider with its fast end at the bottom and the lamp anode at pin L',
-        up if (last['1'], last['3'], last['L'], last['E']) == ('FAST', 'SLOW', 'LAMP', spec.GND) and 'unconnected' in last['B'] else -1.0, 0.0, 'up is slower; B stays free')
+    row('slider with its fast end at the bottom and the lamp anode at pin B',
+        up if (last['1'], last['3'], last['B'], last['E']) == ('FAST', 'SLOW', 'LAMP', spec.GND) and 'unconnected' in last['L'] else -1.0, 0.0, 'up is slower; the dummy pin L stays free')
 
     # Stack
     front = G.FRONT_Z

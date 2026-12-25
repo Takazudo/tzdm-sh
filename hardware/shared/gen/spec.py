@@ -181,7 +181,7 @@ def _signal() -> Sheet:
         # Speed: the matched pair makes the current fall by the same factor for every step of the slider.
         transistor(1, 0.3, 4, 'FAST', P5V, 'FAST', 'SLEW speed, reference'),
         _two('5.6k', 23, 1.1, 4, 'FAST', GND, 'SLEW speed, reference current'),
-        _part('slider', 1, 2.1, 4, {'1': 'FAST', '2': 'SPEED_B', '3': 'SLOW', 'L': 'LAMP', 'E': GND, 'B': None}, 'SLEW'),
+        _part('slider', 1, 2.1, 4, {'1': 'FAST', '2': 'SPEED_B', '3': 'SLOW', 'L': None, 'E': GND, 'B': 'LAMP'}, 'SLEW'),   # lamp: Bourns PTL data sheet, page 4, Circuit; L is a dummy terminal
         _two('10k', 24, 3.1, 4, 'SLOW', 'FAST', 'SLEW range'),
         _two('12.1k', 25, 3.6, 4, P5V, 'SLOW', 'SLEW range'),
         transistor(2, 4.5, 4, 'SPEED_B', P5V, 'SPEED', 'SLEW speed, output'),

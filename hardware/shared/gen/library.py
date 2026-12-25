@@ -30,7 +30,7 @@ LIBDIR = HERE.parent / 'lib'
 SOURCE = {'repository': 'https://github.com/Takazudo/tzdm-osc', 'commit': '87f8784da3b4b57fe1f4a2c9a7a963c74fe0aa1e'}
 # Symbols and files that come from another module than SOURCE.
 OTHERS = {
-    'tzdm-ar': {'commit': '97358e107aa8164d04c2de6faa7d92f36cef7ff5', 'symbols': ('LM13700', 'BCM857BS', 'PTL30'),
+    'tzdm-ar': {'commit': '4aa363bd57974b4f38a6c7af1dca574870dfb565', 'symbols': ('LM13700', 'BCM857BS', 'PTL30'),
                 'files': (f'{spec.LIB}.pretty/{spec.SLIDER_FP}.kicad_mod', f'{spec.LIB}.pretty/SOT-363_SC-70-6.kicad_mod',
                           f'{spec.LIB}.3dshapes/IC_SOT-363_SC-70-6.wrl', 'packages/SOT-363_SC-70-6.glb')},
     'tzdm-fold': {'commit': '02cf27f460a49e0f0f934b142dc9784971832e57', 'symbols': ('BAV99',), 'files': ()}}
