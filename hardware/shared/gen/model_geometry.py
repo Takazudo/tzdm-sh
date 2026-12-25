@@ -32,29 +32,29 @@ from core import child, children, parse  # noqa: E402
 ROOT = Path(__file__).resolve().parents[3]
 PACKAGES = ROOT / 'hardware/shared/lib/packages'
 RECEIPTS = ROOT / 'circuit/cad-receipts'
-DRAWING = {'source_id': 'src-wqp518ma-drawing', 'document': 'Qingpu drawing WQP-WQP518MA VER 1 (LCSC mirror)',
-           'sha256': '579fcc1a49665b088530ecf4569badcfba5dd953afc1cc4f673ae54ff53f4eef',
-           'locator': 'PDF index 0, PAGE 1 OF 1: front view, side view, PCB LAYOUT (TOP VIEW); title block TOLERANCE +/-0.15'}
+DRAWING = {'source_id': 'src-hycw-pj301cm-146b-drawing', 'document': 'HOAUC drawing HYC-2610161150, PJ-301CM (LCSC mirror)',
+           'sha256': '11dd26fcf8772144fb2e8bfc59a616cdcbe0c14c4f26210f0fd56e4a5efd9532',
+           'locator': 'PDF index 0, SHEET NO. 1 OF 1: side view, front views, bottom view, board openings, nut'}
 
 # name: (mm, status, locator). 'trial' values have no supplier source.
 PARAMS = {
-    'body_w': (9.0, 'dimensioned', 'front view, 9'),
-    'axis_to_tip_side': (6.0, 'dimensioned', 'front view, 6 from the axis to the body edge on the tip side'),
-    'axis_to_sleeve_side': (4.5, 'dimensioned', 'front view, 4.5 from the axis to the body edge on the sleeve side'),
-    'body_depth': (9.0, 'dimensioned', 'side view, body 9'),
-    'collar_h': (1.0, 'dimensioned', 'side view, 1.00 step in front of the body; the panel lies on it'),
-    'step_w': (8.0, 'dimensioned', 'front view, step 8 wide'),
-    'step_l': (6.0, 'dimensioned', 'front view, step 6 along the terminals'),
-    'bushing_h': (5.5, 'dimensioned', 'side view, 5.5 from the body to the end of the thread'),
-    'thread_d': (6.0, 'dimensioned', 'side view, thread dia 6'),
-    'terminal_len': (3.5, 'dimensioned', 'side view, 3.5 terminals behind the body'),
-    'sleeve_tab_w': (0.8, 'dimensioned', 'front view, sleeve tab 0.8 wide'),
-    'sleeve_tab_out': (1.5, 'dimensioned', 'front view, sleeve tab 1.5 beyond the body'),
-    'tolerance': (0.15, 'dimensioned', 'title block TOLERANCE +/-0.15'),
+    'body_w': (9.0, 'dimensioned', 'front view, 9.00 +/-0.15'),
+    'axis_to_tip_side': (5.7, 'dimensioned', 'front views, 10.50 +/-0.20 less 4.80'),
+    'axis_to_sleeve_side': (4.8, 'dimensioned', 'front view with the step, 4.80 from the axis to the body edge on the sleeve side'),
+    'body_depth': (9.0, 'dimensioned', 'side view, 9.00 +/-0.15'),
+    'collar_h': (1.0, 'dimensioned', 'bottom view, 10.00 +/-0.15 less 9.00: a step in front of the body; the panel lies on it'),
+    'step_w': (7.9, 'dimensioned', 'front view with the step, 7.90 +/-0.15'),
+    'step_l': (6.2, 'dimensioned', 'front view with the step, 6.20 +/-0.15 along the terminals'),
+    'bushing_h': (5.6, 'dimensioned', 'side view, 5.60 +/-0.15 from the body to the end of the thread'),
+    'thread_d': (6.0, 'dimensioned', 'side view, thread dia 6.00'),
+    'terminal_len': (3.3, 'dimensioned', 'side view, 12.30 +/-0.20 less 9.00 behind the body'),
+    'sleeve_tab_w': (0.8, 'dimensioned', 'rear view, sleeve terminal 0.80 wide'),
+    'sleeve_tab_out': (1.6, 'dimensioned', 'side view: middle of the sleeve terminal 8.00 + 2.75 - 4.50 from the axis, half of its 0.30, less 4.80'),
+    'tolerance': (0.15, 'dimensioned', 'side and front views, +/-0.15 on width and depth; +/-0.20 on 10.50'),
     'washer_d': (9.0, 'dimensioned', 'seller table: outer 8.91 to 8.96, inner 6.03 to 6.15; chosen by the owner, https://ja.aliexpress.com/item/32918722399.html, 6x9x0.5'),
     'washer_h': (0.5, 'dimensioned', 'seller table, 0.45 to 0.5'),
-    'nut_h': (1.8, 'trial', 'UNSOURCED, project trial'),
-    'nut_d': (8.0, 'trial', 'UNSOURCED, project trial'),
+    'nut_h': (1.9, 'dimensioned', 'nut figure, 1.90'),
+    'nut_d': (8.0, 'dimensioned', 'nut figure, dia 8.00'),
 }
 P = {k: v[0] for k, v in PARAMS.items()}
 HEADER_PARAMS = {
@@ -232,7 +232,7 @@ def placed_features(part: dict, board_t: float, panel_t: float | None = None) ->
     Every body sits on its own face of the board; terminals go through it. A surface-mount part is its
     courtyard at the maximum height. panel_t adds the trial washer and nut in front of a panel of that thickness."""
     mpn, rear = part['mpn'], part['rear']
-    if mpn == 'WQP518MA':
+    if mpn == 'HYCW-PJ301CM-146B':
         local = features() + ([dict(f, group='hardware') for f in hardware(panel_t)] if panel_t is not None else [])
     elif part['footprint'] in DRAWN:
         local = DRAWN[part['footprint']]()
@@ -417,7 +417,7 @@ def receipt() -> dict:
     trial = [k for k, v in PARAMS.items() if v[1] == 'trial']
     return {
         'receipt_version': 1,
-        'identity': {'asset_id': 'geom-wqp518ma', 'record_id': 'rec-wqp518ma', 'manufacturer': 'Qingpu', 'mpn': 'WQP518MA',
+        'identity': {'asset_id': 'geom-hycw-pj301cm-146b', 'record_id': 'rec-hycw-pj301cm-146b', 'manufacturer': 'HOAUC', 'mpn': 'HYCW-PJ301CM-146B',
                      'package': spec.JACK_FP, 'variant_notes': 'Parametric geometry for fit checks and views; not vendor CAD'},
         'acquisition': {'provider': 'project-generated (hardware/shared/gen/model_geometry.py)', 'library_release_tag': None,
                         'source_url': None, 'acquired_on': None, 'original_filenames': [], 'sha256': {}},
